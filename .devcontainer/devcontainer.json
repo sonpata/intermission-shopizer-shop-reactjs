@@ -1,0 +1,54 @@
+{
+  "name": "Shopizer Shop (React)",
+  // Node 16 matches the version this app is tested with (see README).
+  // react-scripts 4 / webpack 4 breaks on Node 17+ without OpenSSL workarounds.
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-16-bullseye",
+  "remoteUser": "node",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+  "mounts": [
+    // node_modules in a volume: much faster than a macOS bind mount
+    "source=${localWorkspaceFolderBasename}-node_modules,target=/workspaces/${localWorkspaceFolderBasename}/node_modules,type=volume",
+    // Claude Code login + settings survive container rebuilds
+    "source=claude-code-config-${devcontainerId},target=/home/node/.claude,type=volume",
+    // shell history
+    "source=${localWorkspaceFolderBasename}-history,target=/commandhistory,type=volume"
+  ],
+
+  "containerEnv": {
+    // reliable hot reload for the CRA dev server on bind-mounted sources
+    "CHOKIDAR_USEPOLLING": "true",
+    "WATCHPACK_POLLING": "true",
+    "BROWSER": "none",
+    "HOST": "0.0.0.0",
+    "PORT": "3000",
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude",
+    "HISTFILE": "/commandhistory/.bash_history"
+  },
+
+  "remoteEnv": {
+    // where the Claude Code native installer puts the `claude` binary
+    "PATH": "${containerEnv:PATH}:/home/node/.local/bin"
+  },
+
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Shop (react-scripts dev server)", "onAutoForward": "openBrowser" }
+  },
+
+  // 1. volumes start out root-owned -> hand them to the node user
+  // 2. install Claude Code (native installer; the npm package needs Node 18+)
+  // 3. install app dependencies (README: fall back to --legacy-peer-deps)
+  // 4. put the `frontend` start/stop wrapper on the PATH
+  "postCreateCommand": "sudo chown -R node:node node_modules /home/node/.claude /commandhistory && curl -fsSL https://claude.ai/install.sh | bash && (npm ci || npm ci --legacy-peer-deps) && sudo ln -sf ${containerWorkspaceFolder}/frontend /usr/local/bin/frontend",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  }
+}

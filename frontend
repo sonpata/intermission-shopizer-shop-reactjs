@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# Manage the React dev server in the background.
+#   frontend start | stop | restart | status | logs
+set -euo pipefail
+
+APP_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+RUN_DIR="$APP_DIR/.frontend"
+PID_FILE="$RUN_DIR/dev-server.pid"
+LOG_FILE="$RUN_DIR/dev-server.log"
+PORT="${PORT:-3000}"
+URL="http://localhost:$PORT"
+
+is_running() {
+  [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null
+}
+
+start() {
+  if is_running; then
+    echo "Frontend already running (pid $(cat "$PID_FILE")) at $URL"
+    return 0
+  fi
+
+  cd "$APP_DIR"
+  if [[ ! -x node_modules/.bin/react-scripts ]]; then
+    echo "Installing dependencies..."
+    npm ci || npm ci --legacy-peer-deps
+  fi
+
+  mkdir -p "$RUN_DIR"
+  # setsid: own process group, so stop can kill react-scripts and its children
+  BROWSER=none PORT="$PORT" setsid npm start >"$LOG_FILE" 2>&1 < /dev/null &
+  echo $! >"$PID_FILE"
+
+  echo -n "Starting frontend"
+  for _ in $(seq 1 120); do
+    if ! is_running; then
+      echo; echo "Frontend failed to start. Last log lines:"; tail -20 "$LOG_FILE"
+      rm -f "$PID_FILE"; return 1
+    fi
+    if curl -sf "$URL" >/dev/null 2>&1; then
+      echo; echo "Frontend running at $URL (logs: frontend logs)"
+      return 0
+    fi
+    echo -n "."; sleep 1
+  done
+  echo; echo "Still starting after 120s; check: frontend logs"
+}
+
+stop() {
+  if ! is_running; then
+    echo "Frontend not running"
+    rm -f "$PID_FILE"
+    return 0
+  fi
+  local pid; pid="$(cat "$PID_FILE")"
+  kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null || true
+  for _ in $(seq 1 10); do
+    kill -0 "$pid" 2>/dev/null || break
+    sleep 1
+  done
+  kill -KILL -- "-$pid" 2>/dev/null || true
+  rm -f "$PID_FILE"
+  echo "Frontend stopped"
+}
+
+status() {
+  if is_running; then
+    echo "Frontend running (pid $(cat "$PID_FILE")) at $URL"
+  else
+    echo "Frontend not running"
+    return 1
+  fi
+}
+
+case "${1:-}" in
+  start)   start ;;
+  stop)    stop ;;
+  restart) stop; start ;;
+  status)  status ;;
+  logs)    tail -n 50 -f "$LOG_FILE" ;;
+  *)       echo "Usage: frontend {start|stop|restart|status|logs}"; exit 1 ;;
+esac

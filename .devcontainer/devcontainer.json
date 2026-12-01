@@ -1,9 +1,11 @@
 {
-  "name": "Shopizer Shop (React)",
+  "name": "intermission-shopizer-frontend",
   // Node 16 matches the version this app is tested with (see README).
   // react-scripts 4 / webpack 4 breaks on Node 17+ without OpenSSL workarounds.
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-16-bullseye",
   "remoteUser": "node",
+  // fixed Docker container name instead of a random one (e.g. for `docker exec`)
+  "runArgs": ["--name", "intermission-shopizer-frontend"],
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
 
   "mounts": [

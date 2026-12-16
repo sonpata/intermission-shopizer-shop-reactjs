@@ -1,0 +1,36 @@
+# The build context only needs: package*.json, index.html, vite.config.js,
+# public/, src/, .env (runtime defaults) and docker/.
+
+# dependencies and build output are produced inside the image
+node_modules
+build
+dist
+
+# version control, CI and editor/tooling files
+.git
+.gitignore
+.circleci
+.github
+.devcontainer
+.frontend
+.claude
+.vscode
+.idea
+.DS_Store
+
+# local environment overrides (the committed .env holds non-secret defaults)
+.env.*
+*.local
+
+# not needed in the image
+infra
+frontend
+env.sh
+env-config.js
+Dockerfile*
+.dockerignore
+README.md
+LICENSE
+*.log
+npm-debug.log*
+coverage

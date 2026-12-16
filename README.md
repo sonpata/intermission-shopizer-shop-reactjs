@@ -38,16 +38,38 @@ The shop is then available on the host at http://localhost:3000. The backend is 
 
 Run `claude` in the container terminal to start Claude Code (log in on first use; the login survives container rebuilds).
 
-### docker files ###
+## Docker
 
-docker build . -t shopizerecomm/shopizer-shop:latest
+The image is a two-stage build: the bundle is built on `node:20-alpine` and served by unprivileged nginx (non-root, port 8080).
 
-docker run \
--e "APP_MERCHANT=DEFAULT" \
--e "APP_BASE_URL=http://localhost:8080" \
--it --rm -p 80:80 shopizerecomm/shopizer-shop-reactjs
+```
+docker build -t shopizer-shop-reactjs .
 
-http://localhost
+docker run --rm -p 8080:8080 \
+  -e APP_MERCHANT=DEFAULT \
+  -e APP_BASE_URL=http://localhost:8080 \
+  shopizer-shop-reactjs
+```
+
+http://localhost:8080
+
+Configuration is applied at container start, not at build time: `docker/40-env-config.sh` writes `/env-config.js` (`window._env_`) from the keys in `.env`, each overridable by an environment variable of the same name. The same image therefore runs in every environment. All of these values are delivered to the browser, so do not put secrets in them.
+
+`GET /healthz` returns `200 ok` for health probes.
+
+## Azure Container Apps
+
+`infra/` contains the Bicep templates: Log Analytics workspace, Azure Container Registry, a managed identity with `AcrPull`, a Container Apps environment and the container app (external HTTPS ingress on port 8080, health probes, HTTP autoscaling).
+
+```
+az login
+RESOURCE_GROUP=rg-shopizer-shop-dev LOCATION=westeurope \
+APP_BASE_URL=https://<shopizer-backend> ./infra/deploy.sh
+```
+
+The script provisions the infrastructure, builds the image in the registry (`az acr build`, no local Docker needed), rolls out the new tag and prints the URL. Settings live in `infra/main.bicepparam`; copy it per environment and pass it with `PARAMS=infra/prod.bicepparam`.
+
+The Shopizer backend has to allow the app's origin via CORS.
 
 ## Change theme color
 

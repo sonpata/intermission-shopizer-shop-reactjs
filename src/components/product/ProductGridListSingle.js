@@ -1,13 +1,13 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState } from "react";
-import { Link } from "react-router-dom";
-import { useToasts } from "react-toast-notifications";
+import { Link } from "react-router";
+import { useToasts } from "../../helpers/toast";
 // import { getDiscountPrice } from "../../helpers/product";
 // import Rating from "./sub-components/ProductRating";
 import ProductModal from "./ProductModal";
 import { setProductID } from "../../redux/actions/productActions";
 import { connect } from "react-redux";
-import StarRatings from 'react-star-ratings';
+import StarRatings from "./sub-components/StarRatings";
 const ProductGridListSingle = ({
   product,
   // currency,

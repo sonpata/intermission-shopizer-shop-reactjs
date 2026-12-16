@@ -1,23 +1,21 @@
-import PropTypes from "prop-types";
 import React, { Fragment } from "react";
-import { Link } from "react-router-dom";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { Link } from "react-router";
+import { BreadcrumbsItem } from "../../helpers/breadcrumbs";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-import { multilanguage } from "redux-multilanguage";
-const NotFound = ({ location, strings }) => {
-  // const { pathname } = location;
+import { multilanguage } from "../../helpers/multilanguage";
+const NotFound = ({ strings }) => {
+  // const { pathname } = useLocation();
 
   return (
     <Fragment>
-      <MetaTags>
-        <title>Importa | {strings["Page Not Found"]}</title>
+      <>
+        <title>{`Importa | ${strings["Page Not Found"]}`}</title>
         {/* <meta
           name="description"
           content="404 page of flone react minimalist eCommerce template."
         /> */}
-      </MetaTags>
+      </>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
       <BreadcrumbsItem to={"/login"}>
 
@@ -61,10 +59,6 @@ const NotFound = ({ location, strings }) => {
       </Layout>
     </Fragment>
   );
-};
-
-NotFound.propTypes = {
-  location: PropTypes.object
 };
 
 export default multilanguage(NotFound);

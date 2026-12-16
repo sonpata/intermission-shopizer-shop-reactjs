@@ -5,12 +5,11 @@ import { connect } from "react-redux";
 
 const Loader = ({ isLoading }) => {
     return (
-        <div>
+        isLoading &&
+        <div className="page-loader">
             <BounceLoader
                 size={100}
-                // color={"#fb799c"}
                 color={window._env_.APP_THEME_COLOR}
-                loading={isLoading}
             />
         </div>
     );

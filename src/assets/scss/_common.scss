@@ -20,6 +20,11 @@ body {
   height: 100%;
 }
 
+// Bootstrap 4 gave labels a bottom margin; the theme's forms rely on it
+label {
+  margin-bottom: 0.5rem;
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 14px;
@@ -1961,10 +1966,6 @@ a.default-btn {
       padding-left: 10px;
     }
   }
-}
-
-[class*="ToastContainer"] {
-  overflow: hidden !important;
 }
 
 @media (min-width: 1200px) {

@@ -1,7 +1,7 @@
 import React from "react";
 // import PropTypes from "prop-types";
 import HeroSliderStatic from "../../components/hero-slider/HeroSliderStatic.js";
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../helpers/multilanguage";
 import { connect } from 'react-redux';
 
 const HeroSlider = ({ string }) => {

@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import React from "react";
-// import { Link } from "react-router-dom";
-import { multilanguage } from "redux-multilanguage";
+// import { Link } from "react-router";
+import { multilanguage } from "../../helpers/multilanguage";
 const HeroSliderFifteenSingle = ({ data, sliderClass, strings, sliderText }) => {
   return (
     <div
@@ -12,7 +12,7 @@ const HeroSliderFifteenSingle = ({ data, sliderClass, strings, sliderText }) => 
     >
       <div className="container">
         <div className="row">
-          <div className="col-xl-6 col-lg-7 col-md-8 col-12 ml-auto">
+          <div className="col-xl-6 col-lg-7 col-md-8 col-12 ms-auto">
             <div className="slider-content-2 slider-animated-1">
               <h3 className="animated no-style">Enjoy This Offer Today</h3>
               <h1

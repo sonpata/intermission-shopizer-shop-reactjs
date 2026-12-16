@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState } from "react";
-import { Link } from "react-router-dom";
-import { useToasts } from "react-toast-notifications";
+import { Link } from "react-router";
+import { useToasts } from "../../helpers/toast";
 import { connect } from "react-redux";
 // import { getDiscountPrice } from "../../helpers/product";
 import ProductModal from "./ProductModal";
@@ -76,7 +76,7 @@ const ProductGridSingleTwo = ({
                 </Link>
               ) : product.stock && product.stock > 0 ? ( */}
               <Link
-                to={`product/${product.description.friendlyUrl}`} onClick={() => onClickProductDetails(product.id)} title="Select options">
+                to={`/product/${product.description.friendlyUrl}`} onClick={() => onClickProductDetails(product.id)} title="Select options">
                 <i className="fa fa-cog"></i>
               </Link>
               {

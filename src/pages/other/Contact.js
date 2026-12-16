@@ -1,7 +1,6 @@
-import PropTypes from "prop-types";
 import React, { Fragment } from "react";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { useLocation } from "react-router";
+import { BreadcrumbsItem } from "../../helpers/breadcrumbs";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 // import LocationMap from "../../components/contact/LocationMap";
@@ -10,8 +9,8 @@ import { connect } from "react-redux";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
-import { useToasts } from "react-toast-notifications";
-import { multilanguage } from "redux-multilanguage";
+import { useToasts } from "../../helpers/toast";
+import { multilanguage } from "../../helpers/multilanguage";
 const contactForm = {
   email: {
     name: "email",
@@ -54,11 +53,12 @@ const contactForm = {
     }
   }
 };
-const Contact = ({ strings, location, merchant, setLoader }) => {
-  const { pathname } = location;
+const Contact = ({ strings, merchant, setLoader }) => {
+  const { pathname } = useLocation();
   const { addToast } = useToasts();
-  const { register, handleSubmit, errors, reset } = useForm({
-    mode: "onChange"
+  const { register, handleSubmit, formState: { errors }, reset } = useForm({
+    mode: "onChange",
+    shouldUnregister: true
   });
 
   const onSubmitContactForm = async (data) => {
@@ -85,13 +85,13 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
   }
   return (
     <Fragment>
-      <MetaTags>
-        <title>{merchant.name} | {strings["Contact"]}</title>
+      <>
+        <title>{`${merchant.name} | ${strings["Contact"]}`}</title>
         {/* <meta
           name="description"
           content="Contact of flone react minimalist eCommerce template."
         /> */}
-      </MetaTags>
+      </>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + pathname}>
         {strings["Contact"]}
@@ -181,27 +181,25 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
                   <form className="contact-form-style" onSubmit={handleSubmit(onSubmitContactForm)}>
                     <div className="row">
                       <div className="col-lg-6">
-                        <input type="text" name={contactForm.username.name} ref={register(contactForm.username.validate)} placeholder={strings["Name"]} />
+                        <input type="text" {...register(contactForm.username.name, contactForm.username.validate)} placeholder={strings["Name"]} />
                         {errors[contactForm.username.name] && <p className="error-msg">{errors[contactForm.username.name].message}</p>}
                       </div>
                       <div className="col-lg-6">
-                        <input name={contactForm.email.name} ref={register(contactForm.email.validate)} placeholder={strings["Email address"]} type="email" />
+                        <input {...register(contactForm.email.name, contactForm.email.validate)} placeholder={strings["Email address"]} type="email" />
                         {errors[contactForm.email.name] && <p className="error-msg">{errors[contactForm.email.name].message}</p>}
                       </div>
                       <div className="col-lg-12">
                         <input
                           placeholder={strings["Subject"]}
                           type="text"
-                          name={contactForm.subject.name}
-                          ref={register(contactForm.subject.validate)}
+                          {...register(contactForm.subject.name, contactForm.subject.validate)}
                         />
                         {errors[contactForm.subject.name] && <p className="error-msg">{errors[contactForm.subject.name].message}</p>}
                       </div>
                       <div className="col-lg-12">
                         <textarea
                           placeholder={strings["Your Message"]}
-                          name={contactForm.comment.name}
-                          ref={register(contactForm.comment.validate)}
+                          {...register(contactForm.comment.name, contactForm.comment.validate)}
                         />
                         {errors[contactForm.comment.name] && <p className="error-msg">{errors[contactForm.comment.name].message}</p>}
                         <button type="submit" className="submit" >
@@ -224,10 +222,6 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
 //hostName = () => {
 //  return window.location.protocol + "//" + window.location.host;
 //}
-
-Contact.propTypes = {
-  location: PropTypes.object
-};
 
 const mapStateToProps = state => {
   return {

@@ -2,8 +2,8 @@
 import React from "react";
 import CookieConsent from "react-cookie-consent";
 import { connect } from "react-redux";
-// import { multilanguage, loadLanguages } from "redux-multilanguage";
-import { multilanguage } from "redux-multilanguage";
+// import { multilanguage, loadLanguages } from "../../helpers/multilanguage";
+import { multilanguage } from "../../helpers/multilanguage";
 
 const Cookie = ({ strings }) => {
 

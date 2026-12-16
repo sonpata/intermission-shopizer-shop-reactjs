@@ -6,15 +6,13 @@ In the project directory, you can run the commands below
 
 Configure shopizer backend in public/env-config.js
 
-## Tested with node  v16.13.0
+## Tested with node v24 (requires node >= 22.22)
+
+Built with React 19, React Router 8, Redux Toolkit and Bootstrap 5.
 
 ### USING NPM
 
 ### `npm i`
-
-If it fails run the following
-
-### `npm install --legacy-peer-deps`
 
 ### `npm run dev`
 
@@ -22,7 +20,7 @@ http://localhost:3000
 
 ## Devcontainer
 
-The repository ships a devcontainer (`.devcontainer/devcontainer.json`) with Node 16 and [Claude Code](https://claude.com/claude-code) preinstalled. Dependencies are installed automatically when the container is created.
+The repository ships a devcontainer (`.devcontainer/devcontainer.json`) with Node 24 and [Claude Code](https://claude.com/claude-code) preinstalled. Dependencies are installed automatically when the container is created.
 
 Open the folder in VS Code (or IntelliJ) and choose **Reopen in Container**. Port 3000 is forwarded to the host.
 

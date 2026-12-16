@@ -1,15 +1,15 @@
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
-import Geocode from "react-geocode";
-// import { changeLanguage } from 'redux-multilanguage';
+import { setKey, setLanguage, fromLatLng } from "react-geocode";
+// import { changeLanguage } from "../../helpers/multilanguage";
 export const SET_USER = "SET_USER";
 export const SET_COUNTRY = "SET_COUNTRY";
 export const SET_SHIPPING_COUNTRY = "SET_SHIPPING_COUNTRY";
 export const SET_STATE = "SET_STATE";
 export const SET_SHIP_STATE = "SET_SHIP_STATE";
 export const GET_CURRENT_ADDRESS = "GET_CURRENT_ADDRESS";
-Geocode.setApiKey(window._env_.APP_MAP_API_KEY);
-Geocode.setLanguage("en");
+setKey(window._env_.APP_MAP_API_KEY);
+setLanguage("en");
 export const setUser = (data) => {
     return async dispatch => {
         dispatch({
@@ -90,7 +90,7 @@ export const getCurrentLocation = () => {
 }
 export const getCurrentAddress = (lat, long) => {
     return async dispatch => {
-        Geocode.fromLatLng(lat, long).then(
+        fromLatLng(lat, long).then(
             response => {
                 dispatch({
                     type: GET_CURRENT_ADDRESS,

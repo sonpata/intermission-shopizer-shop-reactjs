@@ -1,17 +1,17 @@
 import PropTypes from "prop-types";
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
 import { setLoader } from "../../redux/actions/loaderActions";
 import { connect } from "react-redux";
 // import Rating from "../../components/product/sub-components/ProductRating";
-import StarRatings from 'react-star-ratings';
+import StarRatings from "../../components/product/sub-components/StarRatings";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
-import { useToasts } from "react-toast-notifications";
+import { useToasts } from "../../helpers/toast";
 import * as moment from 'moment';
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../helpers/multilanguage";
 // import { Scrollbars } from 'react-custom-scrollbars';
 import ReactPaginate from 'react-paginate';
 const ProductDescriptionTab = ({ strings, spaceBottomClass, product, review, userData }) => {
@@ -168,7 +168,7 @@ const ProductDescriptionTab = ({ strings, spaceBottomClass, product, review, use
                             nextLabel={'»'}
                             breakLabel={'...'}
                             breakClassName={'break-me'}
-                            pageCount={review.length / 5}
+                            pageCount={Math.ceil(review.length / 5)}
                             onPageChange={(e) => setOffset(e.selected + 1)}
                             containerClassName={'mb-0 mt-0'}
                             activeClassName={'page-item active'}

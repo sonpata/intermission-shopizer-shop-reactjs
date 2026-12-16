@@ -23,7 +23,7 @@ start() {
   cd "$APP_DIR"
   if [[ ! -x node_modules/.bin/react-scripts ]]; then
     echo "Installing dependencies..."
-    npm ci || npm ci --legacy-peer-deps
+    npm ci
   fi
 
   mkdir -p "$RUN_DIR"

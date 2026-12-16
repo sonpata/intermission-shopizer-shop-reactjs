@@ -1,34 +1,22 @@
-import "react-app-polyfill/ie11";
-import "react-app-polyfill/stable";
 import React from "react";
-import ReactDOM from "react-dom";
-import { createStore, applyMiddleware } from "redux";
-import thunk from "redux-thunk";
-import { save, load } from "redux-localstorage-simple";
+import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
-// import { fetchProducts } from "./redux/actions/productActions";
-import rootReducer from "./redux/reducers/rootReducer";
-// import products from "./data/products.json";
+import store from "./store";
 import App from "./App";
 import "./assets/scss/style.scss";
 import * as serviceWorker from "./serviceWorker";
 
-import { composeWithDevTools } from "redux-devtools-extension";
+// Pages render their own <title>/<meta name="description"> (hoisted into
+// <head> by React 19). Drop the static fallbacks from index.html so they
+// don't shadow the per-page values.
+document
+  .querySelectorAll('head > title, head > meta[name="description"]')
+  .forEach((element) => element.remove());
 
-const store = createStore(
-  rootReducer,
-  load(),
-  composeWithDevTools(applyMiddleware(thunk, save()))
-);
-
-// fetch products from json file
-// store.dispatch(fetchProducts(products));
-
-ReactDOM.render(
-    <Provider store={store}>
-      <App />
-    </Provider>,
-  document.getElementById("root")
+createRoot(document.getElementById("root")).render(
+  <Provider store={store}>
+    <App />
+  </Provider>
 );
 
 // If you want your app to work offline and load faster, you can change

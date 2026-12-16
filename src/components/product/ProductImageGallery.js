@@ -1,64 +1,22 @@
 import PropTypes from "prop-types";
-import React, { Fragment, useEffect, useState } from "react";
-import { LightgalleryProvider, LightgalleryItem } from "react-lightgallery";
-
-import Swiper from "react-id-swiper";
-import 'swiper/swiper.scss'
-
-//import { Swiper } from 'swiper/react';
-//import 'swiper/swiper.scss';
+import React, { Fragment, useState } from "react";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Controller, EffectFade, FreeMode, Navigation } from "swiper/modules";
 
 const ProductImageGallery = ({ product }) => {
-  const [gallerySwiper, getGallerySwiper] = useState(null);
-  const [thumbnailSwiper, getThumbnailSwiper] = useState(null);
+  const [gallerySwiper, setGallerySwiper] = useState(null);
+  const [thumbnailSwiper, setThumbnailSwiper] = useState(null);
   const [currentImage, setCurrentImage] = useState(product.images[0].imageUrl)
+  // index of the image shown in the fullscreen lightbox, -1 when closed
+  const [lightboxIndex, setLightboxIndex] = useState(-1);
 
-  // effect for swiper slider synchronize
-  useEffect(() => {
-    if (
-      gallerySwiper !== null &&
-      gallerySwiper.controller &&
-      thumbnailSwiper !== null &&
-      thumbnailSwiper.controller
-    ) {
-      gallerySwiper.controller.control = thumbnailSwiper;
-      thumbnailSwiper.controller.control = gallerySwiper;
-    }
-  }, [gallerySwiper, thumbnailSwiper]);
-
-  // swiper slider settings
-  const gallerySwiperParams = {
-    getSwiper: getGallerySwiper,
-    spaceBetween: 10,
-    loopedSlides: 4,
-    loop: false,
-    effect: "fade"
-  };
-
-  const thumbnailSwiperParams = {
-    getSwiper: product.images.length > 4 && getThumbnailSwiper,
-    spaceBetween: 10,
-    slidesPerView: 4,
-    loopedSlides: 4,
-    touchRatio: 0.2,
-    freeMode: true,
-    loop: false,
-    slideToClickedSlide: true,
-    navigation: {
-      nextEl: product.images.length > 4 ? ".swiper-button-next" : '',
-      prevEl: product.images.length > 4 ? ".swiper-button-prev" : ''
-    },
-    renderPrevButton: () => (
-      <button className="swiper-button-prev ht-swiper-button-nav">
-        <i className="pe-7s-angle-left" />
-      </button>
-    ),
-    renderNextButton: () => (
-      <button className="swiper-button-next ht-swiper-button-nav">
-        <i className="pe-7s-angle-right" />
-      </button>
-    )
-  };
+  // with more than 4 images the thumbnails scroll and stay in sync with the gallery
+  const hasThumbnailNavigation = product.images.length > 4;
+  const controlledBy = (swiper) => ({
+    control: hasThumbnailNavigation && swiper && !swiper.destroyed ? swiper : undefined
+  });
 
   return (
     <Fragment>
@@ -75,39 +33,58 @@ const ProductImageGallery = ({ product }) => {
         ) : (
           ""
         )} */}
-        <LightgalleryProvider>
-          <Swiper {...gallerySwiperParams}>
-            {product.images && product.images.length > 0 &&
-              product.images.map((single, key) => {
-                return (
-                  <div key={key}>
-                    <LightgalleryItem
-                      group="any"
-                      src={single.imageUrl}
-                    >
-                      <button>
-                        <i className="pe-7s-expand1"></i>
-                      </button>
-                    </LightgalleryItem>
-                    <div className="single-image">
-                      <img
-                        src={currentImage}
-                        className="img-fluid"
-                        alt=""
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-          </Swiper>
-        </LightgalleryProvider>
+        <Swiper
+          modules={[Controller, EffectFade]}
+          onSwiper={setGallerySwiper}
+          controller={controlledBy(thumbnailSwiper)}
+          spaceBetween={10}
+          effect="fade"
+        >
+          {product.images.map((single, key) => {
+            return (
+              <SwiperSlide key={key}>
+                <div className="product-image-zoom">
+                  <button type="button" onClick={() => setLightboxIndex(key)}>
+                    <i className="pe-7s-expand1"></i>
+                  </button>
+                </div>
+                <div className="single-image">
+                  <img
+                    src={currentImage}
+                    className="img-fluid"
+                    alt=""
+                  />
+                </div>
+              </SwiperSlide>
+            );
+          })}
+        </Swiper>
+        <Lightbox
+          open={lightboxIndex >= 0}
+          index={Math.max(lightboxIndex, 0)}
+          close={() => setLightboxIndex(-1)}
+          slides={product.images.map((single) => ({ src: single.imageUrl }))}
+        />
       </div>
       <div className="product-small-image-wrapper mt-15">
-        <Swiper {...thumbnailSwiperParams}>
-          {product.images && product.images.length > 1 &&
-            product.images.map((single, key) => {
+        {product.images.length > 1 &&
+          <Swiper
+            modules={[Controller, FreeMode, Navigation]}
+            onSwiper={setThumbnailSwiper}
+            controller={controlledBy(gallerySwiper)}
+            spaceBetween={10}
+            slidesPerView={4}
+            touchRatio={0.2}
+            freeMode
+            slideToClickedSlide
+            navigation={hasThumbnailNavigation && {
+              nextEl: ".swiper-button-next",
+              prevEl: ".swiper-button-prev"
+            }}
+          >
+            {product.images.map((single, key) => {
               return (
-                <div key={key}>
+                <SwiperSlide key={key}>
                   <div className="single-image">
                     <img
                       onClick={() => setCurrentImage(single.imageUrl)}
@@ -116,10 +93,21 @@ const ProductImageGallery = ({ product }) => {
                       alt=""
                     />
                   </div>
-                </div>
+                </SwiperSlide>
               );
             })}
-        </Swiper>
+            {hasThumbnailNavigation &&
+              <button className="swiper-button-prev ht-swiper-button-nav">
+                <i className="pe-7s-angle-left" />
+              </button>
+            }
+            {hasThumbnailNavigation &&
+              <button className="swiper-button-next ht-swiper-button-nav">
+                <i className="pe-7s-angle-right" />
+              </button>
+            }
+          </Swiper>
+        }
       </div>
     </Fragment>
   );

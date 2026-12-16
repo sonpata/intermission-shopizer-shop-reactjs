@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { useLocation } from "react-router";
+import { BreadcrumbsItem } from "../../helpers/breadcrumbs";
 import { connect } from "react-redux";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
@@ -11,9 +11,9 @@ import ProductImageDescription from "../../wrappers/product/ProductImageDescript
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
-import { multilanguage } from "redux-multilanguage";
-const ProductDetails = ({ strings, location, productID, currentLanguageCode, setLoader, defaultStore }) => {
-  const { pathname } = location;
+import { multilanguage } from "../../helpers/multilanguage";
+const ProductDetails = ({ strings, productID, currentLanguageCode, setLoader, defaultStore }) => {
+  const { pathname } = useLocation();
   const [productDetails, setProductDetails] = useState();
   const [productReview, setProductReview] = useState([]);
 
@@ -49,13 +49,13 @@ const ProductDetails = ({ strings, location, productID, currentLanguageCode, set
   }
   return (
     <Fragment>
-      <MetaTags>
+      <>
         <title>{productDetails && productDetails.description.title}</title>
         <meta
           name="description"
           content={productDetails && productDetails.description.metaDescription}
         />
-      </MetaTags>
+      </>
 
       <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + pathname}>
@@ -102,7 +102,6 @@ const ProductDetails = ({ strings, location, productID, currentLanguageCode, set
 };
 
 ProductDetails.propTypes = {
-  location: PropTypes.object,
   productID: PropTypes.number,
   currentLanguageCode: PropTypes.string,
 };

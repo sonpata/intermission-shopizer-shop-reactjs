@@ -35,7 +35,7 @@ axios.interceptors.request.use(async (config) => {
     // Do something before request is sent
     config.baseURL = BASE_URL;
     const token = await getLocalData("token");
-    config.headers.common['Authorization'] = token ? 'Bearer ' + token : '';
+    config.headers.Authorization = token ? 'Bearer ' + token : '';
     return config;
 }, (error) => {
     // Do something with request error
@@ -53,15 +53,6 @@ axios.interceptors.response.use((response) => {
     // // Any status codes that falls outside the range of 2xx cause this function to trigger
     // // Do something with response error
 
-    const { response } = error;
-    // const originalRequest = config;
-
-    if (response.status === 401 || response.status === 404) {
-
-        return Promise.reject(error);
-    }
-    else {
-        return Promise.reject(error);
-    }
+    return Promise.reject(error);
 });
 

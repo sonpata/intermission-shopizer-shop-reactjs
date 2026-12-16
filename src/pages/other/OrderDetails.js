@@ -1,9 +1,7 @@
-import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState, useRef } from "react";
-import { Link } from "react-router-dom";
-// import { useToasts } from "react-toast-notifications";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { Link, useLocation, useParams } from "react-router";
+// import { useToasts } from "../../helpers/toast";
+import { BreadcrumbsItem } from "../../helpers/breadcrumbs";
 import { connect } from "react-redux";
 // import { getDiscountPrice } from "../../helpers/product";
 import constant from '../../util/constant';
@@ -12,13 +10,11 @@ import WebService from '../../util/webService';
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { isValidObject } from "../../util/helper";
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../helpers/multilanguage";
 import { setLoader } from "../../redux/actions/loaderActions";
 import { setProductID } from "../../redux/actions/productActions";
 import { useReactToPrint } from 'react-to-print';
 const OrderDetails = ({
-    location,
-    orderID,
     strings,
     setLoader,
     setProductID,
@@ -26,7 +22,8 @@ const OrderDetails = ({
     isLoading
 }) => {
     // const { addToast } = useToasts();
-    const { pathname } = location;
+    const { pathname } = useLocation();
+    const { id: orderID } = useParams();
     const componentRef = useRef();
     const [orderDetails, setorderDetails] = useState({});
     useEffect(() => {
@@ -55,17 +52,17 @@ const OrderDetails = ({
         setProductID(product.id)
     }
     const handlePrint = useReactToPrint({
-        content: () => componentRef.current,
+        contentRef: componentRef,
     });
     return (
         <Fragment>
-            <MetaTags>
-                <title>{merchant.name} | {strings["Order Details"]}</title>
+            <>
+                <title>{`${merchant.name} | ${strings["Order Details"]}`}</title>
                 {/* <meta
           name="description"
           content="Wishlist page of flone react minimalist eCommerce template."
         /> */}
-            </MetaTags>
+            </>
 
             <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
             <BreadcrumbsItem to={process.env.PUBLIC_URL + pathname}>
@@ -215,14 +212,8 @@ const OrderDetails = ({
     );
 };
 
-OrderDetails.propTypes = {
-    location: PropTypes.object
-};
-
-const mapStateToProps = (state, ownProps) => {
-    const order_id = ownProps.match.params.id;
+const mapStateToProps = (state) => {
     return {
-        orderID: order_id,
         merchant: state.merchantData.merchant,
         isLoading: state.loading.isLoading
     };

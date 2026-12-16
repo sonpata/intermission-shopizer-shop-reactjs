@@ -1,9 +1,8 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from 'react';
-import MetaTags from 'react-meta-tags';
-import { useHistory } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router";
 // import Paginator from 'react-hooks-paginator';
-import { BreadcrumbsItem } from 'react-breadcrumbs-dynamic';
+import { BreadcrumbsItem } from "../../helpers/breadcrumbs";
 import { connect } from 'react-redux';
 // import { getSortedProducts } from '../../helpers/product';
 import Layout from '../../layouts/Layout';
@@ -15,13 +14,13 @@ import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { isCheckValueAndSetParams } from '../../util/helper';
 import { setLoader } from "../../redux/actions/loaderActions";
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../helpers/multilanguage";
 import { setCategoryID } from "../../redux/actions/productActions";
 import ReactPaginate from 'react-paginate';
 
-const Category = ({ setCategoryID, isLoading, strings, location, defaultStore, currentLanguageCode, categoryID, setLoader, }) => {
+const Category = ({ setCategoryID, isLoading, strings, defaultStore, currentLanguageCode, categoryID, setLoader, }) => {
     const [layout, setLayout] = useState('grid three-column');
-    const history = useHistory();
+    const navigate = useNavigate();
     // const [sortType, setSortType] = useState('');
     const [categoryValue, setCategoryValue] = useState('');
     // const [filterSortType, setFilterSortType] = useState('');
@@ -41,7 +40,7 @@ const Category = ({ setCategoryID, isLoading, strings, location, defaultStore, c
     const [selectedManufature, setSelectedManufature] = useState([]);
     // const [sortedProducts, setSortedProducts] = useState([]);
 
-    const { pathname } = location;
+    const { pathname } = useLocation();
 
     const getLayout = (layout) => {
         setLayout(layout)
@@ -82,7 +81,7 @@ const Category = ({ setCategoryID, isLoading, strings, location, defaultStore, c
         // console.log(sortValue)
         // setCategoryValue(sortValue)
         setCategoryID(sortValue.id)
-        history.push("/category/" + sortValue.description.friendlyUrl)
+        navigate("/category/" + sortValue.description.friendlyUrl)
         // getProductList(categoryValue, selectedOption, selectedManufature)
     }
 
@@ -124,7 +123,7 @@ const Category = ({ setCategoryID, isLoading, strings, location, defaultStore, c
             // console.log(response.children);
             if (response) {
                 //console.log(response);
-                history.push(response.description.friendlyUrl)
+                navigate("/category/" + response.description.friendlyUrl)
                 setProductDetails(response);
                 // let temp = response.children;
                 // console.log(temp)
@@ -166,10 +165,10 @@ const Category = ({ setCategoryID, isLoading, strings, location, defaultStore, c
     }
     return (
         <Fragment>
-            <MetaTags>
+            <>
                 <title>{productDetails && productDetails.description.title}</title>
                 <meta name="description" content={productDetails && productDetails.description.metaDescription} />
-            </MetaTags>
+            </>
 
             <BreadcrumbsItem to={process.env.PUBLIC_URL + '/'}>{strings["Home"]}</BreadcrumbsItem>
             {productDetails && productDetails.parent !== null && <BreadcrumbsItem onClick={() => setCategoryID(productDetails.parent.id)} to={"/category/" + productDetails.parent.code}>{productDetails.parent.code}</BreadcrumbsItem>}
@@ -239,7 +238,6 @@ const Category = ({ setCategoryID, isLoading, strings, location, defaultStore, c
 }
 
 Category.propTypes = {
-    location: PropTypes.object,
     products: PropTypes.array
 }
 

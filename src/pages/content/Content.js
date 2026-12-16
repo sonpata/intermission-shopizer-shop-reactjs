@@ -1,14 +1,13 @@
 
 import React, { useEffect, Fragment, useState } from "react";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { BreadcrumbsItem } from "../../helpers/breadcrumbs";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { connect } from 'react-redux';
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../helpers/multilanguage";
 import { isCheckValueAndSetParams } from '../../util/helper';
 
 const Content = ({ strings, contentID, setLoader, currentLanguageCode }) => {
@@ -36,13 +35,13 @@ const Content = ({ strings, contentID, setLoader, currentLanguageCode }) => {
     }
     return (
         <Fragment>
-            <MetaTags>
+            <>
                 <title>{contentDetails && contentDetails.description.title}</title>
                 <meta
                     name="description"
                     content={contentDetails && contentDetails.description.metaDescription}
                 />
-            </MetaTags>
+            </>
 
             <BreadcrumbsItem to="/">{strings["Home"]}</BreadcrumbsItem>
             <BreadcrumbsItem to="/content">{contentDetails && contentDetails.description.name} </BreadcrumbsItem>

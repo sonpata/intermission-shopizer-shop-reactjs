@@ -1,0 +1,63 @@
+import React, { Fragment } from "react";
+import { Link, useLocation } from "react-router";
+import { BreadcrumbsItem } from "../../helpers/breadcrumbs";
+import Layout from "../../layouts/Layout";
+import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
+import { connect } from "react-redux";
+import { multilanguage } from "../../helpers/multilanguage";
+import { getLocalData } from "../../util/helper";
+const OrderConfirm = ({ orderID, strings, merchant }) => {
+  const { pathname } = useLocation();
+
+  return (
+    <Fragment>
+      <>
+        <title>{`${merchant.name} | ${strings["Order Confirm"]}`}</title>
+        {/* <meta
+          name="description"
+          content="404 page of flone react minimalist eCommerce template."
+        /> */}
+      </>
+      <BreadcrumbsItem to={"/"}>{strings["Home"]}</BreadcrumbsItem>
+      <BreadcrumbsItem to={pathname}>
+        {strings["Order Confirm"]}
+      </BreadcrumbsItem>
+      <Layout headerContainerClass="container-fluid"
+        headerPaddingClass="header-padding-2"
+        headerTop="visible">
+        {/* breadcrumb */}
+        <Breadcrumb />
+        <div className="error-area pt-40 pb-100">
+          <div className="container">
+            <div className="row justify-content-center">
+              <div className="col-xl-7 col-lg-8 text-center">
+                <div className="error">
+                  <h3>{strings["Order Completed"]}</h3>
+                  <h2>{strings["Thank you for ordering from importa"]}</h2>
+                  <p>
+                    {strings["Your order id is"]} <b>{orderID}</b> <br />{strings["An email with you order details has been sent to"]} {getLocalData('order-email')}
+                  </p>
+                  <p>
+                    {strings["Feedback"]}
+                  </p>
+                  <Link to={"/"} className="error-btn">
+                    {strings["Shop Now"]}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Layout>
+    </Fragment>
+  );
+};
+
+const mapStateToProps = state => {
+  return {
+    orderID: state.cartData.orderID,
+    merchant: state.merchantData.merchant
+  };
+};
+export default connect(mapStateToProps, null)(multilanguage(OrderConfirm));
+// export default OrderConfirm;

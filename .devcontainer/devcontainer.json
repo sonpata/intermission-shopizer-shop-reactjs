@@ -18,11 +18,8 @@
   ],
 
   "containerEnv": {
-    // reliable hot reload for the CRA dev server on bind-mounted sources
+    // reliable hot reload for the Vite dev server (see vite.config.js) on bind-mounted sources
     "CHOKIDAR_USEPOLLING": "true",
-    "WATCHPACK_POLLING": "true",
-    "BROWSER": "none",
-    "HOST": "0.0.0.0",
     "PORT": "3000",
     "CLAUDE_CONFIG_DIR": "/home/node/.claude",
     "HISTFILE": "/commandhistory/.bash_history"
@@ -35,7 +32,7 @@
 
   "forwardPorts": [3000],
   "portsAttributes": {
-    "3000": { "label": "Shop (react-scripts dev server)", "onAutoForward": "openBrowser" }
+    "3000": { "label": "Shop (Vite dev server)", "onAutoForward": "openBrowser" }
   },
 
   // 1. volumes start out root-owned -> hand them to the node user

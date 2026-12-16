@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Manage the React dev server in the background.
+# Manage the Vite dev server in the background.
 #   frontend start | stop | restart | status | logs
 set -euo pipefail
 
@@ -21,14 +21,14 @@ start() {
   fi
 
   cd "$APP_DIR"
-  if [[ ! -x node_modules/.bin/react-scripts ]]; then
+  if [[ ! -x node_modules/.bin/vite ]]; then
     echo "Installing dependencies..."
     npm ci
   fi
 
   mkdir -p "$RUN_DIR"
-  # setsid: own process group, so stop can kill react-scripts and its children
-  BROWSER=none PORT="$PORT" setsid npm start >"$LOG_FILE" 2>&1 < /dev/null &
+  # setsid: own process group, so stop can kill the dev server and its children
+  PORT="$PORT" setsid npm start >"$LOG_FILE" 2>&1 < /dev/null &
   echo $! >"$PID_FILE"
 
   echo -n "Starting frontend"

@@ -1,4 +1,4 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is built with [Vite](https://vite.dev).
 
 ## Available Scripts
 
@@ -8,7 +8,7 @@ Configure shopizer backend in public/env-config.js
 
 ## Tested with node v24 (requires node >= 22.22)
 
-Built with React 19, React Router 8, Redux Toolkit and Bootstrap 5.
+Built with React 19, React Router 8, Redux Toolkit, Bootstrap 5 and Vite 8.
 
 ### USING NPM
 

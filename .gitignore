@@ -104,3 +104,6 @@ dist
 #temporary configurations
 #env-config.js
 .frontend/
+
+# production build output
+build/

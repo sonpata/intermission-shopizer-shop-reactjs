@@ -797,8 +797,12 @@
 }
 
 .product-small-image-wrapper {
+  --swiper-navigation-sides-offset: 10px;
+
   .ht-swiper-button-nav {
     visibility: hidden;
+
+    width: 27px;
 
     opacity: 0;
     color: #333;
@@ -837,7 +841,7 @@
     }
   }
 
-  .swiper-container-vertical {
+  .swiper-vertical {
     height: 100%;
   }
 

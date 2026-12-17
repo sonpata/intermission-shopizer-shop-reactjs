@@ -1,4 +1,3 @@
-import "react-app-polyfill/ie11";
 import "react-app-polyfill/stable";
 import React from "react";
 import ReactDOM from "react-dom";
@@ -10,6 +9,10 @@ import { Provider } from "react-redux";
 import rootReducer from "./redux/reducers/rootReducer";
 // import products from "./data/products.json";
 import App from "./App";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/free-mode";
+import "swiper/css/effect-fade";
 import "./assets/scss/style.scss";
 import * as serviceWorker from "./serviceWorker";
 

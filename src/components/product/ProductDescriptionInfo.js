@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { connect } from "react-redux";
 // import { getProductCartQuantity } from "../../helpers/product";
 import { isValidObject } from "../../util/helper";
@@ -8,7 +8,7 @@ import { addToCart } from "../../redux/actions/cartActions";
 // import { addToWishlist } from "../../redux/actions/wishlistActions";
 // import { addToCompare } from "../../redux/actions/compareActions";
 // import Rating from "./sub-components/ProductRating";
-import StarRatings from 'react-star-ratings';
+import StarRatings from "./sub-components/StarRatings";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
@@ -260,7 +260,7 @@ const ProductDescriptionInfo = ({
       {
         //   product.affiliateLink ? (
         //   <div className="pro-details-quality">
-        //     <div className="pro-details-cart btn-hover ml-0">
+        //     <div className="pro-details-cart btn-hover ms-0">
         //       <a
         //         href={product.affiliateLink}
         //         rel="noopener noreferrer"

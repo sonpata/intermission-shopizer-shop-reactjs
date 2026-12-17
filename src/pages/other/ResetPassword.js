@@ -1,19 +1,17 @@
-import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import MetaTags from "react-meta-tags";
-import { Link, useHistory } from "react-router-dom";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { Link, useNavigate, useParams } from "react-router";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { useForm } from "react-hook-form";
-import { useToasts } from "react-toast-notifications";
+import { addToast } from "../../helpers/toast";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
 import { connect } from "react-redux";
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../redux/multilanguage";
 const resetForm = {
     password: {
         name: "password",
@@ -39,15 +37,15 @@ const resetForm = {
     },
 };
 
-const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultStore, storeCode, resetID }) => {
-    // const { pathname } = location;
-    const { addToast } = useToasts();
-    const history = useHistory();
+const ResetPassword = ({ merchant, strings, props, setLoader, defaultStore }) => {
+    const { code: storeCode, id: resetID } = useParams();
+    const navigate = useNavigate();
     const [isValid, setIsValid] = useState(true);
-    const { register, handleSubmit, errors, watch, setError, clearErrors, reset } = useForm({
+    const { register, handleSubmit, formState: { errors }, watch, setError, clearErrors, reset } = useForm({
         mode: "onChange",
         defaultValues: { password: "", repeatPassword: "" },
-        criteriaMode: "all"
+        criteriaMode: "all",
+        shouldUnregister: true
     });
     useEffect(() => {
         checkValidURL()
@@ -106,7 +104,7 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
             await WebService.post(action, param);
             // if (response) {
             reset({})
-            history.push('/login')
+            navigate('/login')
             addToast("You have successfully reset your password. you can now login as usual with your email address and your new password.", { appearance: "success", autoDismiss: true });
             // }
             setLoader(false)
@@ -118,13 +116,13 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
     }
     return (
         <Fragment>
-            <MetaTags>
-                <title>{merchant.name} | {strings["Reset Password"]}</title>
+            <>
+                <title>{`${merchant.name} | ${strings["Reset Password"]}`}</title>
                 {/* <meta
           name="description"
           content="Compare page of flone react minimalist eCommerce template."
         /> */}
-            </MetaTags>
+            </>
             <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
             <BreadcrumbsItem to={"/login"}>
                 {strings["Reset Password"]}
@@ -139,7 +137,7 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
                     <div className="login-register-area pt-100 pb-100">
                         <div className="container">
                             <div className="row">
-                                <div className="col-lg-7 col-md-12 ml-auto mr-auto">
+                                <div className="col-lg-7 col-md-12 ms-auto me-auto">
                                     <div className="login-register-wrapper">
                                         <Tab.Container defaultActiveKey={'forgot-password'}>
                                             <Nav variant="pills" className="login-register-tab-list">
@@ -156,12 +154,12 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
                                                             <form onSubmit={handleSubmit(onSubmit)} >
                                                                 <p>{strings["Reset Password Note"]}</p>
                                                                 <div className="login-input">
-                                                                    <input type="password" name={resetForm.password.name} ref={register(resetForm.password.validate)} placeholder={strings["Password"]} onChange={(e) => onPasswordChange(e)} />
+                                                                    <input type="password" {...register(resetForm.password.name, { ...resetForm.password.validate, onChange: (e) => onPasswordChange(e) })} placeholder={strings["Password"]} />
                                                                     {errors[resetForm.password.name] && <p className="error-msg">{errors[resetForm.password.name].message}</p>}
 
                                                                 </div>
                                                                 <div className="login-input">
-                                                                    <input type="password" name={resetForm.repeatPassword.name} ref={register(resetForm.repeatPassword.validate)} placeholder={strings["Repeat Password"]} onChange={(e) => onConfirmPassword(e)} />
+                                                                    <input type="password" {...register(resetForm.repeatPassword.name, { ...resetForm.repeatPassword.validate, onChange: (e) => onConfirmPassword(e) })} placeholder={strings["Repeat Password"]} />
                                                                     {errors[resetForm.repeatPassword.name] && <p className="error-msg">{errors[resetForm.repeatPassword.name].message}</p>}
 
                                                                 </div>
@@ -219,16 +217,9 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
     );
 };
 
-ResetPassword.propTypes = {
-    location: PropTypes.object
-};
-
-const mapStateToProps = (state, ownProps) => {
-    // console.log(ownProps);
+const mapStateToProps = state => {
     return {
         defaultStore: state.merchantData.defaultStore,
-        storeCode: ownProps.match.params.code,
-        resetID: ownProps.match.params.id,
         merchant: state.merchantData.merchant
     };
 };

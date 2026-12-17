@@ -1,5 +1,6 @@
 # build env
-FROM node:13.12.0-alpine as builder
+# must satisfy "engines" in package.json (React Router 8 needs Node >= 22.22)
+FROM node:24-alpine AS builder
 WORKDIR /app
 ENV PATH /app/node_modules/.bin:$PATH
 COPY package*.json ./

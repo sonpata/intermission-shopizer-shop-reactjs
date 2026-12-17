@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import React from "react";
 import { connect } from "react-redux";
-import { useToasts } from "react-toast-notifications";
+import { addToast } from "../../helpers/toast";
 // import { getDiscountPrice } from "../../helpers/product";
 import ProductImageGallery from "../../components/product/ProductImageGallery";
 import ProductDescriptionInfo from "../../components/product/ProductDescriptionInfo";
@@ -23,7 +23,6 @@ const ProductImageDescription = ({
   // const compareItem = compareItems.filter(
   //   compareItem => compareItem.id === product.id
   // )[0];
-  const { addToast } = useToasts();
   const finalProductPrice = product.originalPrice;
   const finalDiscountedPrice = product.finalPrice;
 

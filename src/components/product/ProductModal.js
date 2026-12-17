@@ -1,11 +1,7 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from "react";
 
-import Swiper from "react-id-swiper";
-import 'swiper/swiper.scss'
-
-//import { Swiper } from 'swiper/react';
-//import 'swiper/swiper.scss';
+import ProductThumbnailSlider from "./ProductThumbnailSlider";
 
 // import { getProductCartQuantity } from "../../helpers/product";
 import { Modal } from "react-bootstrap";
@@ -14,9 +10,12 @@ import { connect } from "react-redux";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
-import StarRatings from 'react-star-ratings';
-function ProductModal(props, strings) {
-  const { product, cartData, defaultStore, userData, finalproductprice, finaldiscountedprice, setLoader } = props;
+import StarRatings from "./sub-components/StarRatings";
+import { multilanguage } from "../../redux/multilanguage";
+// `strings` (translations) are injected by the multilanguage HOC; React 19 no longer passes a
+// second (legacy context) argument to function components, which this used to read them from.
+function ProductModal(props) {
+  const { strings, product, cartData, defaultStore, userData, finalproductprice, finaldiscountedprice, setLoader } = props;
 
 
 
@@ -24,8 +23,6 @@ function ProductModal(props, strings) {
   const [productPrice, setProductPrice] = useState(finalproductprice)
   const [isDiscount, setIsDiscount] = useState(product.discounted)
 
-  const [gallerySwiper, getGallerySwiper] = useState(null);
-  const [thumbnailSwiper, getThumbnailSwiper] = useState(null);
   const [selectedProductColor, setSelectedProductColor] = useState([]);
   // const [productStock, setProductStock] = useState();
   const [quantityCount, setQuantityCount] = useState(1);
@@ -44,49 +41,9 @@ function ProductModal(props, strings) {
 
   useEffect(() => {
     getDefualtsOption()
-    if (
-      gallerySwiper !== null &&
-      gallerySwiper.controller &&
-      thumbnailSwiper !== null &&
-      thumbnailSwiper.controller
-    ) {
-      gallerySwiper.controller.control = thumbnailSwiper;
-      thumbnailSwiper.controller.control = gallerySwiper;
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gallerySwiper, thumbnailSwiper]);
+  }, []);
 
-  const gallerySwiperParams = {
-    getSwiper: getGallerySwiper,
-    spaceBetween: 10,
-    loopedSlides: 4,
-    loop: false
-  };
-
-  const thumbnailSwiperParams = {
-    getSwiper: product.images.length > 4 && getThumbnailSwiper,
-    spaceBetween: 10,
-    slidesPerView: 4,
-    loopedSlides: 4,
-    touchRatio: 0.2,
-    freeMode: true,
-    loop: false,
-    slideToClickedSlide: true,
-    navigation: {
-      nextEl: product.images.length > 4 ? ".swiper-button-next" : '',
-      prevEl: product.images.length > 4 ? ".swiper-button-prev" : ''
-    },
-    renderPrevButton: () => (
-      <button className="swiper-button-prev ht-swiper-button-nav">
-        <i className="pe-7s-angle-left" />
-      </button>
-    ),
-    renderNextButton: () => (
-      <button className="swiper-button-next ht-swiper-button-nav">
-        <i className="pe-7s-angle-right" />
-      </button>
-    )
-  };
   const getDefualtsOption = async () => {
     let temp = [];
     if (product.options) {
@@ -167,43 +124,21 @@ function ProductModal(props, strings) {
           <div className="row">
             <div className="col-md-5 col-sm-12 col-xs-12">
               <div className="product-large-image-wrapper">
-                <Swiper {...gallerySwiperParams}>
-                  {product.images && product.images.length > 0 &&
-                    product.images.map((single, key) => {
-                      return (
-                        <div key={key}>
-                          <div className="single-image" >
-                            {currentImage != null &&
-                              <img
-                                src={currentImage}
-                                className="img-fluid"
-                                alt=""
-                              />
-                            }
-                          </div>
-                        </div>
-                      );
-                    })}
-                </Swiper>
+                <div className="single-image">
+                  {currentImage != null &&
+                    <img
+                      src={currentImage}
+                      className="img-fluid"
+                      alt=""
+                    />
+                  }
+                </div>
               </div>
               <div className="product-small-image-wrapper mt-15">
-                <Swiper {...thumbnailSwiperParams}>
-                  {product.images && product.images.length > 1 &&
-                    product.images.map((single, key) => {
-                      return (
-                        <div key={key}>
-                          <div className="single-image">
-                            <img
-                              onClick={() => setCurrentImage(single.imageUrl)}
-                              src={single.imageUrl}
-                              className="img-fluid"
-                              alt=""
-                            />
-                          </div>
-                        </div>
-                      );
-                    })}
-                </Swiper>
+                <ProductThumbnailSlider
+                  images={product.images}
+                  onSelect={index => setCurrentImage(product.images[index].imageUrl)}
+                />
               </div>
             </div>
             <div className="col-md-7 col-sm-12 col-xs-12">
@@ -492,4 +427,4 @@ const mapDispatchToProps = dispatch => {
     }
   }
 }
-export default connect(mapStateToProps, mapDispatchToProps)(ProductModal);
+export default connect(mapStateToProps, mapDispatchToProps)(multilanguage(ProductModal));

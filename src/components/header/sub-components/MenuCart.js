@@ -1,13 +1,12 @@
 import PropTypes from "prop-types";
 import React, { Fragment } from "react";
-import { Link } from "react-router-dom";
-import { useToasts } from "react-toast-notifications";
+import { Link } from "react-router";
+import { addToast } from "../../../helpers/toast";
 import { isValidObject } from "../../../util/helper";
 import { connect } from "react-redux";
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../../redux/multilanguage";
 const MenuCart = ({ cartData, deleteFromCart, defaultStore, strings }) => {
   // let cartTotalPrice = 0;
-  const { addToast } = useToasts();
   return (
     <div className="shopping-cart-content">
       {isValidObject(cartData) && cartData.products.length > 0 ? (

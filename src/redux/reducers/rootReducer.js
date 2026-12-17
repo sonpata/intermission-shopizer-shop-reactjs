@@ -5,8 +5,8 @@ import storeReducer from "./storeReducer";
 import loaderReducer from "./loaderReducer";
 import userReducer from "./userReducer";
 import contentReducer from "./contentReducer";
-import { combineReducers } from "redux";
-import { createMultilanguageReducer } from "redux-multilanguage";
+import { combineReducers } from "@reduxjs/toolkit";
+import { createMultilanguageReducer } from "../multilanguage";
 
 const rootReducer = combineReducers({
   multilanguage: createMultilanguageReducer({ currentLanguageCode: "en" }),

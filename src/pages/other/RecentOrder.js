@@ -1,9 +1,7 @@
-import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router";
 // import { useToasts } from "react-toast-notifications";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import { connect } from "react-redux";
 // import { getDiscountPrice } from "../../helpers/product";
 import constant from '../../util/constant';
@@ -15,19 +13,18 @@ import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { isValidObject } from "../../util/helper";
 import { setLoader } from "../../redux/actions/loaderActions";
 import { setProductID } from "../../redux/actions/productActions";
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../redux/multilanguage";
 import ReactPaginate from 'react-paginate';
 const RecentOrder = ({
   strings,
-  location,
   setLoader,
   setProductID,
   merchant,
   isLoading
 }) => {
   const pageLimit = 5;
-  const history = useHistory();
-  const { pathname } = location;
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [orderData, setOrderData] = useState({});
   // const [currentPage, setCurrentPage] = useState(0);
   const [offset, setOffset] = useState(1);
@@ -58,13 +55,13 @@ const RecentOrder = ({
   }
   return (
     <Fragment>
-      <MetaTags>
-        <title>{merchant.name} | {strings["Recent Orders"]}</title>
+      <>
+        <title>{`${merchant.name} | ${strings["Recent Orders"]}`}</title>
         {/* <meta
           name="description"
           content="Wishlist page of flone react minimalist eCommerce template."
         /> */}
-      </MetaTags>
+      </>
 
       <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + pathname}>
@@ -93,7 +90,7 @@ const RecentOrder = ({
                               <thead>
                                 <tr className="order-header">
                                   <th>{strings["Order Id"]} :  {order.id}</th>
-                                  <th onClick={() => history.push("/order-details/" + order.id)} style={{ cursor: 'pointer' }}>{strings["View Details"]}</th>
+                                  <th onClick={() => navigate("/order-details/" + order.id)} style={{ cursor: 'pointer' }}>{strings["View Details"]}</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -185,10 +182,6 @@ const RecentOrder = ({
       </Layout>
     </Fragment>
   );
-};
-
-RecentOrder.propTypes = {
-  location: PropTypes.object
 };
 
 const mapStateToProps = state => {

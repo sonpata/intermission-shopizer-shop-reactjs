@@ -56,9 +56,9 @@ const cartReducer = (state = initState, action) => {
   }
 
   if (action.type === DELETE_FROM_CART) {
-    let index = cartItems.cartItems.products.findIndex(order => order.id === product.id);
-    cartItems.cartItems.products.splice(index, 1);
-    if (cartItems.cartItems.products.length === 0) {
+    // build a new products array instead of mutating the stored one (state must stay immutable)
+    const products = (cartItems.cartItems.products || []).filter(order => order.id !== product.id);
+    if (products.length === 0) {
       //remove from local storage
       //remove from cookie
       var cart_cookie = window._env_.APP_MERCHANT + '_shopizer_cart';
@@ -68,14 +68,14 @@ const cartReducer = (state = initState, action) => {
       return {
         ...state,
         cartItems: {},
-        cartCount: cartItems.cartItems.products.length,
+        cartCount: 0,
         cartID: ''
       }
     } else {
       return {
         ...state,
-        cartCount: cartItems.cartItems.products.length,
-        cartItems: cartItems.cartItems,
+        cartCount: products.length,
+        cartItems: { ...cartItems.cartItems, products },
       }
     }
 

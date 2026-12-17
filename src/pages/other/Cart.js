@@ -1,11 +1,10 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from "react";
-import { multilanguage } from "redux-multilanguage";
-import { Link, useHistory } from "react-router-dom";
-import { useToasts } from "react-toast-notifications";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
-// import { Redirect } from 'react-router-dom';
+import { multilanguage } from "../../redux/multilanguage";
+import { Link, useNavigate, useLocation } from "react-router";
+import { addToast } from "../../helpers/toast";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
+// import { Redirect } from "react-router";
 import { connect } from "react-redux";
 // import { getDiscountPrice } from "../../helpers/product";
 import { isValidObject } from "../../util/helper";
@@ -71,7 +70,6 @@ const couponCode = {
 //   },
 // };
 const Cart = ({
-  location,
   cartID,
   defaultStore,
   decreaseQuantity,
@@ -89,9 +87,8 @@ const Cart = ({
   // deleteAllFromCart,
 
 }) => {
-  const { addToast } = useToasts();
-  const { pathname } = location;
-  const history = useHistory();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [cartItems, setCartItems] = useState({})
   // const cartTotalPrice = cartItems.displaySubTotal;
   // const grandTotalPrice = cartItems.displaySubTotal;
@@ -99,9 +96,9 @@ const Cart = ({
   const {
     register: codeRef,
     handleSubmit: codeSubmit,
-    errors: codeErr
+    formState: { errors: codeErr }
   } =
-    useForm({ mode: 'onChange' });
+    useForm({ mode: 'onChange', shouldUnregister: true });
 
   // const [shippingOptions, setShippingOptions] = useState();
   const [shippingOptions] = useState();
@@ -109,7 +106,7 @@ const Cart = ({
   useEffect(() => {
     getCartData()
     // if (!isValidObject(cartItems)) {
-    //   history.push('/')
+    //   navigate('/')
     // }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -125,7 +122,7 @@ const Cart = ({
       } catch (error) {
         console.log(error, 'jaimin')
         setTimeout(() => {
-          history.push('/')
+          navigate('/')
         }, 200);
       }
     }
@@ -146,7 +143,7 @@ const Cart = ({
     } catch (error) {
       setLoader(false)
       setTimeout(() => {
-        history.push('/')
+        navigate('/')
       }, 200);
 
     }
@@ -156,7 +153,7 @@ const Cart = ({
       deleteFromCart(cartItems.code, value, defaultStore, addToast)
     });
     //go to home page
-    history.push('/');
+    navigate('/');
 
   }
 
@@ -206,13 +203,13 @@ const Cart = ({
   }
   return (
     <Fragment>
-      <MetaTags>
-        <title>{merchant.name} | {strings["Place your order"]}</title>
+      <>
+        <title>{`${merchant.name} | ${strings["Place your order"]}`}</title>
         {/* <meta
           name="description"
           content="Cart page of flone react shopizer eCommerce template."
         /> */}
-      </MetaTags>
+      </>
 
       <BreadcrumbsItem to="/">{strings["Home"]}</BreadcrumbsItem>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + pathname}>
@@ -421,7 +418,7 @@ const Cart = ({
                             <div className="discount-code">
                               <p>{strings["Enter your coupon code if you have one."]}</p>
                               <form onSubmit={codeSubmit(applyPromoCode)}>
-                                <input type="text" name={couponCode.code.name} ref={codeRef(couponCode.code.validate)} />
+                                <input type="text" {...codeRef(couponCode.code.name, couponCode.code.validate)} />
                                 {codeErr[couponCode.code.name] && <p className="error-msg">{codeErr[couponCode.code.name].message}</p>}
                                 <button className="cart-btn-2" type="submit">
                                   {strings["Apply Coupon"]}
@@ -509,7 +506,6 @@ Cart.propTypes = {
   // currency: PropTypes.object,
   decreaseQuantity: PropTypes.func,
   increaseQuantity: PropTypes.func,
-  location: PropTypes.object,
   deleteAllFromCart: PropTypes.func,
   deleteFromCart: PropTypes.func
 };

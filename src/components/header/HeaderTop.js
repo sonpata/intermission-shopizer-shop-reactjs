@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../redux/multilanguage";
 import { connect } from "react-redux";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';

@@ -5,7 +5,7 @@ const HeroSliderStatic = ({ string, pitch1, pitch2, pitch3, sliderText, sliderIm
 
 
     <div className="row">
-      <div className="col-md-4 ml-auto order-md-2 align-self-start">
+      <div className="col-md-4 ms-auto order-md-2 align-self-start">
         <div className="site-block-cover-content">
 
           <h2 className="sub-title">{pitch1}</h2>

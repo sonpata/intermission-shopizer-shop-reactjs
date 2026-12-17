@@ -1,13 +1,13 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState } from "react";
-import { Link } from "react-router-dom";
-import { useToasts } from "react-toast-notifications";
+import { Link } from "react-router";
+import { addToast } from "../../helpers/toast";
 // import { getDiscountPrice } from "../../helpers/product";
 // import Rating from "./sub-components/ProductRating";
 import ProductModal from "./ProductModal";
 import { setProductID } from "../../redux/actions/productActions";
 import { connect } from "react-redux";
-import StarRatings from 'react-star-ratings';
+import StarRatings from "./sub-components/StarRatings";
 const ProductGridListSingle = ({
   product,
   // currency,
@@ -25,8 +25,6 @@ const ProductGridListSingle = ({
   strings
 }) => {
   const [modalShow, setModalShow] = useState(false);
-  const { addToast } = useToasts();
-
   // const discountedPrice = getDiscountPrice(product.price, product.discount);
   const finalProductPrice = product.originalPrice;
   const finalDiscountedPrice = product.finalPrice;

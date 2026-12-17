@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import React from "react";
-import { Link } from "react-router-dom";
-import { multilanguage } from "redux-multilanguage";
+import { Link } from "react-router";
+import { multilanguage } from "../../../redux/multilanguage";
 import { connect } from "react-redux";
 import { setCategoryID } from "../../../redux/actions/productActions";
 import { setContent } from "../../../redux/actions/contentAction";

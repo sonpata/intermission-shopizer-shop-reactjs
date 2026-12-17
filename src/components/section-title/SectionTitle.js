@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React from "react";
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../redux/multilanguage";
 const SectionTitle = ({
   titleText,
   positionClass,

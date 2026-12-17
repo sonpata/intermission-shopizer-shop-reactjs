@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import React from "react";
-import { changeLanguage } from "redux-multilanguage";
-import { multilanguage } from "redux-multilanguage";
+import { changeLanguage } from "../../../redux/multilanguage";
+import { multilanguage } from "../../../redux/multilanguage";
 import { connect } from "react-redux";
 const LanguageCurrencyChanger = ({
   // currency,

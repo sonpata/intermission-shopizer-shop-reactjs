@@ -1,21 +1,20 @@
-import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { useNavigate, useLocation } from "react-router";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import Card from "react-bootstrap/Card";
 import Accordion from "react-bootstrap/Accordion";
+import { useAccordionButton } from "react-bootstrap/AccordionButton";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { useForm, Controller } from "react-hook-form";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
-import { useToasts } from "react-toast-notifications";
+import { addToast } from "../../helpers/toast";
 import { connect } from "react-redux";
 import { getState, getCountry, getShippingState } from "../../redux/actions/userAction";
 import Script from 'react-load-script';
-import { multilanguage } from "redux-multilanguage";
+import { multilanguage } from "../../redux/multilanguage";
 import SweetAlert from 'react-bootstrap-sweetalert';
 import { deleteAllFromCart } from "../../redux/actions/cartActions";
 import { setUser } from "../../redux/actions/userAction";
@@ -274,41 +273,50 @@ const billingForm = {
     }
   },
 }
-const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, location, setLoader, getState, getCountry, getShippingState, countryData, stateData, shipStateData, userData }) => {
-  const { pathname } = location;
-  const { addToast } = useToasts();
-  const history = useHistory();
+// Header button that opens/closes the accordion section with the given eventKey
+const AccordionToggle = ({ eventKey, children }) => {
+  const onClick = useAccordionButton(eventKey);
+  return <button type="button" onClick={onClick}>{children}</button>;
+};
+
+const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, setLoader, getState, getCountry, getShippingState, countryData, stateData, shipStateData, userData }) => {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [isDeleted, setIsDeleted] = useState(false)
-  const { register, handleSubmit, errors, watch, setError, clearErrors, reset } = useForm({
+  const { register, handleSubmit, formState: { errors }, watch, setError, clearErrors, reset } = useForm({
     mode: "onChange",
-    criteriaMode: "all"
+    criteriaMode: "all",
+    shouldUnregister: true
   });
   const {
     register: billingRef,
-    errors: billingErr,
+    formState: { errors: billingErr },
     handleSubmit: billingSubmit,
     control, setValue
   } = useForm({
-    mode: "onChange"
+    mode: "onChange",
+    shouldUnregister: true
   });
   const {
     register: deliveryRef,
-    errors: deliveryErr,
+    formState: { errors: deliveryErr },
     handleSubmit: deliverySubmit,
     control: deliveryControl,
     setValue: setDeliveryValue
   } = useForm({
-    mode: "onChange"
+    mode: "onChange",
+    shouldUnregister: true
   });
   const {
     register: accountRef,
-    errors: accountErr,
+    formState: { errors: accountErr },
     handleSubmit: accountSubmit,
     // control: accountControl,
     setValue: setAccountValue,
     // watch: deliveryWatch,
   } = useForm({
-    mode: "onChange"
+    mode: "onChange",
+    shouldUnregister: true
   });
 
   useEffect(() => {
@@ -361,7 +369,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
       //   // setConfig(response)
     }
     catch (error) {
-      history.push('/login')
+      navigate('/login')
     }
   }
   const onChangePassword = async (data) => {
@@ -644,7 +652,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
       await WebService.delete(action);
 
       addToast("Your account has been deleted successfully.", { appearance: "success", autoDismiss: true });
-      history.push('/login')
+      navigate('/login')
       setUser('')
       setLocalData('token', '')
       deleteAllFromCart()
@@ -656,13 +664,13 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
   }
   return (
     <Fragment>
-      <MetaTags>
-        <title>{merchant.name} | {strings["My Account"]}</title>
+      <>
+        <title>{`${merchant.name} | ${strings["My Account"]}`}</title>
         {/* <meta
           name="description"
           content="Compare page of flone react minimalist eCommerce template."
         /> */}
-      </MetaTags>
+      </>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + pathname}>
         {strings["My Account"]}
@@ -675,16 +683,16 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
         <div className="myaccount-area pb-80 pt-100">
           <div className="container">
             <div className="row">
-              <div className="ml-auto mr-auto col-lg-9">
+              <div className="ms-auto me-auto col-lg-9">
                 <div className="myaccount-wrapper">
                   <Accordion defaultActiveKey="3">
                     <Card className="single-my-account mb-20">
                       <Card.Header className="panel-heading">
-                        <Accordion.Toggle variant="link" eventKey="3">
+                        <AccordionToggle eventKey="3">
                           <h3 className="panel-title">
                             <span>1 .</span> {strings["Your account"]}
                           </h3>
-                        </Accordion.Toggle>
+                        </AccordionToggle>
                       </Card.Header>
                       <Accordion.Collapse eventKey="3">
                         <Card.Body>
@@ -697,14 +705,14 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-12 col-md-12">
                                   <div className="billing-info">
                                     <label>{strings["User Name"]}</label>
-                                    <input type="text" name={accountForm.username.name} disabled ref={accountRef(accountForm.username.validate)} />
+                                    <input type="text" disabled {...accountRef(accountForm.username.name, accountForm.username.validate)} />
                                     {accountErr[accountForm.username.name] && <p className="error-msg">{errors[accountForm.username.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-12 col-md-12">
                                   <div className="billing-info">
                                     <label>{strings["Email address"]}</label>
-                                    <input type="text" name={accountForm.email.name} ref={accountRef(accountForm.email.validate)} />
+                                    <input type="text" {...accountRef(accountForm.email.name, accountForm.email.validate)} />
                                     {accountErr[accountForm.email.name] && <p className="error-msg">{accountErr[accountForm.email.name].message}</p>}
 
                                   </div>
@@ -724,11 +732,11 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
 
                     <Card className="single-my-account mb-20">
                       <Card.Header className="panel-heading">
-                        <Accordion.Toggle variant="link" eventKey="0">
+                        <AccordionToggle eventKey="0">
                           <h3 className="panel-title">
                             <span>2 .</span> {strings["Billing Address"]}{" "}
                           </h3>
-                        </Accordion.Toggle>
+                        </AccordionToggle>
                       </Card.Header>
                       <Accordion.Collapse eventKey="0">
                         <Card.Body>
@@ -742,21 +750,21 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-6 col-md-6">
                                   <div className="billing-info">
                                     <label>{strings["First Name"]}</label>
-                                    <input type="text" name={billingForm.firstName.name} ref={billingRef(billingForm.firstName.validate)} />
+                                    <input type="text" {...billingRef(billingForm.firstName.name, billingForm.firstName.validate)} />
                                     {billingErr[billingForm.firstName.name] && <p className="error-msg">{billingErr[billingForm.firstName.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-6 col-md-6">
                                   <div className="billing-info">
                                     <label>{strings["Last Name"]}</label>
-                                    <input type="text" name={billingForm.lastName.name} ref={billingRef(billingForm.lastName.validate)} />
+                                    <input type="text" {...billingRef(billingForm.lastName.name, billingForm.lastName.validate)} />
                                     {billingErr[billingForm.lastName.name] && <p className="error-msg">{billingErr[billingForm.lastName.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-12">
                                   <div className="billing-info mb-20">
                                     <label>{strings["Company Name"]}</label>
-                                    <input type="text" name={billingForm.company.name} ref={billingRef(billingForm.company.validate)} />
+                                    <input type="text" {...billingRef(billingForm.company.name, billingForm.company.validate)} />
                                   </div>
                                 </div>
                                 <div className="col-lg-12">
@@ -771,8 +779,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                       placeholder={strings["House number and street name"]}
                                       type="text"
                                       id="autocomplete"
-                                      name={billingForm.address.name}
-                                      ref={billingRef(billingForm.address.validate)}
+                                      {...billingRef(billingForm.address.name, billingForm.address.validate)}
                                     />
                                     {billingErr[billingForm.address.name] && <p className="error-msg">{billingErr[billingForm.address.name].message}</p>}
                                   </div>
@@ -784,7 +791,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                       name={billingForm.country.name}
                                       control={control}
                                       rules={billingForm.country.validate}
-                                      render={props => {
+                                      render={({ field: props }) => {
                                         return (
                                           <select onChange={(e) => { props.onChange(e.target.value); getState(e.target.value); }} value={props.value}>
                                             <option>{strings["Select a country"]}</option>
@@ -810,7 +817,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                           name={billingForm.stateProvince.name}
                                           control={control}
                                           rules={billingForm.stateProvince.validate}
-                                          render={props => {
+                                          render={({ field: props }) => {
                                             return (
                                               <select onChange={(e) => props.onChange(e.target.value)} value={props.value}>
                                                 <option>{strings["Select a state"]}</option>
@@ -823,7 +830,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                           }}
                                         />
                                         :
-                                        <input type="text" name={billingForm.stateProvince.name} ref={billingRef(billingForm.stateProvince.validate)} />
+                                        <input type="text" {...billingRef(billingForm.stateProvince.name, billingForm.stateProvince.validate)} />
                                     }
                                     {billingErr[billingForm.stateProvince.name] && <p className="error-msg">{billingErr[billingForm.stateProvince.name].message}</p>}
 
@@ -833,14 +840,14 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-6 col-md-6">
                                   <div className="billing-info mb-20">
                                     <label>{strings["Town/City"]}</label>
-                                    <input type="text" name={billingForm.city.name} ref={billingRef(billingForm.city.validate)} />
+                                    <input type="text" {...billingRef(billingForm.city.name, billingForm.city.validate)} />
                                     {billingErr[billingForm.city.name] && <p className="error-msg">{billingErr[billingForm.city.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-6 col-md-6">
                                   <div className="billing-info mb-20">
                                     <label>{strings["Postcode"]}</label>
-                                    <input type="text" name={billingForm.postalCode.name} ref={billingRef(billingForm.postalCode.validate)} />
+                                    <input type="text" {...billingRef(billingForm.postalCode.name, billingForm.postalCode.validate)} />
                                     {billingErr[billingForm.postalCode.name] && <p className="error-msg">{billingErr[billingForm.postalCode.name].message}</p>}
                                   </div>
                                 </div>
@@ -854,7 +861,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-6 col-md-6">
                                   <div className="billing-info">
                                     <label>{strings["Phone"]}</label>
-                                    <input type="number" name={billingForm.phone.name} ref={billingRef(billingForm.phone.validate)} />
+                                    <input type="number" {...billingRef(billingForm.phone.name, billingForm.phone.validate)} />
                                     {billingErr[billingForm.phone.name] && <p className="error-msg">{billingErr[billingForm.phone.name].message}</p>}
                                   </div>
                                 </div>
@@ -871,11 +878,11 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                     </Card>
                     <Card className="single-my-account mb-20">
                       <Card.Header className="panel-heading">
-                        <Accordion.Toggle variant="link" eventKey="1">
+                        <AccordionToggle eventKey="1">
                           <h3 className="panel-title">
                             <span>3 .</span> {strings["Delivery Address"]}{" "}
                           </h3>
-                        </Accordion.Toggle>
+                        </AccordionToggle>
                       </Card.Header>
                       <Accordion.Collapse eventKey="1">
                         <Card.Body>
@@ -889,21 +896,21 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-6 col-md-6">
                                   <div className="billing-info">
                                     <label>{strings["First Name"]}</label>
-                                    <input type="text" name={billingForm.shipFirstName.name} ref={deliveryRef(billingForm.shipFirstName.validate)} />
+                                    <input type="text" {...deliveryRef(billingForm.shipFirstName.name, billingForm.shipFirstName.validate)} />
                                     {deliveryErr[billingForm.shipFirstName.name] && <p className="error-msg">{deliveryErr[billingForm.shipFirstName.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-6 col-md-6">
                                   <div className="billing-info">
                                     <label>{strings["Last Name"]}</label>
-                                    <input type="text" name={billingForm.shipLastName.name} ref={deliveryRef(billingForm.shipLastName.validate)} />
+                                    <input type="text" {...deliveryRef(billingForm.shipLastName.name, billingForm.shipLastName.validate)} />
                                     {deliveryErr[billingForm.shipLastName.name] && <p className="error-msg">{deliveryErr[billingForm.shipLastName.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-12">
                                   <div className="billing-info mb-20">
                                     <label>{strings["Company Name"]}</label>
-                                    <input type="text" name={billingForm.shipCompany.name} ref={deliveryRef(billingForm.shipCompany.validate)} />
+                                    <input type="text" {...deliveryRef(billingForm.shipCompany.name, billingForm.shipCompany.validate)} />
                                   </div>
                                 </div>
                                 <div className="col-lg-12">
@@ -918,8 +925,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                       placeholder="House number and street name"
                                       type="text"
                                       id="autocomplete1"
-                                      name={billingForm.shipAddress.name}
-                                      ref={deliveryRef(billingForm.shipAddress.validate)}
+                                      {...deliveryRef(billingForm.shipAddress.name, billingForm.shipAddress.validate)}
                                     />
                                     {deliveryErr[billingForm.shipAddress.name] && <p className="error-msg">{deliveryErr[billingForm.shipAddress.name].message}</p>}
                                   </div>
@@ -931,7 +937,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                       name={billingForm.shipCountry.name}
                                       control={deliveryControl}
                                       rules={billingForm.shipCountry.validate}
-                                      render={props => {
+                                      render={({ field: props }) => {
                                         return (
                                           <select onChange={(e) => { props.onChange(e.target.value); getShippingState(e.target.value); }} value={props.value}>
                                             <option>{strings["Select a country"]}</option>
@@ -957,7 +963,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                           name={billingForm.shipStateProvince.name}
                                           control={deliveryControl}
                                           rules={billingForm.shipStateProvince.validate}
-                                          render={props => {
+                                          render={({ field: props }) => {
                                             return (
                                               <select onChange={(e) => props.onChange(e.target.value)} value={props.value}>
                                                 <option>{strings["Select a state"]}</option>
@@ -970,7 +976,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                           }}
                                         />
                                         :
-                                        <input type="text" name={billingForm.shipStateProvince.name} ref={deliveryRef(billingForm.shipStateProvince.validate)} />
+                                        <input type="text" {...deliveryRef(billingForm.shipStateProvince.name, billingForm.shipStateProvince.validate)} />
                                     }
                                     {deliveryErr[billingForm.shipStateProvince.name] && <p className="error-msg">{deliveryErr[billingForm.shipStateProvince.name].message}</p>}
 
@@ -980,14 +986,14 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-6 col-md-6">
                                   <div className="billing-info mb-20">
                                     <label>{strings["Town/City"]}</label>
-                                    <input type="text" name={billingForm.shipCity.name} ref={deliveryRef(billingForm.shipCity.validate)} />
+                                    <input type="text" {...deliveryRef(billingForm.shipCity.name, billingForm.shipCity.validate)} />
                                     {deliveryErr[billingForm.shipCity.name] && <p className="error-msg">{deliveryErr[billingForm.shipCity.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-6 col-md-6">
                                   <div className="billing-info mb-20">
                                     <label>{strings["Postcode"]}</label>
-                                    <input type="text" name={billingForm.shipPostalCode.name} ref={deliveryRef(billingForm.shipPostalCode.validate)} />
+                                    <input type="text" {...deliveryRef(billingForm.shipPostalCode.name, billingForm.shipPostalCode.validate)} />
                                     {deliveryErr[billingForm.shipPostalCode.name] && <p className="error-msg">{deliveryErr[billingForm.shipPostalCode.name].message}</p>}
                                   </div>
                                 </div>
@@ -1001,7 +1007,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-6 col-md-6">
                                   <div className="billing-info">
                                     <label>{strings["Phone"]}</label>
-                                    <input type="number" name={billingForm.shipPhone.name} ref={deliveryRef(billingForm.shipPhone.validate)} />
+                                    <input type="number" {...deliveryRef(billingForm.shipPhone.name, billingForm.shipPhone.validate)} />
                                     {deliveryErr[billingForm.shipPhone.name] && <p className="error-msg">{deliveryErr[billingForm.shipPhone.name].message}</p>}
                                   </div>
                                 </div>
@@ -1018,11 +1024,11 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                     </Card>
                     <Card className="single-my-account mb-20">
                       <Card.Header className="panel-heading">
-                        <Accordion.Toggle variant="link" eventKey="2">
+                        <AccordionToggle eventKey="2">
                           <h3 className="panel-title">
                             <span>4 .</span> {strings["Change your password"]}
                           </h3>
-                        </Accordion.Toggle>
+                        </AccordionToggle>
                       </Card.Header>
                       <Accordion.Collapse eventKey="2">
                         <Card.Body>
@@ -1035,14 +1041,14 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-12 col-md-12">
                                   <div className="billing-info">
                                     <label>{strings["User Name"]}</label>
-                                    <input type="text" name={changePasswordForm.userName.name} ref={register(changePasswordForm.userName.validate)} />
+                                    <input type="text" {...register(changePasswordForm.userName.name, changePasswordForm.userName.validate)} />
                                     {errors[changePasswordForm.userName.name] && <p className="error-msg">{errors[changePasswordForm.userName.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-12 col-md-12">
                                   <div className="billing-info">
                                     <label>{strings["Current Password"]}</label>
-                                    <input type="password" name={changePasswordForm.currentPassword.name} ref={register(changePasswordForm.currentPassword.validate)} />
+                                    <input type="password" {...register(changePasswordForm.currentPassword.name, changePasswordForm.currentPassword.validate)} />
                                     {errors[changePasswordForm.currentPassword.name] && <p className="error-msg">{errors[changePasswordForm.currentPassword.name].message}</p>}
 
                                   </div>
@@ -1050,14 +1056,14 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-12 col-md-12">
                                   <div className="billing-info">
                                     <label>{strings["Password"]}</label>
-                                    <input type="password" onChange={(e) => onPasswordChange(e)} name={changePasswordForm.password.name} ref={register(changePasswordForm.password.validate)} />
+                                    <input type="password" {...register(changePasswordForm.password.name, { ...changePasswordForm.password.validate, onChange: (e) => onPasswordChange(e) })} />
                                     {errors[changePasswordForm.password.name] && <p className="error-msg">{errors[changePasswordForm.password.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-12 col-md-12">
                                   <div className="billing-info">
                                     <label>{strings["Repeat Password"]}Repeat Password</label>
-                                    <input type="password" onChange={(e) => onConfirmPassword(e)} name={changePasswordForm.repeatPassword.name} ref={register(changePasswordForm.repeatPassword.validate)} />
+                                    <input type="password" {...register(changePasswordForm.repeatPassword.name, { ...changePasswordForm.repeatPassword.validate, onChange: (e) => onConfirmPassword(e) })} />
                                     {errors[changePasswordForm.repeatPassword.name] && <p className="error-msg">{errors[changePasswordForm.repeatPassword.name].message}</p>}
                                   </div>
                                 </div>
@@ -1076,11 +1082,11 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                     <Card className="single-my-account mb-20">
                       <Card.Header className="panel-heading">
                         {/* */}
-                        <Accordion.Toggle variant="link" eventKey="4">
+                        <AccordionToggle eventKey="4">
                           <h3 className="panel-title">
                             <span>5 .</span> {strings["Account Management"]}
                           </h3>
-                        </Accordion.Toggle>
+                        </AccordionToggle>
                       </Card.Header>
                       <Accordion.Collapse eventKey="4">
                         <Card.Body>
@@ -1133,9 +1139,6 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
   );
 };
 
-MyAccount.propTypes = {
-  location: PropTypes.object
-};
 const mapStateToProps = (state) => {
   return {
     countryData: state.userData.country,

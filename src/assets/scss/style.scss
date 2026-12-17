@@ -1,9 +1,19 @@
-@import "~bootstrap/scss/bootstrap.scss";
-@import "~swiper/css/swiper.css";
-@import "~animate.css/animate.min.css";
-@import "~lightgallery.js/dist/css/lightgallery.css";
-@import "~react-modal-video/scss/modal-video.scss";
+// Keep the Bootstrap 4 grid (30px gutters, no xxl step) and link styling the theme was designed for
+$grid-gutter-width: 30px;
+$grid-breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px);
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px);
+$link-color: #007bff;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$form-label-margin-bottom: 0.5rem;
+
+@import "bootstrap/scss/bootstrap";
+@import "animate.css/animate.min.css";
 @import "../css/icons.min.css";
+
+label {
+  margin-bottom: $form-label-margin-bottom;
+}
 
 @import "variables";
 @import "helper";

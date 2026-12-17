@@ -743,12 +743,13 @@
     }
   }
 
-  .react_lightgallery_item {
+  .swiper-slide > button {
+    z-index: 2;
     position: absolute;
     top: 20px;
     right: 20px;
 
-    button {
+    & {
       font-size: 30px;
 
       padding: 0;

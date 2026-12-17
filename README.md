@@ -1,28 +1,22 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The shop front end: React 19, React Router, Redux Toolkit and Bootstrap 5, built with [Vite](https://vite.dev).
 
 ## Available Scripts
 
-In the project directory, you can run the commands below
-
 Configure shopizer backend in public/env-config.js
 
-## Tested with node  v16.13.0
+Requires Node 22.22 or newer.
 
-### USING NPM
-
-### `npm i`
-
-If it fails run the following
-
-### `npm install --legacy-peer-deps`
-
-### `npm run dev`
-
-http://localhost:3000
+| Command           | Description                              |
+|-------------------|------------------------------------------|
+| `npm ci`          | install dependencies                     |
+| `npm run dev`     | dev server on http://localhost:3000      |
+| `npm run build`   | production build into `build/`           |
+| `npm run preview` | serve the production build locally       |
+| `npm run lint`    | lint `src/`                              |
 
 ## Devcontainer
 
-The repository ships a devcontainer (`.devcontainer/devcontainer.json`) with Node 16 and [Claude Code](https://claude.com/claude-code) preinstalled. Dependencies are installed automatically when the container is created.
+The repository ships a devcontainer (`.devcontainer/devcontainer.json`) with Node 22 and [Claude Code](https://claude.com/claude-code) preinstalled. Dependencies are installed automatically when the container is created.
 
 Open the folder in VS Code (or IntelliJ) and choose **Reopen in Container**. Port 3000 is forwarded to the host.
 

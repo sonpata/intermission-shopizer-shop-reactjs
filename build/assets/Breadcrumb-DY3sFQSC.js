@@ -1,0 +1,1 @@
+import{_ as e,n as t,rt as n,t as r}from"./index-CDqQ1KlV.js";n();var i=t(),a=r(),o=()=>a.jsx(`div`,{className:`breadcrumb-area pt-35 pb-35 bg-gray-3`,children:a.jsx(`div`,{className:`container`,children:a.jsx(`div`,{className:`breadcrumb-content text-center`,children:a.jsx(i.Breadcrumbs,{separator:a.jsx(`span`,{children:`/`}),item:e,finalItem:`span`})})})});export{o as t};

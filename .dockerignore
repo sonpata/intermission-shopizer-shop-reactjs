@@ -1,0 +1,33 @@
+# Only package*.json, public/, src/, conf/, docker/ and .env are needed
+# by the Dockerfile; keep everything else out of the build context.
+
+# dependencies and build output (rebuilt inside the image)
+node_modules
+build
+coverage
+
+# VCS, CI, editor and dev tooling
+.git
+.gitignore
+.github
+.circleci
+.devcontainer
+.vscode
+.idea
+.frontend
+.log-backup
+frontend
+*.log
+.DS_Store
+
+# docker / infrastructure files
+Dockerfile
+.dockerignore
+infra
+
+# docs
+*.md
+LICENSE
+
+# local env overrides (may hold real keys); .env holds only the defaults
+.env.*

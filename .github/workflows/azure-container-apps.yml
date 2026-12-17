@@ -1,0 +1,52 @@
+# Builds the image and deploys the shop to Azure Container Apps
+# (infra/deploy.sh). Started by hand from the Actions tab.
+#
+# One-time setup (see README, "Azure Container Apps"):
+#   - an Entra ID app registration / managed identity with a federated
+#     credential for this repository, and Contributor + User Access
+#     Administrator (or Owner) on the target resource group
+#   - repository variables: AZURE_CLIENT_ID, AZURE_TENANT_ID,
+#     AZURE_SUBSCRIPTION_ID, APP_BASE_URL (optional: RESOURCE_GROUP, LOCATION)
+#   - repository secrets (optional): APP_STRIPE_KEY, APP_MAP_API_KEY,
+#     APP_NUVEI_TERMINAL_ID, APP_NUVEI_SECRET
+name: Deploy to Azure Container Apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment name (resource names, resource group)
+        default: dev
+        required: true
+
+permissions:
+  id-token: write   # OIDC login to Azure
+  contents: read
+
+concurrency:
+  group: azure-container-apps-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Build and deploy
+        run: infra/deploy.sh
+        env:
+          ENVIRONMENT_NAME: ${{ inputs.environment }}
+          RESOURCE_GROUP: ${{ vars.RESOURCE_GROUP }}
+          LOCATION: ${{ vars.LOCATION }}
+          APP_BASE_URL: ${{ vars.APP_BASE_URL }}
+          APP_STRIPE_KEY: ${{ secrets.APP_STRIPE_KEY }}
+          APP_MAP_API_KEY: ${{ secrets.APP_MAP_API_KEY }}
+          APP_NUVEI_TERMINAL_ID: ${{ secrets.APP_NUVEI_TERMINAL_ID }}
+          APP_NUVEI_SECRET: ${{ secrets.APP_NUVEI_SECRET }}

@@ -1,6 +1,6 @@
 import React from "react";
 // import PropTypes from "prop-types";
-import HeroSliderStatic from "../../components/hero-slider/HeroSliderStatic.js";
+import HeroSliderStatic from "../../components/hero-slider/HeroSliderStatic";
 import { multilanguage } from "redux-multilanguage";
 import { connect } from 'react-redux';
 

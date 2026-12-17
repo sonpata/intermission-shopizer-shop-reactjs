@@ -104,3 +104,6 @@ dist
 #temporary configurations
 #env-config.js
 .frontend/
+
+# Vite production build output
+/build

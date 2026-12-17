@@ -10,7 +10,7 @@ import StarRatings from 'react-star-ratings';
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { useToasts } from "react-toast-notifications";
-import * as moment from 'moment';
+import moment from 'moment';
 import { multilanguage } from "redux-multilanguage";
 // import { Scrollbars } from 'react-custom-scrollbars';
 import ReactPaginate from 'react-paginate';

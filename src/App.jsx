@@ -10,6 +10,8 @@ import { BreadcrumbsProvider } from "react-breadcrumbs-dynamic";
 import Loader from "./components/loader/loader"
 import Cookie from "./components/consent/Cookie"
 import Cookies from 'universal-cookie';
+import english from "./translations/english.json";
+import french from "./translations/french.json";
 
 
 import {
@@ -66,8 +68,8 @@ const App = (props) => {
     props.dispatch(
       loadLanguages({
         languages: { //from merchant supported languages
-          en: require("./translations/english.json"),
-          fr: require("./translations/french.json")
+          en: english,
+          fr: french
         }
       })
     );

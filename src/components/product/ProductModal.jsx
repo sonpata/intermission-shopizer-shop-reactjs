@@ -1,11 +1,8 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from "react";
 
-import Swiper from "react-id-swiper";
-import 'swiper/swiper.scss'
-
-//import { Swiper } from 'swiper/react';
-//import 'swiper/swiper.scss';
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Controller, FreeMode, Navigation } from "swiper/modules";
 
 // import { getProductCartQuantity } from "../../helpers/product";
 import { Modal } from "react-bootstrap";
@@ -24,8 +21,10 @@ function ProductModal(props, strings) {
   const [productPrice, setProductPrice] = useState(finalproductprice)
   const [isDiscount, setIsDiscount] = useState(product.discounted)
 
-  const [gallerySwiper, getGallerySwiper] = useState(null);
-  const [thumbnailSwiper, getThumbnailSwiper] = useState(null);
+  const [gallerySwiper, setGallerySwiper] = useState(null);
+  const [thumbnailSwiper, setThumbnailSwiper] = useState(null);
+  // thumbnail navigation and slider sync only when the thumbnails overflow
+  const hasThumbnailNav = product.images.length > 4;
   const [selectedProductColor, setSelectedProductColor] = useState([]);
   // const [productStock, setProductStock] = useState();
   const [quantityCount, setQuantityCount] = useState(1);
@@ -57,35 +56,24 @@ function ProductModal(props, strings) {
   }, [gallerySwiper, thumbnailSwiper]);
 
   const gallerySwiperParams = {
-    getSwiper: getGallerySwiper,
+    modules: [Controller],
+    onSwiper: setGallerySwiper,
     spaceBetween: 10,
-    loopedSlides: 4,
     loop: false
   };
 
   const thumbnailSwiperParams = {
-    getSwiper: product.images.length > 4 && getThumbnailSwiper,
+    modules: [Controller, FreeMode, Navigation],
+    onSwiper: hasThumbnailNav ? setThumbnailSwiper : undefined,
     spaceBetween: 10,
     slidesPerView: 4,
-    loopedSlides: 4,
     touchRatio: 0.2,
     freeMode: true,
     loop: false,
     slideToClickedSlide: true,
-    navigation: {
-      nextEl: product.images.length > 4 ? ".swiper-button-next" : '',
-      prevEl: product.images.length > 4 ? ".swiper-button-prev" : ''
-    },
-    renderPrevButton: () => (
-      <button className="swiper-button-prev ht-swiper-button-nav">
-        <i className="pe-7s-angle-left" />
-      </button>
-    ),
-    renderNextButton: () => (
-      <button className="swiper-button-next ht-swiper-button-nav">
-        <i className="pe-7s-angle-right" />
-      </button>
-    )
+    navigation: hasThumbnailNav
+      ? { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }
+      : false
   };
   const getDefualtsOption = async () => {
     let temp = [];
@@ -171,7 +159,7 @@ function ProductModal(props, strings) {
                   {product.images && product.images.length > 0 &&
                     product.images.map((single, key) => {
                       return (
-                        <div key={key}>
+                        <SwiperSlide key={key}>
                           <div className="single-image" >
                             {currentImage != null &&
                               <img
@@ -181,7 +169,7 @@ function ProductModal(props, strings) {
                               />
                             }
                           </div>
-                        </div>
+                        </SwiperSlide>
                       );
                     })}
                 </Swiper>
@@ -191,7 +179,7 @@ function ProductModal(props, strings) {
                   {product.images && product.images.length > 1 &&
                     product.images.map((single, key) => {
                       return (
-                        <div key={key}>
+                        <SwiperSlide key={key}>
                           <div className="single-image">
                             <img
                               onClick={() => setCurrentImage(single.imageUrl)}
@@ -200,9 +188,19 @@ function ProductModal(props, strings) {
                               alt=""
                             />
                           </div>
-                        </div>
+                        </SwiperSlide>
                       );
                     })}
+                  {hasThumbnailNav && (
+                    <button slot="container-end" className="swiper-button-prev ht-swiper-button-nav">
+                      <i className="pe-7s-angle-left" />
+                    </button>
+                  )}
+                  {hasThumbnailNav && (
+                    <button slot="container-end" className="swiper-button-next ht-swiper-button-nav">
+                      <i className="pe-7s-angle-right" />
+                    </button>
+                  )}
                 </Swiper>
               </div>
             </div>

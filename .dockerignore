@@ -1,0 +1,16 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+.circleci
+.devcontainer
+.frontend
+frontend
+infra
+node_modules
+build
+coverage
+*.log
+.DS_Store
+README.md
+.env.*

@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React, { useState, useEffect } from "react";
-import { Link, useRouteMatch, useHistory } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import MenuCart from "./sub-components/MenuCart";
 import { deleteFromCart, deleteAllFromCart } from "../../redux/actions/cartActions";
@@ -8,7 +8,7 @@ import { setUser } from "../../redux/actions/userAction";
 import { getCart } from "../../redux/actions/cartActions";
 import { setLocalData, getLocalData } from '../../util/helper';
 import { multilanguage } from "redux-multilanguage";
-import IdleTimer from 'react-idle-timer';
+import { useIdleTimer } from 'react-idle-timer';
 import constant from '../../util/constant';
 import WebService from '../../util/webService';
 const IconGroup = ({
@@ -25,8 +25,8 @@ const IconGroup = ({
   strings,
   getCart
 }) => {
-  const pathname = useRouteMatch();
-  const history = useHistory();
+  const location = useLocation();
+  const navigate = useNavigate();
   const timeout = 1000 * 60 * 30;
   // const [idleTimer, setIdleTimer] = useState(null);
   // const [searchData, setSearchData] = useState([]);
@@ -63,7 +63,7 @@ const IconGroup = ({
     catch (error) {
       setUser('')
       setLocalData('token', '')
-      history.push('/')
+      navigate('/')
     }
   }
   const handleClick = e => {
@@ -118,19 +118,14 @@ const IconGroup = ({
   //   }
   // }
   // const onSearchClick = () => {
-  //   history.push('/search/' + searchText)
+  //   navigate('/search/' + searchText)
   // }
+  useIdleTimer({ element: document, onActive, onIdle, onAction, debounce: 250, timeout });
+
   return (
     <div
       className={`header-right-wrap ${iconWhiteClass ? iconWhiteClass : ""}`}
     >
-      <IdleTimer
-        element={document}
-        onActive={onActive}
-        onIdle={onIdle}
-        onAction={onAction}
-        debounce={250}
-        timeout={timeout} />
 
       {/*  search as configurable component */}
       {/*
@@ -174,7 +169,7 @@ const IconGroup = ({
 
       <div className="same-style account-setting d-none d-lg-block">
         {
-          pathname.url !== '/checkout' &&
+          location.pathname !== '/checkout' &&
           <button
             className="account-setting-active"
             onClick={e => handleClick(e)}
@@ -243,7 +238,7 @@ const IconGroup = ({
         </Link>
       </div> */}
       {
-        pathname.url !== '/checkout' &&
+        location.pathname !== '/checkout' &&
         <div className="same-style cart-wrap d-none d-lg-block">
           <button className="icon-cart" onClick={e => handleClick(e)}>
             <i className="pe-7s-shopbag" />

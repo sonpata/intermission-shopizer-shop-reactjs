@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
+import { registerWith } from "../../helpers/form";
 import React, { Fragment, useEffect, useState } from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import MetaTags from "react-meta-tags";
 import { connect } from "react-redux";
 import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
@@ -241,9 +242,10 @@ const CARD_ELEMENT_OPTIONS = {
     }
   }
 };
-const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, strings, location, cartID, defaultStore,getShippingCountry, getState,getShippingState,  shipCountryData, stateData, currentLocation, userData, setLoader, deleteAllFromCart }) => {
+const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, strings, cartID, defaultStore,getShippingCountry, getState,getShippingState,  shipCountryData, stateData, currentLocation, userData, setLoader, deleteAllFromCart }) => {
+  const location = useLocation();
   const { pathname } = location;
-  const history = useHistory();
+  const navigate = useNavigate();
   const { addToast } = useToasts();
   const [config, setConfig] = useState({});
   const [cartItems, setCartItems] = useState([]);
@@ -255,7 +257,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
   const [selectedOptions, setSelectedOptions] = useState('');
   const [deliveryData, setDeliveryData] = useState();
   const [agreementData, setAgreementData] = useState('');
-  const { register, control, handleSubmit, errors, setValue, watch, reset, setError, clearErrors } = useForm({
+  const { register, control, handleSubmit, setValue, watch, reset, setError, clearErrors, formState: { errors } } = useForm({
     mode: "onChange",
     criteriaMode: "all"
   });
@@ -292,7 +294,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
       setLoader(false) 
       deleteAllFromCart()
       setTimeout(() => {
-        history.push('/')
+        navigate('/')
       }, 200);
       
     }
@@ -509,7 +511,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
     setLoader(true)
 
     if( !cartID ) {
-      history.push("/");
+      navigate("/");
     }
 
     let card = elements.getElement(CardElement);
@@ -626,7 +628,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
         deleteAllFromCart(response.id)
         setLocalData('order-email', data.email)
         addToast("Your order has been submitted", { appearance: "success", autoDismiss: true });
-        history.push('/order-confirm')
+        navigate('/order-confirm')
       }
       setLoader(false)
     } catch (error) {
@@ -782,21 +784,21 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                         <div className="col-lg-6 col-md-6">
                           <div className="billing-info mb-20">
                             <label>{strings["First Name"]}</label>
-                            <input type="text" name={paymentForm.firstName.name} ref={register(paymentForm.firstName.validate)} />
+                            <input type="text" name={paymentForm.firstName.name} {...register(paymentForm.firstName.name, paymentForm.firstName.validate)} />
                             {errors[paymentForm.firstName.name] && <p className="error-msg">{errors[paymentForm.firstName.name].message}</p>}
                           </div>
                         </div>
                         <div className="col-lg-6 col-md-6">
                           <div className="billing-info mb-20">
                             <label>{strings["Last Name"]}</label>
-                            <input type="text" name={paymentForm.lastName.name} ref={register(paymentForm.lastName.validate)} />
+                            <input type="text" name={paymentForm.lastName.name} {...register(paymentForm.lastName.name, paymentForm.lastName.validate)} />
                             {errors[paymentForm.lastName.name] && <p className="error-msg">{errors[paymentForm.lastName.name].message}</p>}
                           </div>
                         </div>
                         <div className="col-lg-12">
                           <div className="billing-info mb-20">
                             <label>{strings["Company Name"]}</label>
-                            <input type="text" name={paymentForm.company.name} ref={register(paymentForm.company.validate)} />
+                            <input type="text" name={paymentForm.company.name} {...register(paymentForm.company.name, paymentForm.company.validate)} />
                           </div>
                         </div>
 
@@ -813,7 +815,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                               type="text"
                               id="autocomplete"
                               name={paymentForm.address.name}
-                              ref={register(paymentForm.address.validate)}
+                              {...register(paymentForm.address.name, paymentForm.address.validate)}
                             />
                             {errors[paymentForm.address.name] && <p className="error-msg">{errors[paymentForm.address.name].message}</p>}
 
@@ -851,7 +853,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                         <div className="col-lg-12">
                           <div className="billing-info mb-20">
                             <label>{strings["Town/City"]}</label>
-                            <input type="text" name={paymentForm.city.name} ref={register(paymentForm.city.validate)} />
+                            <input type="text" name={paymentForm.city.name} {...register(paymentForm.city.name, paymentForm.city.validate)} />
                             {errors[paymentForm.city.name] && <p className="error-msg">{errors[paymentForm.city.name].message}</p>}
                           </div>
                         </div>
@@ -877,7 +879,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                                   }}
                                 />
                                 :
-                                <input type="text" name={paymentForm.stateProvince.name} ref={register(paymentForm.stateProvince.validate)} />
+                                <input type="text" name={paymentForm.stateProvince.name} {...register(paymentForm.stateProvince.name, paymentForm.stateProvince.validate)} />
                             }
                             {errors[paymentForm.stateProvince.name] && <p className="error-msg">{errors[paymentForm.stateProvince.name].message}</p>}
 
@@ -886,27 +888,27 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                         <div className="col-lg-6 col-md-6">
                           <div className="billing-info mb-20">
                             <label>{strings["Postcode"]}</label>
-                            <input type="text" name={paymentForm.postalCode.name} ref={register(paymentForm.postalCode.validate)} onChange={() => {
+                            <input type="text" name={paymentForm.postalCode.name} {...registerWith(register(paymentForm.postalCode.name, paymentForm.postalCode.validate), () => {
 
                               clearTimeout(timer);
                               setTimer(setTimeout(function () {
                                 onChangeShipping()
                               }, 500))
-                            }} />
+                            })} />
                             {errors[paymentForm.postalCode.name] && <p className="error-msg">{errors[paymentForm.postalCode.name].message}</p>}
                           </div>
                         </div>
                         <div className="col-lg-6 col-md-6">
                           <div className="billing-info mb-20">
                             <label>{strings["Phone"]}</label>
-                            <input type="text" name={paymentForm.phone.name} ref={register(paymentForm.phone.validate)} />
+                            <input type="text" name={paymentForm.phone.name} {...register(paymentForm.phone.name, paymentForm.phone.validate)} />
                             {errors[paymentForm.phone.name] && <p className="error-msg">{errors[paymentForm.phone.name].message}</p>}
                           </div>
                         </div>
                         <div className="col-lg-6 col-md-6">
                           <div className="billing-info mb-20">
                             <label>{strings["Email address"]}</label>
-                            <input type="text" name={paymentForm.email.name} ref={register(paymentForm.email.validate)} />
+                            <input type="text" name={paymentForm.email.name} {...register(paymentForm.email.name, paymentForm.email.validate)} />
                             {errors[paymentForm.email.name] && <p className="error-msg">{errors[paymentForm.email.name].message}</p>}
                           </div>
                         </div>
@@ -925,14 +927,14 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                           <div className="col-lg-12">
                             <div className="billing-info mb-20">
                               <label>Account Password</label>
-                              <input type="password" name={paymentForm.password.name} ref={register(paymentForm.password.validate)} onChange={(e) => onPasswordChange(e)} />
+                              <input type="password" name={paymentForm.password.name} {...registerWith(register(paymentForm.password.name, paymentForm.password.validate), (e) => onPasswordChange(e))} />
                               {errors[paymentForm.password.name] && <p className="error-msg">{errors[paymentForm.password.name].message}</p>}
                             </div>
                           </div>
                           <div className="col-lg-12">
                             <div className="billing-info mb-20">
                               <label>Repeat Account Password</label>
-                              <input type="password" name={paymentForm.repeatPassword.name} ref={register(paymentForm.repeatPassword.validate)} onChange={(e) => onConfirmPassword(e)} />
+                              <input type="password" name={paymentForm.repeatPassword.name} {...registerWith(register(paymentForm.repeatPassword.name, paymentForm.repeatPassword.validate), (e) => onConfirmPassword(e))} />
                               {errors[paymentForm.repeatPassword.name] && <p className="error-msg">{errors[paymentForm.repeatPassword.name].message}</p>}
                             </div>
                           </div>
@@ -951,21 +953,21 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                             <div className="col-lg-6 col-md-6">
                               <div className="billing-info mb-20">
                                 <label>{strings["First Name"]}</label>
-                                <input type="text" name={paymentForm.shipFirstName.name} ref={register(paymentForm.shipFirstName.validate)} />
+                                <input type="text" name={paymentForm.shipFirstName.name} {...register(paymentForm.shipFirstName.name, paymentForm.shipFirstName.validate)} />
                                 {errors[paymentForm.shipFirstName.name] && <p className="error-msg">{errors[paymentForm.shipFirstName.name].message}</p>}
                               </div>
                             </div>
                             <div className="col-lg-6 col-md-6">
                               <div className="billing-info mb-20">
                                 <label>{strings["Last Name"]}</label>
-                                <input type="text" name={paymentForm.shipLastName.name} ref={register(paymentForm.shipLastName.validate)} />
+                                <input type="text" name={paymentForm.shipLastName.name} {...register(paymentForm.shipLastName.name, paymentForm.shipLastName.validate)} />
                                 {errors[paymentForm.shipLastName.name] && <p className="error-msg">{errors[paymentForm.shipLastName.name].message}</p>}
                               </div>
                             </div>
                             <div className="col-lg-12">
                               <div className="billing-info mb-20">
                                 <label>{strings["Company Name"]}</label>
-                                <input type="text" name={paymentForm.shipCompany.name} ref={register(paymentForm.shipCompany.validate)} />
+                                <input type="text" name={paymentForm.shipCompany.name} {...register(paymentForm.shipCompany.name, paymentForm.shipCompany.validate)} />
                               </div>
                             </div>
 
@@ -977,7 +979,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                                   placeholder={strings["House number and street name"]}
                                   type="text"
                                   name={paymentForm.shipAddress.name}
-                                  ref={register(paymentForm.shipAddress.validate)}
+                                  {...register(paymentForm.shipAddress.name, paymentForm.shipAddress.validate)}
                                 />
                                 {errors[paymentForm.shipAddress.name] && <p className="error-msg">{errors[paymentForm.shipAddress.name].message}</p>}
 
@@ -1012,7 +1014,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                             <div className="col-lg-12">
                               <div className="billing-info mb-20">
                                 <label>{strings["Town/City"]}</label>
-                                <input type="text" name={paymentForm.shipCity.name} ref={register(paymentForm.shipCity.validate)} />
+                                <input type="text" name={paymentForm.shipCity.name} {...register(paymentForm.shipCity.name, paymentForm.shipCity.validate)} />
                                 {errors[paymentForm.shipCity.name] && <p className="error-msg">{errors[paymentForm.shipCity.name].message}</p>}
                               </div>
                             </div>
@@ -1038,7 +1040,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                                       }}
                                     />
                                     :
-                                    <input type="text" name={paymentForm.shipStateProvince.name} ref={register(paymentForm.shipStateProvince.validate)} />
+                                    <input type="text" name={paymentForm.shipStateProvince.name} {...register(paymentForm.shipStateProvince.name, paymentForm.shipStateProvince.validate)} />
                                 }
                                 {errors[paymentForm.shipStateProvince.name] && <p className="error-msg">{errors[paymentForm.shipStateProvince.name].message}</p>}
 
@@ -1047,26 +1049,26 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                             <div className="col-lg-6 col-md-6">
                               <div className="billing-info mb-20">
                                 <label>{strings["Postcode"]}</label>
-                                <input type="text" name={paymentForm.shipPostalCode.name} ref={register(paymentForm.shipPostalCode.validate)} onChange={() => {
+                                <input type="text" name={paymentForm.shipPostalCode.name} {...registerWith(register(paymentForm.shipPostalCode.name, paymentForm.shipPostalCode.validate), () => {
                                   clearTimeout(timer);
                                   setTimer(setTimeout(function () {
                                     onChangeShipping()
                                   }, 500))
-                                }} />
+                                })} />
                                 {errors[paymentForm.shipPostalCode.name] && <p className="error-msg">{errors[paymentForm.shipPostalCode.name].message}</p>}
                               </div>
                             </div>
                             {/* <div className="col-lg-6 col-md-6">
                               <div className="billing-info mb-20">
                                 <label>Phone</label>
-                                <input type="text" name={paymentForm.shipPhone.name} ref={register(paymentForm.shipPhone.validate)} />
+                                <input type="text" name={paymentForm.shipPhone.name} {...register(paymentForm.shipPhone.name, paymentForm.shipPhone.validate)} />
                                 {errors[paymentForm.shipPhone.name] && <p className="error-msg">{errors[paymentForm.shipPhone.name].message}</p>}
                               </div>
                             </div>
                             <div className="col-lg-6 col-md-6">
                               <div className="billing-info mb-20">
                                 <label>Email Address</label>
-                                <input type="text" name={paymentForm.shipEmail.name} ref={register(paymentForm.shipEmail.validate)} />
+                                <input type="text" name={paymentForm.shipEmail.name} {...register(paymentForm.shipEmail.name, paymentForm.shipEmail.validate)} />
                                 {errors[paymentForm.shipEmail.name] && <p className="error-msg">{errors[paymentForm.shipEmail.name].message}</p>}
                               </div>
                             </div> */}
@@ -1208,7 +1210,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
 
                                   <div className="place-order mt-100">
                                     <div className="login-toggle-btn mb-20">
-                                      <input type="checkbox" name={paymentForm.isAgree.name} ref={register(paymentForm.isAgree.validate)} onChange={onAgreement}/>
+                                      <input type="checkbox" name={paymentForm.isAgree.name} {...registerWith(register(paymentForm.isAgree.name, paymentForm.isAgree.validate), onAgreement)}/>
                                       <label className="ml-10 ">{strings["I agree with the terms and conditions"]}</label>
                                       {errors[paymentForm.isAgree.name] && <p className="error-msg">{errors[paymentForm.isAgree.name].message}</p>}
                                     </div>

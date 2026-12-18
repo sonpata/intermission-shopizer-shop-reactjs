@@ -31,7 +31,7 @@ const CustomForm = ({
   confirmationPlaceHolder
 }) => {
   const [status, setStatus] = useState('');
-  const { register, handleSubmit, errors, reset } = useForm({
+  const { register, handleSubmit, reset, formState: { errors } } = useForm({
     mode: "onChange",
     defaultValues: { email: "" },
     criteriaMode: "all"
@@ -61,7 +61,7 @@ const CustomForm = ({
             <input
               className="email"
               name={subScribeForm.email.name}
-              ref={register(subScribeForm.email.validate)}
+              {...register(subScribeForm.email.name, subScribeForm.email.validate)}
               type="email"
               placeholder={emailPlaceHolder}
             />

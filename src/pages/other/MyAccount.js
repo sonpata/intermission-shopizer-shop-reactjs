@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
+import { registerWith } from "../../helpers/form";
 import React, { Fragment, useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import MetaTags from "react-meta-tags";
 import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
 import Card from "react-bootstrap/Card";
@@ -274,39 +275,29 @@ const billingForm = {
     }
   },
 }
-const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, location, setLoader, getState, getCountry, getShippingState, countryData, stateData, shipStateData, userData }) => {
+const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, setLoader, getState, getCountry, getShippingState, countryData, stateData, shipStateData, userData }) => {
+  const location = useLocation();
   const { pathname } = location;
   const { addToast } = useToasts();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [isDeleted, setIsDeleted] = useState(false)
-  const { register, handleSubmit, errors, watch, setError, clearErrors, reset } = useForm({
+  const { register, handleSubmit, watch, setError, clearErrors, reset, formState: { errors } } = useForm({
     mode: "onChange",
     criteriaMode: "all"
   });
-  const {
-    register: billingRef,
-    errors: billingErr,
-    handleSubmit: billingSubmit,
-    control, setValue
-  } = useForm({
+  const { register: billingRef, handleSubmit: billingSubmit, control, setValue, formState: { errors: billingErr } } = useForm({
     mode: "onChange"
   });
-  const {
-    register: deliveryRef,
-    errors: deliveryErr,
-    handleSubmit: deliverySubmit,
-    control: deliveryControl,
-    setValue: setDeliveryValue
-  } = useForm({
+  const { register: deliveryRef, handleSubmit: deliverySubmit, control: deliveryControl, setValue: setDeliveryValue, formState: { errors: deliveryErr } } = useForm({
     mode: "onChange"
   });
   const {
     register: accountRef,
-    errors: accountErr,
     handleSubmit: accountSubmit,
     // control: accountControl,
     setValue: setAccountValue,
     // watch: deliveryWatch,
+    formState: { errors: accountErr }
   } = useForm({
     mode: "onChange"
   });
@@ -361,7 +352,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
       //   // setConfig(response)
     }
     catch (error) {
-      history.push('/login')
+      navigate('/login')
     }
   }
   const onChangePassword = async (data) => {
@@ -644,7 +635,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
       await WebService.delete(action);
 
       addToast("Your account has been deleted successfully.", { appearance: "success", autoDismiss: true });
-      history.push('/login')
+      navigate('/login')
       setUser('')
       setLocalData('token', '')
       deleteAllFromCart()
@@ -675,7 +666,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
         <div className="myaccount-area pb-80 pt-100">
           <div className="container">
             <div className="row">
-              <div className="ml-auto mr-auto col-lg-9">
+              <div className="ms-auto me-auto col-lg-9">
                 <div className="myaccount-wrapper">
                   <Accordion defaultActiveKey="3">
                     <Card className="single-my-account mb-20">
@@ -1035,14 +1026,14 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-12 col-md-12">
                                   <div className="billing-info">
                                     <label>{strings["User Name"]}</label>
-                                    <input type="text" name={changePasswordForm.userName.name} ref={register(changePasswordForm.userName.validate)} />
+                                    <input type="text" name={changePasswordForm.userName.name} {...register(changePasswordForm.userName.name, changePasswordForm.userName.validate)} />
                                     {errors[changePasswordForm.userName.name] && <p className="error-msg">{errors[changePasswordForm.userName.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-12 col-md-12">
                                   <div className="billing-info">
                                     <label>{strings["Current Password"]}</label>
-                                    <input type="password" name={changePasswordForm.currentPassword.name} ref={register(changePasswordForm.currentPassword.validate)} />
+                                    <input type="password" name={changePasswordForm.currentPassword.name} {...register(changePasswordForm.currentPassword.name, changePasswordForm.currentPassword.validate)} />
                                     {errors[changePasswordForm.currentPassword.name] && <p className="error-msg">{errors[changePasswordForm.currentPassword.name].message}</p>}
 
                                   </div>
@@ -1050,14 +1041,14 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                                 <div className="col-lg-12 col-md-12">
                                   <div className="billing-info">
                                     <label>{strings["Password"]}</label>
-                                    <input type="password" onChange={(e) => onPasswordChange(e)} name={changePasswordForm.password.name} ref={register(changePasswordForm.password.validate)} />
+                                    <input type="password" name={changePasswordForm.password.name} {...registerWith(register(changePasswordForm.password.name, changePasswordForm.password.validate), (e) => onPasswordChange(e))} />
                                     {errors[changePasswordForm.password.name] && <p className="error-msg">{errors[changePasswordForm.password.name].message}</p>}
                                   </div>
                                 </div>
                                 <div className="col-lg-12 col-md-12">
                                   <div className="billing-info">
                                     <label>{strings["Repeat Password"]}Repeat Password</label>
-                                    <input type="password" onChange={(e) => onConfirmPassword(e)} name={changePasswordForm.repeatPassword.name} ref={register(changePasswordForm.repeatPassword.validate)} />
+                                    <input type="password" name={changePasswordForm.repeatPassword.name} {...registerWith(register(changePasswordForm.repeatPassword.name, changePasswordForm.repeatPassword.validate), (e) => onConfirmPassword(e))} />
                                     {errors[changePasswordForm.repeatPassword.name] && <p className="error-msg">{errors[changePasswordForm.repeatPassword.name].message}</p>}
                                   </div>
                                 </div>

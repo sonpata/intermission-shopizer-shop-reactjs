@@ -1,7 +1,8 @@
 import PropTypes from "prop-types";
+import { registerWith } from "../../helpers/form";
 import React, { Fragment, useEffect, useState } from "react";
 import MetaTags from "react-meta-tags";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
@@ -39,12 +40,14 @@ const resetForm = {
     },
 };
 
-const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultStore, storeCode, resetID }) => {
+const ResetPassword = ({ merchant, strings, props, setLoader, defaultStore, }) => {
+  const { code: storeCode } = useParams();
+  const { id: resetID } = useParams();
     // const { pathname } = location;
     const { addToast } = useToasts();
-    const history = useHistory();
+    const navigate = useNavigate();
     const [isValid, setIsValid] = useState(true);
-    const { register, handleSubmit, errors, watch, setError, clearErrors, reset } = useForm({
+    const { register, handleSubmit, watch, setError, clearErrors, reset, formState: { errors } } = useForm({
         mode: "onChange",
         defaultValues: { password: "", repeatPassword: "" },
         criteriaMode: "all"
@@ -106,7 +109,7 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
             await WebService.post(action, param);
             // if (response) {
             reset({})
-            history.push('/login')
+            navigate('/login')
             addToast("You have successfully reset your password. you can now login as usual with your email address and your new password.", { appearance: "success", autoDismiss: true });
             // }
             setLoader(false)
@@ -139,7 +142,7 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
                     <div className="login-register-area pt-100 pb-100">
                         <div className="container">
                             <div className="row">
-                                <div className="col-lg-7 col-md-12 ml-auto mr-auto">
+                                <div className="col-lg-7 col-md-12 ms-auto me-auto">
                                     <div className="login-register-wrapper">
                                         <Tab.Container defaultActiveKey={'forgot-password'}>
                                             <Nav variant="pills" className="login-register-tab-list">
@@ -156,12 +159,12 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
                                                             <form onSubmit={handleSubmit(onSubmit)} >
                                                                 <p>{strings["Reset Password Note"]}</p>
                                                                 <div className="login-input">
-                                                                    <input type="password" name={resetForm.password.name} ref={register(resetForm.password.validate)} placeholder={strings["Password"]} onChange={(e) => onPasswordChange(e)} />
+                                                                    <input type="password" name={resetForm.password.name} {...registerWith(register(resetForm.password.name, resetForm.password.validate), (e) => onPasswordChange(e))} placeholder={strings["Password"]} />
                                                                     {errors[resetForm.password.name] && <p className="error-msg">{errors[resetForm.password.name].message}</p>}
 
                                                                 </div>
                                                                 <div className="login-input">
-                                                                    <input type="password" name={resetForm.repeatPassword.name} ref={register(resetForm.repeatPassword.validate)} placeholder={strings["Repeat Password"]} onChange={(e) => onConfirmPassword(e)} />
+                                                                    <input type="password" name={resetForm.repeatPassword.name} {...registerWith(register(resetForm.repeatPassword.name, resetForm.repeatPassword.validate), (e) => onConfirmPassword(e))} placeholder={strings["Repeat Password"]} />
                                                                     {errors[resetForm.repeatPassword.name] && <p className="error-msg">{errors[resetForm.repeatPassword.name].message}</p>}
 
                                                                 </div>
@@ -223,12 +226,10 @@ ResetPassword.propTypes = {
     location: PropTypes.object
 };
 
-const mapStateToProps = (state, ownProps) => {
+const mapStateToProps = (state) => {
     // console.log(ownProps);
     return {
         defaultStore: state.merchantData.defaultStore,
-        storeCode: ownProps.match.params.code,
-        resetID: ownProps.match.params.id,
         merchant: state.merchantData.merchant
     };
 };

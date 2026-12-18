@@ -1,63 +1,47 @@
 import PropTypes from "prop-types";
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useState } from "react";
 import { LightgalleryProvider, LightgalleryItem } from "react-lightgallery";
 
-import Swiper from "react-id-swiper";
-import 'swiper/swiper.scss'
+import { Swiper } from "swiper/react";
+import { Navigation, FreeMode, Thumbs, EffectFade } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/free-mode";
+import "swiper/css/thumbs";
+import "swiper/css/effect-fade";
+
 
 //import { Swiper } from 'swiper/react';
 //import 'swiper/swiper.scss';
 
 const ProductImageGallery = ({ product }) => {
-  const [gallerySwiper, getGallerySwiper] = useState(null);
-  const [thumbnailSwiper, getThumbnailSwiper] = useState(null);
+  const [thumbsSwiper, setThumbsSwiper] = useState(null);
   const [currentImage, setCurrentImage] = useState(product.images[0].imageUrl)
 
-  // effect for swiper slider synchronize
-  useEffect(() => {
-    if (
-      gallerySwiper !== null &&
-      gallerySwiper.controller &&
-      thumbnailSwiper !== null &&
-      thumbnailSwiper.controller
-    ) {
-      gallerySwiper.controller.control = thumbnailSwiper;
-      thumbnailSwiper.controller.control = gallerySwiper;
-    }
-  }, [gallerySwiper, thumbnailSwiper]);
-
   // swiper slider settings
+  const swiperModules = [Thumbs, EffectFade, FreeMode, Navigation];
   const gallerySwiperParams = {
-    getSwiper: getGallerySwiper,
+    modules: swiperModules,
+    effect: "fade",
     spaceBetween: 10,
-    loopedSlides: 4,
     loop: false,
-    effect: "fade"
+    thumbs: {
+      swiper: product.images.length > 4 && thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,
+    },
   };
 
   const thumbnailSwiperParams = {
-    getSwiper: product.images.length > 4 && getThumbnailSwiper,
+    modules: swiperModules,
+    onSwiper: setThumbsSwiper,
     spaceBetween: 10,
     slidesPerView: 4,
-    loopedSlides: 4,
     touchRatio: 0.2,
     freeMode: true,
     loop: false,
     slideToClickedSlide: true,
-    navigation: {
-      nextEl: product.images.length > 4 ? ".swiper-button-next" : '',
-      prevEl: product.images.length > 4 ? ".swiper-button-prev" : ''
-    },
-    renderPrevButton: () => (
-      <button className="swiper-button-prev ht-swiper-button-nav">
-        <i className="pe-7s-angle-left" />
-      </button>
-    ),
-    renderNextButton: () => (
-      <button className="swiper-button-next ht-swiper-button-nav">
-        <i className="pe-7s-angle-right" />
-      </button>
-    )
+    navigation: product.images.length > 4
+      ? { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }
+      : false,
   };
 
   return (
@@ -80,7 +64,7 @@ const ProductImageGallery = ({ product }) => {
             {product.images && product.images.length > 0 &&
               product.images.map((single, key) => {
                 return (
-                  <div key={key}>
+                  <div key={key} className="swiper-slide">
                     <LightgalleryItem
                       group="any"
                       src={single.imageUrl}
@@ -107,7 +91,7 @@ const ProductImageGallery = ({ product }) => {
           {product.images && product.images.length > 1 &&
             product.images.map((single, key) => {
               return (
-                <div key={key}>
+                <div key={key} className="swiper-slide">
                   <div className="single-image">
                     <img
                       onClick={() => setCurrentImage(single.imageUrl)}
@@ -120,6 +104,16 @@ const ProductImageGallery = ({ product }) => {
               );
             })}
         </Swiper>
+        {product.images.length > 4 && (
+          <>
+            <button className="swiper-button-prev ht-swiper-button-nav">
+              <i className="pe-7s-angle-left" />
+            </button>
+            <button className="swiper-button-next ht-swiper-button-nav">
+              <i className="pe-7s-angle-right" />
+            </button>
+          </>
+        )}
       </div>
     </Fragment>
   );

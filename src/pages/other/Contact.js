@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
 import React, { Fragment } from "react";
 import MetaTags from "react-meta-tags";
@@ -54,10 +55,11 @@ const contactForm = {
     }
   }
 };
-const Contact = ({ strings, location, merchant, setLoader }) => {
+const Contact = ({ strings, merchant, setLoader }) => {
+  const location = useLocation();
   const { pathname } = location;
   const { addToast } = useToasts();
-  const { register, handleSubmit, errors, reset } = useForm({
+  const { register, handleSubmit, reset, formState: { errors } } = useForm({
     mode: "onChange"
   });
 
@@ -181,11 +183,11 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
                   <form className="contact-form-style" onSubmit={handleSubmit(onSubmitContactForm)}>
                     <div className="row">
                       <div className="col-lg-6">
-                        <input type="text" name={contactForm.username.name} ref={register(contactForm.username.validate)} placeholder={strings["Name"]} />
+                        <input type="text" name={contactForm.username.name} {...register(contactForm.username.name, contactForm.username.validate)} placeholder={strings["Name"]} />
                         {errors[contactForm.username.name] && <p className="error-msg">{errors[contactForm.username.name].message}</p>}
                       </div>
                       <div className="col-lg-6">
-                        <input name={contactForm.email.name} ref={register(contactForm.email.validate)} placeholder={strings["Email address"]} type="email" />
+                        <input name={contactForm.email.name} {...register(contactForm.email.name, contactForm.email.validate)} placeholder={strings["Email address"]} type="email" />
                         {errors[contactForm.email.name] && <p className="error-msg">{errors[contactForm.email.name].message}</p>}
                       </div>
                       <div className="col-lg-12">
@@ -193,7 +195,7 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
                           placeholder={strings["Subject"]}
                           type="text"
                           name={contactForm.subject.name}
-                          ref={register(contactForm.subject.validate)}
+                          {...register(contactForm.subject.name, contactForm.subject.validate)}
                         />
                         {errors[contactForm.subject.name] && <p className="error-msg">{errors[contactForm.subject.name].message}</p>}
                       </div>
@@ -201,7 +203,7 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
                         <textarea
                           placeholder={strings["Your Message"]}
                           name={contactForm.comment.name}
-                          ref={register(contactForm.comment.validate)}
+                          {...register(contactForm.comment.name, contactForm.comment.validate)}
                         />
                         {errors[contactForm.comment.name] && <p className="error-msg">{errors[contactForm.comment.name].message}</p>}
                         <button type="submit" className="submit" >

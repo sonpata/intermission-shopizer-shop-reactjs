@@ -18,7 +18,7 @@ const NewsletterThree = ({
     >
       <div className="container-fluid">
         <div className="row">
-          <div className="col-xl-5 col-lg-7 col-md-10 ml-auto mr-auto">
+          <div className="col-xl-5 col-lg-7 col-md-10 ms-auto me-auto">
             <div
               className={`subscribe-style-3 text-center ${
                 subscribeColorClass ? subscribeColorClass : ""

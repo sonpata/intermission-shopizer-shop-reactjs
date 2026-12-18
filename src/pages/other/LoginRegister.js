@@ -1,7 +1,8 @@
 import PropTypes from "prop-types";
+import { registerWith } from "../../helpers/form";
 import React, { Fragment, useEffect, useState } from "react";
 import MetaTags from "react-meta-tags";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
@@ -114,21 +115,18 @@ const registerForm = {
     }
   },
 };
-const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser, getCart, getCountry, getShippingCountry, getState, shipCountryData, currentLocation, stateData, cartItems, addToCart, defaultStore }) => {
+const LoginRegister = ({ merchant, strings, props, setLoader, setUser, getCart, getCountry, getShippingCountry, getState, shipCountryData, currentLocation, stateData, cartItems, addToCart, defaultStore }) => {
+  const location = useLocation();
   const { pathname } = location;
   const { addToast } = useToasts();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [isRemember, setIsRemember] = useState(false);
-  const { register, handleSubmit, errors, setValue: setLoginValue } = useForm({
+  const { register, handleSubmit, setValue: setLoginValue, formState: { errors } } = useForm({
     mode: "onChange",
     defaultValues: { username: "", password: "" },
     criteriaMode: "all"
   });
-  const {
-    register: register2,
-    errors: errors2,
-    handleSubmit: handleSubmit2, setValue, control, watch, setError, clearErrors
-  } = useForm({
+  const { register: register2, handleSubmit: handleSubmit2, setValue, control, watch, setError, clearErrors, formState: { errors: errors2 } } = useForm({
     mode: "onChange",
     criteriaMode: "all"
   });
@@ -181,7 +179,7 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
         addToast("You have successfully logged in to this website", { appearance: "success", autoDismiss: true });
         setUser(response)
         setLocalData('token', response.token)
-        history.push('my-account')
+        navigate('my-account')
 
       }
       setLoader(false)
@@ -260,7 +258,7 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
         addToast("'You have successfully registerd in to this website.", { appearance: "success", autoDismiss: true });
         setUser(response)
         setLocalData('token', response.token)
-        history.push('my-account')
+        navigate('my-account')
 
       }
       setLoader(false)
@@ -290,7 +288,7 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
         <div className="login-register-area pt-100 pb-100">
           <div className="container">
             <div className="row">
-              <div className="col-lg-7 col-md-12 ml-auto mr-auto">
+              <div className="col-lg-7 col-md-12 ms-auto me-auto">
                 <div className="login-register-wrapper">
                   <Tab.Container defaultActiveKey={pathname.split("/")[1]}>
                     <Nav variant="pills" className="login-register-tab-list">
@@ -315,7 +313,7 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
                                   type="text"
                                   name={loginForm.username.name}
                                   placeholder={strings["Email address"]}
-                                  ref={register(loginForm.username.validate)}
+                                  {...register(loginForm.username.name, loginForm.username.validate)}
                                 />
 
                                 {errors[loginForm.username.name] && <p className="error-msg">{errors[loginForm.username.name].message}</p>}
@@ -326,7 +324,7 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
                                   className="user-password"
                                   name={loginForm.loginPassword.name}
                                   placeholder={strings["Password"]}
-                                  ref={register(loginForm.loginPassword.validate)}
+                                  {...register(loginForm.loginPassword.name, loginForm.loginPassword.validate)}
                                 />
                                 {errors[loginForm.loginPassword.name] && <p className="error-msg">{errors[loginForm.loginPassword.name].message}</p>}
                               </div>
@@ -353,28 +351,28 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
 
                               <p className="login-info">{strings["Login Information"]}</p>
                               <div className="login-input">
-                                <input type="email" autoComplete="Email" name={registerForm.email.name} ref={register2(registerForm.email.validate)} placeholder={strings["Username"]} />
+                                <input type="email" autoComplete="Email" name={registerForm.email.name} {...register2(registerForm.email.name, registerForm.email.validate)} placeholder={strings["Username"]} />
                                 {errors2[registerForm.email.name] && <p className="error-msg">{errors2[registerForm.email.name].message}</p>}
 
                               </div>
                               <div className="login-input">
-                                <input type="password" autoComplete="new-password" name={registerForm.password.name} ref={register2(registerForm.password.validate)} placeholder={strings["Password"]} onChange={(e) => onPasswordChange(e)} />
+                                <input type="password" autoComplete="new-password" name={registerForm.password.name} {...registerWith(register2(registerForm.password.name, registerForm.password.validate), (e) => onPasswordChange(e))} placeholder={strings["Password"]} />
                                 {errors2[registerForm.password.name] && <p className="error-msg">{errors2[registerForm.password.name].message}</p>}
 
                               </div>
                               <div className="login-input">
-                                <input type="password" name={registerForm.repeatPassword.name} ref={register2(registerForm.repeatPassword.validate)} placeholder={strings["Repeat Password"]} onChange={(e) => onConfirmPassword(e)} />
+                                <input type="password" name={registerForm.repeatPassword.name} {...registerWith(register2(registerForm.repeatPassword.name, registerForm.repeatPassword.validate), (e) => onConfirmPassword(e))} placeholder={strings["Repeat Password"]} />
                                 {errors2[registerForm.repeatPassword.name] && <p className="error-msg">{errors2[registerForm.repeatPassword.name].message}</p>}
 
                               </div>
                               <p className="login-info">{strings["Personal Information"]}</p>
                               <div className="login-input">
-                                <input type="text" name={registerForm.firstName.name} ref={register2(registerForm.firstName.validate)} placeholder={strings["First Name"]} />
+                                <input type="text" name={registerForm.firstName.name} {...register2(registerForm.firstName.name, registerForm.firstName.validate)} placeholder={strings["First Name"]} />
                                 {errors2[registerForm.firstName.name] && <p className="error-msg">{errors2[registerForm.firstName.name].message}</p>}
 
                               </div>
                               <div className="login-input">
-                                <input type="text" name={registerForm.lastName.name} ref={register2(registerForm.lastName.validate)} placeholder={strings["Last Name"]} />
+                                <input type="text" name={registerForm.lastName.name} {...register2(registerForm.lastName.name, registerForm.lastName.validate)} placeholder={strings["Last Name"]} />
                                 {errors2[registerForm.lastName.name] && <p className="error-msg">{errors2[registerForm.lastName.name].message}</p>}
                               </div>
                               <div className="login-input">
@@ -417,7 +415,7 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
                                       }}
                                     />
                                     :
-                                    <input type="text" name={registerForm.stateProvince.name} ref={register2(registerForm.stateProvince.validate)} placeholder={strings["State"]} />
+                                    <input type="text" name={registerForm.stateProvince.name} {...register2(registerForm.stateProvince.name, registerForm.stateProvince.validate)} placeholder={strings["State"]} />
                                 }
                                 {errors2[registerForm.stateProvince.name] && <p className="error-msg">{errors2[registerForm.stateProvince.name].message}</p>}
                               </div>

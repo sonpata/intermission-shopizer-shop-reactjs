@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from 'react';
 import MetaTags from 'react-meta-tags';
-import { useHistory } from "react-router-dom";
+import { useNavigate, useLocation, useParams } from "react-router-dom";
 import { BreadcrumbsItem } from 'react-breadcrumbs-dynamic';
 import { connect } from 'react-redux';
 import Layout from '../../layouts/Layout';
@@ -15,7 +15,10 @@ import { setLoader } from "../../redux/actions/loaderActions";
 import { setCategoryID } from "../../redux/actions/productActions";
 import { multilanguage } from "redux-multilanguage";
 
-const SearchProduct = ({ strings, location, defaultStore, currentLanguageCode, setLoader, searchID, setCategoryID, merchant }) => {
+const SearchProduct = ({ strings, defaultStore, currentLanguageCode, setLoader, setCategoryID, merchant }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { id: searchID } = useParams();
     const [layout, setLayout] = useState('grid three-column');
 
     const [productData, setProductData] = useState([]);
@@ -23,7 +26,6 @@ const SearchProduct = ({ strings, location, defaultStore, currentLanguageCode, s
     const [subCategory, setSubCategory] = useState([]);
 
     const { pathname } = location;
-    const history = useHistory()
     const getLayout = (layout) => {
         setLayout(layout)
     }
@@ -31,7 +33,7 @@ const SearchProduct = ({ strings, location, defaultStore, currentLanguageCode, s
     const getCategoryParams = (sortType, sortValue) => {
         // console.log(sortValue)
         setCategoryID(sortValue.id)
-        history.push("/category/" + sortValue.description.friendlyUrl)
+        navigate("/category/" + sortValue.description.friendlyUrl)
     }
 
     useEffect(() => {
@@ -105,12 +107,10 @@ SearchProduct.propTypes = {
     products: PropTypes.array
 }
 
-const mapStateToProps = (state, ownProps) => {
-    const searchID = ownProps.match.params.id;
+const mapStateToProps = (state) => {
     return {
         currentLanguageCode: state.multilanguage.currentLanguageCode,
         defaultStore: state.merchantData.defaultStore,
-        searchID: searchID,
         merchant: state.merchantData.merchant
     }
 }

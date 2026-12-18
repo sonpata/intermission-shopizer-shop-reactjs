@@ -30,11 +30,11 @@ const forgotForm = {
     },
 };
 
-const ForgotPassword = ({ merchant, strings, props, location, setLoader, defaultStore }) => {
+const ForgotPassword = ({ merchant, strings, props, setLoader, defaultStore }) => {
     // const { pathname } = location;
     const { addToast } = useToasts();
-    // const history = useHistory();
-    const { register, handleSubmit, errors, reset } = useForm({
+    // const navigate = useNavigate();
+    const { register, handleSubmit, reset, formState: { errors } } = useForm({
         mode: "onChange",
         defaultValues: { username: "" },
         criteriaMode: "all"
@@ -76,7 +76,7 @@ const ForgotPassword = ({ merchant, strings, props, location, setLoader, default
                 <div className="login-register-area pt-100 pb-100">
                     <div className="container">
                         <div className="row">
-                            <div className="col-lg-7 col-md-12 ml-auto mr-auto">
+                            <div className="col-lg-7 col-md-12 ms-auto me-auto">
                                 <div className="login-register-wrapper">
                                     <Tab.Container defaultActiveKey={'forgot-password'}>
                                         <Nav variant="pills" className="login-register-tab-list">
@@ -97,7 +97,7 @@ const ForgotPassword = ({ merchant, strings, props, location, setLoader, default
                                                                     type="text"
                                                                     name={forgotForm.username.name}
                                                                     placeholder={strings["Email address"]}
-                                                                    ref={register(forgotForm.username.validate)}
+                                                                    {...register(forgotForm.username.name, forgotForm.username.validate)}
                                                                 />
 
                                                                 {errors[forgotForm.username.name] && <p className="error-msg">{errors[forgotForm.username.name].message}</p>}

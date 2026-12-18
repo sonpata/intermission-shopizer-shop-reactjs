@@ -260,7 +260,7 @@ const ProductDescriptionInfo = ({
       {
         //   product.affiliateLink ? (
         //   <div className="pro-details-quality">
-        //     <div className="pro-details-cart btn-hover ml-0">
+        //     <div className="pro-details-cart btn-hover ms-0">
         //       <a
         //         href={product.affiliateLink}
         //         rel="noopener noreferrer"

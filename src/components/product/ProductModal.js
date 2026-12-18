@@ -1,17 +1,7 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from "react";
 
-import { Swiper } from "swiper/react";
-import { Navigation, FreeMode, Thumbs, EffectFade } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/free-mode";
-import "swiper/css/thumbs";
-import "swiper/css/effect-fade";
-
-
-//import { Swiper } from 'swiper/react';
-//import 'swiper/swiper.scss';
+import ProductImageCarousel from "./ProductImageCarousel";
 
 // import { getProductCartQuantity } from "../../helpers/product";
 import { Modal } from "react-bootstrap";
@@ -30,11 +20,9 @@ function ProductModal(props, strings) {
   const [productPrice, setProductPrice] = useState(finalproductprice)
   const [isDiscount, setIsDiscount] = useState(product.discounted)
 
-  const [thumbsSwiper, setThumbsSwiper] = useState(null);
   const [selectedProductColor, setSelectedProductColor] = useState([]);
   // const [productStock, setProductStock] = useState();
   const [quantityCount, setQuantityCount] = useState(1);
-  const [currentImage, setCurrentImage] = useState(defaultImage(product));
   // const wishlistItem = props.wishlistitem;
   // const compareItem = props.compareitem;
 
@@ -52,30 +40,6 @@ function ProductModal(props, strings) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const swiperModules = [Thumbs, EffectFade, FreeMode, Navigation];
-  const gallerySwiperParams = {
-    modules: swiperModules,
-    effect: "fade",
-    spaceBetween: 10,
-    loop: false,
-    thumbs: {
-      swiper: product.images.length > 4 && thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,
-    },
-  };
-
-  const thumbnailSwiperParams = {
-    modules: swiperModules,
-    onSwiper: setThumbsSwiper,
-    spaceBetween: 10,
-    slidesPerView: 4,
-    touchRatio: 0.2,
-    freeMode: true,
-    loop: false,
-    slideToClickedSlide: true,
-    navigation: product.images.length > 4
-      ? { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }
-      : false,
-  };
   const getDefualtsOption = async () => {
     let temp = [];
     if (product.options) {
@@ -155,55 +119,14 @@ function ProductModal(props, strings) {
         <div className="modal-body">
           <div className="row">
             <div className="col-md-5 col-sm-12 col-xs-12">
-              <div className="product-large-image-wrapper">
-                <Swiper {...gallerySwiperParams}>
-                  {product.images && product.images.length > 0 &&
-                    product.images.map((single, key) => {
-                      return (
-                        <div key={key} className="swiper-slide">
-                          <div className="single-image" >
-                            {currentImage != null &&
-                              <img
-                                src={currentImage}
-                                className="img-fluid"
-                                alt=""
-                              />
-                            }
-                          </div>
-                        </div>
-                      );
-                    })}
-                </Swiper>
-              </div>
-              <div className="product-small-image-wrapper mt-15">
-                <Swiper {...thumbnailSwiperParams}>
-                  {product.images && product.images.length > 1 &&
-                    product.images.map((single, key) => {
-                      return (
-                        <div key={key} className="swiper-slide">
-                          <div className="single-image">
-                            <img
-                              onClick={() => setCurrentImage(single.imageUrl)}
-                              src={single.imageUrl}
-                              className="img-fluid"
-                              alt=""
-                            />
-                          </div>
-                        </div>
-                      );
-                    })}
-                </Swiper>
-        {product.images.length > 4 && (
-          <>
-            <button className="swiper-button-prev ht-swiper-button-nav">
-              <i className="pe-7s-angle-left" />
-            </button>
-            <button className="swiper-button-next ht-swiper-button-nav">
-              <i className="pe-7s-angle-right" />
-            </button>
-          </>
-        )}
-              </div>
+              <ProductImageCarousel
+                images={product.images}
+                renderSlide={(image) => (
+                  <div className="single-image">
+                    <img src={image.imageUrl} className="img-fluid" alt="" />
+                  </div>
+                )}
+              />
             </div>
             <div className="col-md-7 col-sm-12 col-xs-12">
               <div className="product-details-content quickview-content">
@@ -468,16 +391,6 @@ ProductModal.propTypes = {
 
   // wishlistitem: PropTypes.object
 };
-
-function defaultImage(product) {
-  if (product.images && product.images.length > 0) {
-    return product.images[0].imageUrl;
-  } else if (product.image != null) {
-    return product.imageUrl;
-  } else {
-    return null;
-  }
-}
 
 const mapStateToProps = state => {
   return {

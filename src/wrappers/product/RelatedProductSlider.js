@@ -1,34 +1,12 @@
 import PropTypes from "prop-types";
 import React from "react";
-
-import { Swiper } from "swiper/react";
-import "swiper/css";
-//import { Swiper } from 'swiper/react';
-//import 'swiper/swiper.scss';
+import useEmblaCarousel from "embla-carousel-react";
 
 import SectionTitle from "../../components/section-title/SectionTitle";
 import ProductGrid from "./ProductGrid";
 
 const RelatedProductSlider = ({ spaceBottomClass, category }) => {
-  const settings = {
-    loop: false,
-    slidesPerView: 4,
-    grabCursor: true,
-    breakpoints: {
-      1024: {
-        slidesPerView: 4
-      },
-      768: {
-        slidesPerView: 3
-      },
-      640: {
-        slidesPerView: 2
-      },
-      320: {
-        slidesPerView: 1
-      }
-    }
-  };
+  const [emblaRef] = useEmblaCarousel({ loop: false, align: "start" });
 
   return (
     <div
@@ -43,13 +21,15 @@ const RelatedProductSlider = ({ spaceBottomClass, category }) => {
           spaceClass="mb-50"
         />
         <div className="row">
-          <Swiper {...settings}>
-            <ProductGrid
-              category={category}
-              limit={6}
-              sliderClassName="swiper-slide"
-            />
-          </Swiper>
+          <div className="embla related-product-embla" ref={emblaRef}>
+            <div className="embla__container">
+              <ProductGrid
+                category={category}
+                limit={6}
+                sliderClassName="embla__slide related-product-slide"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>

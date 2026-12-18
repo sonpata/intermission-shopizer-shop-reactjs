@@ -1,0 +1,36 @@
+// Embla Carousel base layout (replaces the Swiper CSS).
+.embla {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  backface-visibility: hidden;
+}
+
+.embla__slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+// Thumbnail strip: four visible thumbnails with 10px gaps.
+.embla__container--thumbs {
+  margin-left: -10px;
+}
+
+.embla__slide--thumb {
+  flex: 0 0 25%;
+  padding-left: 10px;
+  cursor: pointer;
+}
+
+// Related products: widths come from the Bootstrap column classes.
+.related-product-embla {
+  cursor: grab;
+
+  .embla__slide.related-product-slide {
+    flex: 0 0 auto;
+  }
+}

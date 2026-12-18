@@ -1,43 +1,33 @@
-# build env
+# syntax=docker/dockerfile:1
+
+# ---- Build stage: compile the React app with Node 20 ----
 FROM node:20-alpine AS builder
 WORKDIR /app
-ENV PATH /app/node_modules/.bin:$PATH
-COPY package*.json ./
-COPY .env ./
-COPY env.sh ./
-COPY conf ./
-#remove internal .env file
-RUN npm ci --silent
-#must match package.json react-scripts
+
+# Install dependencies from the lockfile first so this layer stays cached.
+# --legacy-peer-deps: google-maps-react declares React 16 as a peer (same as the README).
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund --legacy-peer-deps
+
 COPY . .
 RUN npm run build
 
-
-# production env
+# ---- Runtime stage: serve the static build with nginx ----
 FROM nginx:stable-alpine
 
-# Nginx config
-RUN rm -rf /etc/nginx/conf.d
-COPY conf /etc/nginx
+RUN apk add --no-cache bash
 
-RUN ls -al
+# Nginx site config (SPA fallback, gzip, /healthz for probes)
+COPY conf/conf.d /etc/nginx/conf.d
 
 COPY --from=builder /app/build /usr/share/nginx/html
 
-WORKDIR /usr/share/nginx/html
-COPY ./env.sh .
-COPY .env .
-
-RUN ls -al /usr/share/nginx/html
-
-# Add bash
-RUN apk add --no-cache bash
-
-# Make our shell script executable
-RUN chmod +x env.sh
+# env.sh writes window._env_ from environment variables at container start.
+# .env.example supplies the defaults; the real .env is never copied into the image.
+COPY env.sh /usr/share/nginx/html/env.sh
+COPY .env.example /usr/share/nginx/html/.env
+RUN chmod +x /usr/share/nginx/html/env.sh
 
 EXPOSE 80
-#CMD ["nginx", "-g", "daemon off;"]    
 
-# Start Nginx server
-CMD ["/bin/bash", "-c", "/usr/share/nginx/html/env.sh && nginx -g \"daemon off;\""]
+CMD ["/bin/bash", "-c", "cd /usr/share/nginx/html && ./env.sh && exec nginx -g 'daemon off;'"]

@@ -1,0 +1,32 @@
+# VCS and editor/tool metadata
+.git
+.gitignore
+.github
+.circleci
+.devcontainer
+.claude
+.DS_Store
+
+# Local dev-server state and helper scripts
+.frontend
+frontend
+
+# Dependencies and build output (rebuilt inside the image)
+node_modules
+build
+coverage
+
+# Secrets and local config: runtime values come from container env vars
+.env
+.env.*
+!.env.example
+/env-config.js
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker and infrastructure files are not needed in the build context
+Dockerfile
+.dockerignore
+infra

@@ -1,6 +1,6 @@
 import React from "react";
 import { Provider } from "react-redux";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import axios from "axios";
 import { makeStore } from "./redux/store";
 import App from "./App";
@@ -98,5 +98,23 @@ describe("App", () => {
       (await screen.findAllByText(english["Page Not Found"], {}, { timeout: 10000 })).length
     ).toBeGreaterThan(0);
     expect(window.location.pathname).toBe("/does-not-exist");
+  });
+
+  it("restores the cart id from the <merchant>_shopizer_cart cookie on startup", async () => {
+    // universal-cookie v8 reads document.cookie in the App effect; the value is
+    // not JSON, so it must come back as the plain cart code.
+    const cookieName = window._env_.APP_MERCHANT + "_shopizer_cart";
+    document.cookie = cookieName + "=abc; path=/";
+    try {
+      const store = makeStore();
+      render(
+        <Provider store={store}>
+          <App />
+        </Provider>
+      );
+      await waitFor(() => expect(store.getState().cartData.cartID).toBe("abc"), { timeout: 10000 });
+    } finally {
+      document.cookie = cookieName + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    }
   });
 });

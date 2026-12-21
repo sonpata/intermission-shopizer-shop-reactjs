@@ -1,4 +1,3 @@
-// import uuid from "uuid/v4";
 import Cookies from 'universal-cookie';
 import { removeLocalData } from '../../util/helper';
 

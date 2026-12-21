@@ -19,7 +19,6 @@ import {
   setShopizerCartID
 } from "./redux/actions/cartActions";
 
-// var sha512 = require('js-sha512').sha512;
 // home pages
 const Home = lazy(() => import("./pages/home/Home"));
 

@@ -11,7 +11,13 @@
 #
 # The backend is mocked with Playwright route interception (tests/smoke/fixtures).
 # If a real backend answers at APP_BASE_URL (from .env), a second, unmocked test
-# is run as well; if not, that is reported and is NOT a failure.
+# is run as well; if not, that is reported and is NOT a failure. The backend counts
+# as reachable only if GET <base>/actuator/health/ping succeeds with a JSON body
+# containing "status":"UP" (Shopizer actuator). Any other server answering on that
+# origin (e.g. the storefront's SPA fallback) does not count. The real-backend check
+# is also skipped when the backend has the same origin as the URL under test.
+#
+# SMOKE_BACKEND_URL (optional) overrides APP_BASE_URL from .env for that probe.
 # Exit code is non-zero if the mocked smoke test fails.
 set -euo pipefail
 
@@ -114,16 +120,33 @@ if [[ "${SMOKE_EXPECT_HEADERS:-}" == 1 ]]; then
 fi
 
 # Real backend (optional)
-BACKEND_URL="$(grep -E '^APP_BASE_URL=' .env | head -n1 | cut -d= -f2- | tr -d '\r')"
-if [[ -n "$BACKEND_URL" ]] && curl -s -m 3 -o /dev/null "$BACKEND_URL/actuator/health/ping"; then
+origin_of() { printf '%s' "$1" | sed -E 's#^(https?://[^/]+).*#\1#'; }
+backend_is_up() { # base URL; succeeds only for a Shopizer-style {"status":"UP"} answer
+  local body
+  body="$(curl -sf -m 3 "$1/actuator/health/ping")" || return 1
+  printf '%s' "$body" | grep -Eq '"status"[[:space:]]*:[[:space:]]*"UP"'
+}
+BACKEND_URL="${SMOKE_BACKEND_URL:-$(grep -E '^APP_BASE_URL=' .env | head -n1 | cut -d= -f2- | tr -d '\r')}"
+REAL_BACKEND_UP=0
+SKIP_WHY=""
+if [[ -z "$BACKEND_URL" ]]; then
+  SKIP_WHY="APP_BASE_URL unset"
+elif [[ "$(origin_of "$BACKEND_URL")" == "$(origin_of "$URL")" ]]; then
+  SKIP_WHY="same origin as the URL under test ($URL)"
+elif backend_is_up "$BACKEND_URL"; then
+  REAL_BACKEND_UP=1
+fi
+if [[ "$REAL_BACKEND_UP" == 1 ]]; then
   echo "Real backend at $BACKEND_URL is reachable: running unmocked test"
   if SMOKE_REAL_BACKEND=1 npx playwright test tests/smoke/real-backend.spec.js; then
     echo "Real backend test: PASSED"
   else
     echo "Real backend test: FAILED (reported only; exit code reflects the mocked test)"
   fi
+elif [[ -n "$SKIP_WHY" ]]; then
+  echo "Real backend at ${BACKEND_URL:-<unset>} not checked: $SKIP_WHY: skipped (not a failure)"
 else
-  echo "Real backend at ${BACKEND_URL:-<APP_BASE_URL unset>} not reachable: skipped (not a failure)"
+  echo "Real backend at ${BACKEND_URL} not reachable: skipped (not a failure)"
 fi
 
 if [[ "$STATUS" -ne 0 ]]; then

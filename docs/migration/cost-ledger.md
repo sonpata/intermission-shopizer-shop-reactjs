@@ -7,12 +7,13 @@ One row per subagent or model call. **source** is `reported` when the number com
 | Phase | Task | Model | Input tokens | Output tokens | Source | Description | Reason for model choice |
 |---|---|---|---:|---:|---|---|---|
 | Editing | 0.1 | claude-opus-5-5 | unknown | unknown | estimated | Devcontainer image to Node 20, temporary NODE_OPTIONS, build/ in .gitignore (done directly by orchestrator) | 6-line edit; a subagent prompt would cost more than the edit itself. Counted inside the orchestrator estimate for Phase 0. |
+| Exploration | 0.2 | claude-opus-5-5 | unknown | unknown | estimated | Baseline build/audit on Node 16, probes on Node 20, routes extracted, baseline.md written by orchestrator | Only commands and collating their output; no edits to code. Counted inside the orchestrator estimate for Phase 0. |
 
 ## Subtotals per phase
 
 | Phase | Calls | Input tokens | Output tokens |
 |---|---:|---:|---:|
-| Exploration | 0 | 0 | 0 |
+| Exploration | 1 | 0 | 0 |
 | Planning | 0 | 0 | 0 |
 | Editing | 1 | 0 | 0 |
 | Validation | 0 | 0 | 0 |
@@ -23,13 +24,13 @@ One row per subagent or model call. **source** is `reported` when the number com
 
 | Model | Calls | Input tokens | Output tokens |
 |---|---:|---:|---:|
-| claude-opus-5-5 | 1 | 0 | 0 |
+| claude-opus-5-5 | 2 | 0 | 0 |
 
 ## Overall total
 
 | Calls | Input tokens | Output tokens |
 |---:|---:|---:|
-| 1 | 0 | 0 |
+| 2 | 0 | 0 |
 
 ## Notes
 

@@ -29,7 +29,7 @@ const forgotForm = {
     },
 };
 
-const ForgotPassword = ({ merchant, strings, props, location, setLoader, defaultStore }) => {
+const ForgotPassword = ({ merchant, strings, props, setLoader, defaultStore }) => {
     // const { pathname } = location;
     const { addToast } = useToasts();
     // const history = useHistory();
@@ -131,7 +131,6 @@ const ForgotPassword = ({ merchant, strings, props, location, setLoader, default
 };
 
 ForgotPassword.propTypes = {
-    location: PropTypes.object
 };
 
 const mapStateToProps = (state) => {

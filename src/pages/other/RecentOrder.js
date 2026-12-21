@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 // import { useToasts } from "../../util/toast";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import { connect } from "react-redux";
@@ -18,14 +18,14 @@ import { multilanguage } from "redux-multilanguage";
 import ReactPaginate from 'react-paginate';
 const RecentOrder = ({
   strings,
-  location,
   setLoader,
   setProductID,
   merchant,
   isLoading
 }) => {
+  const location = useLocation();
   const pageLimit = 5;
-  const history = useHistory();
+  const navigate = useNavigate();
   const { pathname } = location;
   const [orderData, setOrderData] = useState({});
   // const [currentPage, setCurrentPage] = useState(0);
@@ -90,7 +90,7 @@ const RecentOrder = ({
                               <thead>
                                 <tr className="order-header">
                                   <th>{strings["Order Id"]} :  {order.id}</th>
-                                  <th onClick={() => history.push("/order-details/" + order.id)} style={{ cursor: 'pointer' }}>{strings["View Details"]}</th>
+                                  <th onClick={() => navigate("/order-details/" + order.id)} style={{ cursor: 'pointer' }}>{strings["View Details"]}</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -185,7 +185,6 @@ const RecentOrder = ({
 };
 
 RecentOrder.propTypes = {
-  location: PropTypes.object
 };
 
 const mapStateToProps = state => {

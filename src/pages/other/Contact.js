@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
 import React, { Fragment } from "react";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
@@ -53,7 +54,8 @@ const contactForm = {
     }
   }
 };
-const Contact = ({ strings, location, merchant, setLoader }) => {
+const Contact = ({ strings, merchant, setLoader }) => {
+  const location = useLocation();
   const { pathname } = location;
   const { addToast } = useToasts();
   const { register, handleSubmit, formState: { errors }, reset } = useForm({
@@ -224,7 +226,6 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
 //}
 
 Contact.propTypes = {
-  location: PropTypes.object
 };
 
 const mapStateToProps = state => {

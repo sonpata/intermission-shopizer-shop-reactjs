@@ -20,6 +20,8 @@ One row per subagent or model call.
 | Editing | 1.6 | claude-haiku-5-5 | unknown | unknown | 43,918 | reported | axios 0.21 → 1.22.0; dedicated axios.create instance in webService.js; Authorization only when a token exists (fixes the headers.common TypeError in 1.x); 5 new webService tests. 27 tool uses, 0.9 min | HTTP was already centralised in one file. The change was fully specified in the prompt (exact header call), so Haiku was enough even though it touches the token header. |
 | Editing | 1.2 | claude-sonnet-5-5 | unknown | unknown | 211,500 | reported | React 19.3 + createRoot; react-meta-tags → native <title>/<meta>; react-toast-notifications → react-toastify 11 (toast.js shim); breadcrumbs → local component; google-maps-react → @vis.gl/react-google-maps; react-lightgallery → yet-another-react-lightbox; react-star-ratings → local; react-hook-form 7, react-to-print 3, react-idle-timer 5, stripe 8, others bumped. 1,099 tool uses, 12.8 min | Logic-bearing, many libraries with API changes (forms, payment, idle timer). Too broad for Haiku. |
 | Editing | 2.2 | claude-sonnet-5-5 | unknown | unknown | 77,482 | reported | react-id-swiper 4 + swiper 5 → swiper 12.2 swiper/react (Thumbs/EffectFade/FreeMode/Navigation) in ProductImageGallery, ProductModal, RelatedProductSlider; product fixture 3 images; smoke now asserts gallery slides and thumbnails. 96 tool uses, 4.6 min. Run ahead of 1.3 because of the 1.2 regression | The cascade rules name the swiper rewrite as a Sonnet task (it needs the gallery/thumbnail sync logic). |
+| Editing | 1.3 | claude-haiku-5-5 | unknown | unknown | 179,617 | reported | react-router-dom 5 → 7.18: Switch/Routes, element=, catch-all path="*", useHistory → useNavigate, useRouteMatch → useLocation, ownProps.match → useParams, withRouter ScrollToTop → hook; relative pushes made absolute; 3 new tests. 242 tool uses, 6.9 min | The cascade rules name Router v5→v7 syntax as a mechanical Haiku task. The prompt listed every call site and the relative-path trap explicitly. |
+| Retries | 1.3 | claude-opus-5-5 | unknown | unknown | unknown | estimated | Review fix: ProductGridSingle "Select options" link `product/<slug>` (relative, so it broke on category pages in both v5 and v7) → `/product/<slug>`, like its sibling links. The Haiku agent had raised it as a question. | One-line decision the subagent left open. Counted inside the Phase 1 orchestrator estimate. |
 
 ## Subtotals per phase
 
@@ -27,25 +29,25 @@ One row per subagent or model call.
 |---|---:|---:|---:|---:|
 | Exploration | 1 | 0 | 0 | 0 |
 | Planning | 0 | 0 | 0 | 0 |
-| Editing | 7 | 0 | 0 | 682,441 |
+| Editing | 8 | 0 | 0 | 862,058 |
 | Validation | 0 | 0 | 0 | 0 |
-| Retries | 1 | 0 | 0 | 0 |
+| Retries | 2 | 0 | 0 | 0 |
 | Unassigned | 1 | 900,000 | 20,000 | 920,000 |
 
 ## Totals per model
 
 | Model | Calls | Input tokens | Output tokens | Total tokens |
 |---|---:|---:|---:|---:|
-| claude-opus-5-5 | 4 | 900,000 | 20,000 | 920,000 |
+| claude-opus-5-5 | 5 | 900,000 | 20,000 | 920,000 |
 | claude-sonnet-5-5 | 4 | 0 | 0 | 529,321 |
-| claude-haiku-5-5 | 2 | 0 | 0 | 153,120 |
+| claude-haiku-5-5 | 3 | 0 | 0 | 332,737 |
 
 ## Totals per migration phase (task prefix)
 
 | Migration phase | Calls | Total tokens |
 |---|---:|---:|
 | Phase 0 | 4 | 1,101,641 |
-| Phase 1 | 5 | 423,318 |
+| Phase 1 | 7 | 602,935 |
 | Phase 2 | 1 | 77,482 |
 | Phase 3 | 0 | 0 |
 
@@ -53,7 +55,7 @@ One row per subagent or model call.
 
 | Calls | Input tokens | Output tokens | Total tokens |
 |---:|---:|---:|---:|
-| 10 | 900,000 | 20,000 | 1,602,441 |
+| 12 | 900,000 | 20,000 | 1,782,058 |
 
 ## Notes
 

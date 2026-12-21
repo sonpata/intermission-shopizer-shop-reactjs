@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import Card from "react-bootstrap/Card";
 import Accordion from "react-bootstrap/Accordion";
@@ -274,10 +274,11 @@ const billingForm = {
     }
   },
 }
-const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, location, setLoader, getState, getCountry, getShippingState, countryData, stateData, shipStateData, userData }) => {
+const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, setLoader, getState, getCountry, getShippingState, countryData, stateData, shipStateData, userData }) => {
+  const location = useLocation();
   const { pathname } = location;
   const { addToast } = useToasts();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [isDeleted, setIsDeleted] = useState(false)
   const { register, handleSubmit, formState: { errors }, watch, setError, clearErrors, reset } = useForm({
     shouldUnregister: true, // react-hook-form v6 behaviour
@@ -365,7 +366,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
       //   // setConfig(response)
     }
     catch (error) {
-      history.push('/login')
+      navigate('/login')
     }
   }
   const onChangePassword = async (data) => {
@@ -648,7 +649,7 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
       await WebService.delete(action);
 
       addToast("Your account has been deleted successfully.", { appearance: "success", autoDismiss: true });
-      history.push('/login')
+      navigate('/login')
       setUser('')
       setLocalData('token', '')
       deleteAllFromCart()
@@ -1127,7 +1128,6 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
 };
 
 MyAccount.propTypes = {
-  location: PropTypes.object
 };
 const mapStateToProps = (state) => {
   return {

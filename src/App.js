@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import React, { useEffect, Suspense, lazy } from "react";
 import ScrollToTop from "./helpers/scroll-top";
-import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/ReactToastify.css";
 import { multilanguage, loadLanguages } from "redux-multilanguage";
@@ -95,11 +95,10 @@ const App = (props) => {
                 </div>
               }
             >
-              <Switch>
+              <Routes>
                 <Route
-                  exact
                   path="/"
-                  component={Home}
+                  element={<Home />}
                 />
 
                 {/* Homepages */}
@@ -108,79 +107,79 @@ const App = (props) => {
                 {/* Shop pages */}
                 <Route
                   path="/category/:id"
-                  component={Category}
+                  element={<Category />}
                 />
 
                 {/* Shop product pages */}
                 <Route
                   path="/product/:id"
-                  component={ProductDetail}
+                  element={<ProductDetail />}
                 />
                 <Route
                   path="/content/:id"
-                  component={Content}
+                  element={<Content />}
                 />
                 <Route
                   path="/search/:id"
-                  component={SearchProduct}
+                  element={<SearchProduct />}
                 />
 
                 {/* Other pages */}
 
                 <Route
                   path="/contact"
-                  component={Contact}
+                  element={<Contact />}
                 />
                 <Route
                   path="/my-account"
-                  component={MyAccount}
+                  element={<MyAccount />}
                 />
                 <Route
                   path="/register"
-                  component={LoginRegister}
+                  element={<LoginRegister />}
                 />
                 <Route
                   path="/login"
-                  component={LoginRegister}
+                  element={<LoginRegister />}
                 />
                 <Route
                   path="/forgot-password"
-                  component={ForgotPassword}
+                  element={<ForgotPassword />}
                 />
                 <Route
                   path="/customer/:code/reset/:id"
-                  component={ResetPassword}
+                  element={<ResetPassword />}
                 />
 
                 <Route
                   path="/cart"
-                  component={Cart}
+                  element={<Cart />}
                 />
                 <Route
                   path="/recent-order"
-                  component={RecentOrder}
+                  element={<RecentOrder />}
                 />
                 <Route
                   path="/order-details/:id"
-                  component={OrderDetails}
+                  element={<OrderDetails />}
                 />
                 <Route
                   path="/checkout"
-                  component={Checkout}
+                  element={<Checkout />}
                 />
 
                 <Route
                   path="/order-confirm"
-                  component={OrderConfirm}
+                  element={<OrderConfirm />}
                 />
 
                 <Route
                   path={"/not-found"}
-                  component={NotFound}
+                  element={<NotFound />}
                 />
 
-                <Route exact component={NotFound} />
-              </Switch>
+                <Route path="*" element={<NotFound />} />
+              </Routes>
             </Suspense>
           </ScrollToTop>
         </Router>

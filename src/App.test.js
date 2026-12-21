@@ -6,6 +6,7 @@ import { render, screen } from "@testing-library/react";
 import axios from "axios";
 import rootReducer from "./redux/reducers/rootReducer";
 import App from "./App";
+import english from "./translations/english.json";
 
 // No real network: axios is replaced; every request resolves from fakeApi().
 // webService.js uses a dedicated axios.create() instance, so the mock returns one.
@@ -85,5 +86,19 @@ describe("App", () => {
     expect(
       document.documentElement.style.getPropertyValue("--theme-color")
     ).toBe("#D1D1D1");
+  });
+
+  it("renders the NotFound catch-all for an unknown path", async () => {
+    window.history.pushState({}, "", "/does-not-exist");
+    const store = createStore(rootReducer, applyMiddleware(thunk));
+    render(
+      <Provider store={store}>
+        <App />
+      </Provider>
+    );
+    expect(
+      (await screen.findAllByText(english["Page Not Found"], {}, { timeout: 10000 })).length
+    ).toBeGreaterThan(0);
+    expect(window.location.pathname).toBe("/does-not-exist");
   });
 });

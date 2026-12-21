@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from "react";
 import { multilanguage } from "redux-multilanguage";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useToasts } from "../../util/toast";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 // import { Redirect } from 'react-router-dom';
@@ -70,7 +70,6 @@ const couponCode = {
 //   },
 // };
 const Cart = ({
-  location,
   cartID,
   defaultStore,
   decreaseQuantity,
@@ -88,9 +87,10 @@ const Cart = ({
   // deleteAllFromCart,
 
 }) => {
+  const location = useLocation();
   const { addToast } = useToasts();
   const { pathname } = location;
-  const history = useHistory();
+  const navigate = useNavigate();
   const [cartItems, setCartItems] = useState({})
   // const cartTotalPrice = cartItems.displaySubTotal;
   // const grandTotalPrice = cartItems.displaySubTotal;
@@ -126,7 +126,7 @@ const Cart = ({
       } catch (error) {
         console.log(error, 'jaimin')
         setTimeout(() => {
-          history.push('/')
+          navigate('/')
         }, 200);
       }
     }
@@ -147,7 +147,7 @@ const Cart = ({
     } catch (error) {
       setLoader(false)
       setTimeout(() => {
-        history.push('/')
+        navigate('/')
       }, 200);
 
     }
@@ -157,7 +157,7 @@ const Cart = ({
       deleteFromCart(cartItems.code, value, defaultStore, addToast)
     });
     //go to home page
-    history.push('/');
+    navigate('/');
 
   }
 
@@ -508,7 +508,6 @@ Cart.propTypes = {
   // currency: PropTypes.object,
   decreaseQuantity: PropTypes.func,
   increaseQuantity: PropTypes.func,
-  location: PropTypes.object,
   deleteAllFromCart: PropTypes.func,
   deleteFromCart: PropTypes.func
 };

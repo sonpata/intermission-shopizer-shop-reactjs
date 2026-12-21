@@ -5,7 +5,7 @@ import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { multilanguage } from "redux-multilanguage";
-const NotFound = ({ location, strings }) => {
+const NotFound = ({ strings }) => {
   // const { pathname } = location;
 
   return (
@@ -61,7 +61,6 @@ const NotFound = ({ location, strings }) => {
 };
 
 NotFound.propTypes = {
-  location: PropTypes.object
 };
 
 export default multilanguage(NotFound);

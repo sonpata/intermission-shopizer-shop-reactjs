@@ -1,13 +1,14 @@
 import PropTypes from "prop-types";
 import React, { Fragment } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { connect } from "react-redux";
 import { multilanguage } from "redux-multilanguage";
 import { getLocalData } from "../../util/helper";
-const OrderConfirm = ({ location, orderID, strings, merchant }) => {
+const OrderConfirm = ({ orderID, strings, merchant }) => {
+  const location = useLocation();
   const { pathname } = location;
 
   return (
@@ -53,7 +54,6 @@ const OrderConfirm = ({ location, orderID, strings, merchant }) => {
 };
 
 OrderConfirm.propTypes = {
-  location: PropTypes.object
 };
 
 const mapStateToProps = state => {

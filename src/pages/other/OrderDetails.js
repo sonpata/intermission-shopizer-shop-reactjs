@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 // import { useToasts } from "../../util/toast";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import { connect } from "react-redux";
@@ -16,14 +16,14 @@ import { setLoader } from "../../redux/actions/loaderActions";
 import { setProductID } from "../../redux/actions/productActions";
 import { useReactToPrint } from 'react-to-print';
 const OrderDetails = ({
-    location,
-    orderID,
     strings,
     setLoader,
     setProductID,
     merchant,
     isLoading
 }) => {
+    const location = useLocation();
+    const { id: orderID } = useParams();
     // const { addToast } = useToasts();
     const { pathname } = location;
     const componentRef = useRef();
@@ -213,13 +213,10 @@ const OrderDetails = ({
 };
 
 OrderDetails.propTypes = {
-    location: PropTypes.object
 };
 
-const mapStateToProps = (state, ownProps) => {
-    const order_id = ownProps.match.params.id;
+const mapStateToProps = (state) => {
     return {
-        orderID: order_id,
         merchant: state.merchantData.merchant,
         isLoading: state.loading.isLoading
     };

@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React, { useState, useEffect } from "react";
-import { Link, useRouteMatch, useHistory } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 import MenuCart from "./sub-components/MenuCart";
 import { deleteFromCart, deleteAllFromCart } from "../../redux/actions/cartActions";
@@ -25,8 +25,8 @@ const IconGroup = ({
   strings,
   getCart
 }) => {
-  const pathname = useRouteMatch();
-  const history = useHistory();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const timeout = 1000 * 60 * 30;
   // const [idleTimer, setIdleTimer] = useState(null);
   // const [searchData, setSearchData] = useState([]);
@@ -63,7 +63,7 @@ const IconGroup = ({
     catch (error) {
       setUser('')
       setLocalData('token', '')
-      history.push('/')
+      navigate('/')
     }
   }
   const handleClick = e => {
@@ -175,7 +175,7 @@ const IconGroup = ({
 
       <div className="same-style account-setting d-none d-lg-block">
         {
-          pathname.url !== '/checkout' &&
+          pathname !== '/checkout' &&
           <button
             className="account-setting-active"
             onClick={e => handleClick(e)}
@@ -244,7 +244,7 @@ const IconGroup = ({
         </Link>
       </div> */}
       {
-        pathname.url !== '/checkout' &&
+        pathname !== '/checkout' &&
         <div className="same-style cart-wrap d-none d-lg-block">
           <button className="icon-cart" onClick={e => handleClick(e)}>
             <i className="pe-7s-shopbag" />

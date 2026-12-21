@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
@@ -11,7 +12,8 @@ import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
 import { multilanguage } from "redux-multilanguage";
-const ProductDetails = ({ strings, location, productID, currentLanguageCode, setLoader, defaultStore }) => {
+const ProductDetails = ({ strings, productID, currentLanguageCode, setLoader, defaultStore }) => {
+  const location = useLocation();
   const { pathname } = location;
   const [productDetails, setProductDetails] = useState();
   const [productReview, setProductReview] = useState([]);
@@ -99,7 +101,6 @@ const ProductDetails = ({ strings, location, productID, currentLanguageCode, set
 };
 
 ProductDetails.propTypes = {
-  location: PropTypes.object,
   productID: PropTypes.number,
   currentLanguageCode: PropTypes.string,
 };

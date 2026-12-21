@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { connect } from "react-redux";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 // import { getDiscountPrice } from "../../helpers/product";
@@ -241,9 +241,10 @@ const CARD_ELEMENT_OPTIONS = {
     }
   }
 };
-const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, strings, location, cartID, defaultStore,getShippingCountry, getState,getShippingState,  shipCountryData, stateData, currentLocation, userData, setLoader, deleteAllFromCart }) => {
+const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, strings, cartID, defaultStore,getShippingCountry, getState,getShippingState,  shipCountryData, stateData, currentLocation, userData, setLoader, deleteAllFromCart }) => {
+  const location = useLocation();
   const { pathname } = location;
-  const history = useHistory();
+  const navigate = useNavigate();
   const { addToast } = useToasts();
   const [config, setConfig] = useState({});
   const [cartItems, setCartItems] = useState([]);
@@ -293,7 +294,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
       setLoader(false) 
       deleteAllFromCart()
       setTimeout(() => {
-        history.push('/')
+        navigate('/')
       }, 200);
       
     }
@@ -510,7 +511,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
     setLoader(true)
 
     if( !cartID ) {
-      history.push("/");
+      navigate("/");
     }
 
     let card = elements.getElement(CardElement);
@@ -627,7 +628,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
         deleteAllFromCart(response.id)
         setLocalData('order-email', data.email)
         addToast("Your order has been submitted", { appearance: "success", autoDismiss: true });
-        history.push('/order-confirm')
+        navigate('/order-confirm')
       }
       setLoader(false)
     } catch (error) {
@@ -1290,7 +1291,6 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
 Checkout.propTypes = {
   cartItems: PropTypes.object,
   // currency: PropTypes.object,
-  location: PropTypes.object,
   //currentLanguageCode: PropTypes.string
 };
 

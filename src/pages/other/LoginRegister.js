@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
@@ -114,10 +114,11 @@ const registerForm = {
     }
   },
 };
-const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser, getCart, getCountry, getShippingCountry, getState, shipCountryData, currentLocation, stateData, cartItems, addToCart, defaultStore }) => {
+const LoginRegister = ({ merchant, strings, props, setLoader, setUser, getCart, getCountry, getShippingCountry, getState, shipCountryData, currentLocation, stateData, cartItems, addToCart, defaultStore }) => {
+  const location = useLocation();
   const { pathname } = location;
   const { addToast } = useToasts();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [isRemember, setIsRemember] = useState(false);
   const { register, handleSubmit, formState: { errors }, setValue: setLoginValue } = useForm({
     shouldUnregister: true, // react-hook-form v6 behaviour
@@ -183,7 +184,7 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
         addToast("You have successfully logged in to this website", { appearance: "success", autoDismiss: true });
         setUser(response)
         setLocalData('token', response.token)
-        history.push('my-account')
+        navigate('/my-account')
 
       }
       setLoader(false)
@@ -262,7 +263,7 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
         addToast("'You have successfully registerd in to this website.", { appearance: "success", autoDismiss: true });
         setUser(response)
         setLocalData('token', response.token)
-        history.push('my-account')
+        navigate('/my-account')
 
       }
       setLoader(false)
@@ -446,7 +447,6 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
 };
 
 LoginRegister.propTypes = {
-  location: PropTypes.object
 };
 
 const mapStateToProps = (state) => {

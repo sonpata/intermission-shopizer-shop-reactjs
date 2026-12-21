@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import { Link, useHistory } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
@@ -39,10 +39,11 @@ const resetForm = {
     },
 };
 
-const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultStore, storeCode, resetID }) => {
+const ResetPassword = ({ merchant, strings, props, setLoader, defaultStore }) => {
+    const { code: storeCode, id: resetID } = useParams();
     // const { pathname } = location;
     const { addToast } = useToasts();
-    const history = useHistory();
+    const navigate = useNavigate();
     const [isValid, setIsValid] = useState(true);
     const { register, handleSubmit, formState: { errors }, watch, setError, clearErrors, reset } = useForm({
     shouldUnregister: true, // react-hook-form v6 behaviour
@@ -107,7 +108,7 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
             await WebService.post(action, param);
             // if (response) {
             reset({})
-            history.push('/login')
+            navigate('/login')
             addToast("You have successfully reset your password. you can now login as usual with your email address and your new password.", { appearance: "success", autoDismiss: true });
             // }
             setLoader(false)
@@ -219,15 +220,11 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
 };
 
 ResetPassword.propTypes = {
-    location: PropTypes.object
 };
 
-const mapStateToProps = (state, ownProps) => {
-    // console.log(ownProps);
+const mapStateToProps = (state) => {
     return {
         defaultStore: state.merchantData.defaultStore,
-        storeCode: ownProps.match.params.code,
-        resetID: ownProps.match.params.id,
         merchant: state.merchantData.merchant
     };
 };

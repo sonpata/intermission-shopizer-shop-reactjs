@@ -8,6 +8,7 @@ import rootReducer from "./redux/reducers/rootReducer";
 import App from "./App";
 
 // No real network: axios is replaced; every request resolves from fakeApi().
+// webService.js uses a dedicated axios.create() instance, so the mock returns one.
 vi.mock("axios", () => {
   const instance = {
     defaults: {},
@@ -18,7 +19,9 @@ vi.mock("axios", () => {
     delete: vi.fn(),
     patch: vi.fn()
   };
-  return { __esModule: true, default: instance, ...instance };
+  // plain function (not vi.fn): mockReset would otherwise wipe its return value
+  const axios = { create: () => instance };
+  return { __esModule: true, default: axios };
 });
 
 const fakeApi = url => {
@@ -48,11 +51,13 @@ const fakeApi = url => {
   return {};
 };
 
+const http = axios.create();
+
 describe("App", () => {
   beforeEach(() => {
     // vitest config uses mockReset: true, so implementations are set here.
-    axios.get.mockImplementation(url => Promise.resolve({ data: fakeApi(url) }));
-    axios.post.mockResolvedValue({ data: {} });
+    http.get.mockImplementation(url => Promise.resolve({ data: fakeApi(url) }));
+    http.post.mockResolvedValue({ data: {} });
     window.history.pushState({}, "", "/");
     vi.spyOn(console, "log").mockImplementation(() => {});
   });
@@ -75,7 +80,7 @@ describe("App", () => {
     // footer renders once the merchant has been fetched
     expect((await screen.findAllByText("shop@example.com", { exact: false })).length).toBeGreaterThan(0);
     expect(container.querySelector("footer")).toBeInTheDocument();
-    expect(axios.get).toHaveBeenCalled();
+    expect(http.get).toHaveBeenCalled();
     // theme colour from window._env_ is applied
     expect(
       document.documentElement.style.getPropertyValue("--theme-color")

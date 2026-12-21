@@ -2,10 +2,11 @@ import PropTypes from "prop-types";
 import React, { useEffect, Suspense, lazy } from "react";
 import ScrollToTop from "./helpers/scroll-top";
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import { ToastProvider } from "react-toast-notifications";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/ReactToastify.css";
 import { multilanguage, loadLanguages } from "redux-multilanguage";
 import { connect } from "react-redux";
-import { BreadcrumbsProvider } from "react-breadcrumbs-dynamic";
+import { BreadcrumbsProvider } from "./components/breadcrumbs/Breadcrumbs";
 
 import Loader from "./components/loader/loader"
 import Cookie from "./components/consent/Cookie"
@@ -76,7 +77,8 @@ const App = (props) => {
   });
 
   return (
-    <ToastProvider placement="bottom-left">
+    <>
+      <ToastContainer position="bottom-left" />
       <BreadcrumbsProvider>
         <Router>
 
@@ -183,7 +185,7 @@ const App = (props) => {
           </ScrollToTop>
         </Router>
       </BreadcrumbsProvider>
-    </ToastProvider>
+    </>
   );
 };
 

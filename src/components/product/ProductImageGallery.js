@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import { LightgalleryProvider, LightgalleryItem } from "react-lightgallery";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 
 import Swiper from "react-id-swiper";
 import 'swiper/swiper.scss'
@@ -12,6 +13,7 @@ const ProductImageGallery = ({ product }) => {
   const [gallerySwiper, getGallerySwiper] = useState(null);
   const [thumbnailSwiper, getThumbnailSwiper] = useState(null);
   const [currentImage, setCurrentImage] = useState(product.images[0].imageUrl)
+  const [lightboxIndex, setLightboxIndex] = useState(-1)
 
   // effect for swiper slider synchronize
   useEffect(() => {
@@ -75,20 +77,16 @@ const ProductImageGallery = ({ product }) => {
         ) : (
           ""
         )} */}
-        <LightgalleryProvider>
           <Swiper {...gallerySwiperParams}>
             {product.images && product.images.length > 0 &&
               product.images.map((single, key) => {
                 return (
                   <div key={key}>
-                    <LightgalleryItem
-                      group="any"
-                      src={single.imageUrl}
-                    >
-                      <button>
+                    <div className="react_lightgallery_item">
+                      <button onClick={() => setLightboxIndex(key)}>
                         <i className="pe-7s-expand1"></i>
                       </button>
-                    </LightgalleryItem>
+                    </div>
                     <div className="single-image">
                       <img
                         src={currentImage}
@@ -100,8 +98,13 @@ const ProductImageGallery = ({ product }) => {
                 );
               })}
           </Swiper>
-        </LightgalleryProvider>
       </div>
+      <Lightbox
+        open={lightboxIndex >= 0}
+        index={lightboxIndex}
+        close={() => setLightboxIndex(-1)}
+        slides={(product.images || []).map(single => ({ src: single.imageUrl }))}
+      />
       <div className="product-small-image-wrapper mt-15">
         <Swiper {...thumbnailSwiperParams}>
           {product.images && product.images.length > 1 &&

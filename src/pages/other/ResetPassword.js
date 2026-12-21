@@ -1,14 +1,14 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import MetaTags from "react-meta-tags";
 import { Link, useHistory } from "react-router-dom";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { useForm } from "react-hook-form";
-import { useToasts } from "react-toast-notifications";
+import { withOnChange } from "../../util/formHelpers";
+import { useToasts } from "../../util/toast";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
@@ -24,7 +24,7 @@ const resetForm = {
             },
 
             validate: {
-                hasSpecialChar: (value) => (value && value.match(/^(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{8,16}$/)) || 'Password must be minimum of 8 characters atleast one number and one special character'
+                hasSpecialChar: (value) => (value && /^(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{8,16}$/.test(value)) || 'Password must be minimum of 8 characters atleast one number and one special character'
             }
         }
     },
@@ -44,8 +44,9 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
     const { addToast } = useToasts();
     const history = useHistory();
     const [isValid, setIsValid] = useState(true);
-    const { register, handleSubmit, errors, watch, setError, clearErrors, reset } = useForm({
-        mode: "onChange",
+    const { register, handleSubmit, formState: { errors }, watch, setError, clearErrors, reset } = useForm({
+    shouldUnregister: true, // react-hook-form v6 behaviour
+    mode: "onChange",
         defaultValues: { password: "", repeatPassword: "" },
         criteriaMode: "all"
     });
@@ -118,13 +119,11 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
     }
     return (
         <Fragment>
-            <MetaTags>
-                <title>{merchant.name} | {strings["Reset Password"]}</title>
+                <title>{`${merchant.name} | ${strings["Reset Password"]}`}</title>
                 {/* <meta
           name="description"
           content="Compare page of flone react minimalist eCommerce template."
         /> */}
-            </MetaTags>
             <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
             <BreadcrumbsItem to={"/login"}>
                 {strings["Reset Password"]}
@@ -156,12 +155,12 @@ const ResetPassword = ({ merchant, strings, props, location, setLoader, defaultS
                                                             <form onSubmit={handleSubmit(onSubmit)} >
                                                                 <p>{strings["Reset Password Note"]}</p>
                                                                 <div className="login-input">
-                                                                    <input type="password" name={resetForm.password.name} ref={register(resetForm.password.validate)} placeholder={strings["Password"]} onChange={(e) => onPasswordChange(e)} />
+                                                                    <input type="password" {...withOnChange(register(resetForm.password.name, resetForm.password.validate), onPasswordChange)} placeholder={strings["Password"]} />
                                                                     {errors[resetForm.password.name] && <p className="error-msg">{errors[resetForm.password.name].message}</p>}
 
                                                                 </div>
                                                                 <div className="login-input">
-                                                                    <input type="password" name={resetForm.repeatPassword.name} ref={register(resetForm.repeatPassword.validate)} placeholder={strings["Repeat Password"]} onChange={(e) => onConfirmPassword(e)} />
+                                                                    <input type="password" {...withOnChange(register(resetForm.repeatPassword.name, resetForm.repeatPassword.validate), onConfirmPassword)} placeholder={strings["Repeat Password"]} />
                                                                     {errors[resetForm.repeatPassword.name] && <p className="error-msg">{errors[resetForm.repeatPassword.name].message}</p>}
 
                                                                 </div>

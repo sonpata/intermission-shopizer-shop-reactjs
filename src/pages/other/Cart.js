@@ -2,9 +2,8 @@ import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from "react";
 import { multilanguage } from "redux-multilanguage";
 import { Link, useHistory } from "react-router-dom";
-import { useToasts } from "react-toast-notifications";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { useToasts } from "../../util/toast";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 // import { Redirect } from 'react-router-dom';
 import { connect } from "react-redux";
 // import { getDiscountPrice } from "../../helpers/product";
@@ -95,13 +94,15 @@ const Cart = ({
   const [cartItems, setCartItems] = useState({})
   // const cartTotalPrice = cartItems.displaySubTotal;
   // const grandTotalPrice = cartItems.displaySubTotal;
-  // const { register, handleSubmit, control, errors } = useForm({ mode: 'onChange' });
+  // const { register, handleSubmit, control, formState: { errors } } = useForm({ mode: 'onChange' });
   const {
     register: codeRef,
     handleSubmit: codeSubmit,
-    errors: codeErr
+    formState: { errors: codeErr }
   } =
-    useForm({ mode: 'onChange' });
+    useForm({
+    shouldUnregister: true, // react-hook-form v6 behaviour
+    mode: 'onChange' });
 
   // const [shippingOptions, setShippingOptions] = useState();
   const [shippingOptions] = useState();
@@ -206,13 +207,11 @@ const Cart = ({
   }
   return (
     <Fragment>
-      <MetaTags>
-        <title>{merchant.name} | {strings["Place your order"]}</title>
+        <title>{`${merchant.name} | ${strings["Place your order"]}`}</title>
         {/* <meta
           name="description"
           content="Cart page of flone react shopizer eCommerce template."
         /> */}
-      </MetaTags>
 
       <BreadcrumbsItem to="/">{strings["Home"]}</BreadcrumbsItem>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + pathname}>
@@ -348,7 +347,7 @@ const Cart = ({
                                 name={quoteForm.country.name}
                                 control={control}
                                 rules={quoteForm.country.validate}
-                                render={props => {
+                                render={({ field: props }) => {
                                   return (
                                     <select onChange={(e) => { props.onChange(e.target.value); getState(e.target.value) }} value={props.value}>
                                       <option>{strings["Select a country"]}</option>
@@ -371,7 +370,7 @@ const Cart = ({
                                     name={quoteForm.stateProvince.name}
                                     control={control}
                                     rules={quoteForm.stateProvince.validate}
-                                    render={props => {
+                                    render={({ field: props }) => {
                                       return (
                                         <select onChange={(e) => { props.onChange(e.target.value) }} value={props.value}>
                                           <option>{strings["Select a state"]}</option>
@@ -384,13 +383,13 @@ const Cart = ({
                                     }}
                                   />
                                   :
-                                  <input type="text" name={quoteForm.stateProvince.name} ref={register(quoteForm.stateProvince.validate)} placeholder={strings["State"]} />
+                                  <input type="text" {...register(quoteForm.stateProvince.name, quoteForm.stateProvince.validate)} placeholder={strings["State"]} />
                               }
                               {errors[quoteForm.stateProvince.name] && <p className="error-msg">{errors[quoteForm.stateProvince.name].message}</p>}
                             </div>
                             <div className="tax-select">
                               
-                              <input type="text" name={quoteForm.postalCode.name} ref={register(quoteForm.postalCode.validate)} placeholder={strings["Postcode"]} />
+                              <input type="text" {...register(quoteForm.postalCode.name, quoteForm.postalCode.validate)} placeholder={strings["Postcode"]} />
                               {errors[quoteForm.postalCode.name] && <p className="error-msg">{errors[quoteForm.postalCode.name].message}</p>}
                             </div>
                             <button className="cart-btn-2" type="submit" >
@@ -421,7 +420,7 @@ const Cart = ({
                             <div className="discount-code">
                               <p>{strings["Enter your coupon code if you have one."]}</p>
                               <form onSubmit={codeSubmit(applyPromoCode)}>
-                                <input type="text" name={couponCode.code.name} ref={codeRef(couponCode.code.validate)} />
+                                <input type="text" {...codeRef(couponCode.code.name, couponCode.code.validate)} />
                                 {codeErr[couponCode.code.name] && <p className="error-msg">{codeErr[couponCode.code.name].message}</p>}
                                 <button className="cart-btn-2" type="submit">
                                   {strings["Apply Coupon"]}

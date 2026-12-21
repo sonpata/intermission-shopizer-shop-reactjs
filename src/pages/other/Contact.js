@@ -1,7 +1,6 @@
 import PropTypes from "prop-types";
 import React, { Fragment } from "react";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 // import LocationMap from "../../components/contact/LocationMap";
@@ -10,7 +9,7 @@ import { connect } from "react-redux";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
-import { useToasts } from "react-toast-notifications";
+import { useToasts } from "../../util/toast";
 import { multilanguage } from "redux-multilanguage";
 const contactForm = {
   email: {
@@ -57,7 +56,8 @@ const contactForm = {
 const Contact = ({ strings, location, merchant, setLoader }) => {
   const { pathname } = location;
   const { addToast } = useToasts();
-  const { register, handleSubmit, errors, reset } = useForm({
+  const { register, handleSubmit, formState: { errors }, reset } = useForm({
+    shouldUnregister: true, // react-hook-form v6 behaviour
     mode: "onChange"
   });
 
@@ -85,13 +85,11 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
   }
   return (
     <Fragment>
-      <MetaTags>
-        <title>{merchant.name} | {strings["Contact"]}</title>
+        <title>{`${merchant.name} | ${strings["Contact"]}`}</title>
         {/* <meta
           name="description"
           content="Contact of flone react minimalist eCommerce template."
         /> */}
-      </MetaTags>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + pathname}>
         {strings["Contact"]}
@@ -181,11 +179,11 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
                   <form className="contact-form-style" onSubmit={handleSubmit(onSubmitContactForm)}>
                     <div className="row">
                       <div className="col-lg-6">
-                        <input type="text" name={contactForm.username.name} ref={register(contactForm.username.validate)} placeholder={strings["Name"]} />
+                        <input type="text" {...register(contactForm.username.name, contactForm.username.validate)} placeholder={strings["Name"]} />
                         {errors[contactForm.username.name] && <p className="error-msg">{errors[contactForm.username.name].message}</p>}
                       </div>
                       <div className="col-lg-6">
-                        <input name={contactForm.email.name} ref={register(contactForm.email.validate)} placeholder={strings["Email address"]} type="email" />
+                        <input {...register(contactForm.email.name, contactForm.email.validate)} placeholder={strings["Email address"]} type="email" />
                         {errors[contactForm.email.name] && <p className="error-msg">{errors[contactForm.email.name].message}</p>}
                       </div>
                       <div className="col-lg-12">
@@ -193,7 +191,7 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
                           placeholder={strings["Subject"]}
                           type="text"
                           name={contactForm.subject.name}
-                          ref={register(contactForm.subject.validate)}
+                          {...register(contactForm.subject.name, contactForm.subject.validate)}
                         />
                         {errors[contactForm.subject.name] && <p className="error-msg">{errors[contactForm.subject.name].message}</p>}
                       </div>
@@ -201,7 +199,7 @@ const Contact = ({ strings, location, merchant, setLoader }) => {
                         <textarea
                           placeholder={strings["Your Message"]}
                           name={contactForm.comment.name}
-                          ref={register(contactForm.comment.validate)}
+                          {...register(contactForm.comment.name, contactForm.comment.validate)}
                         />
                         {errors[contactForm.comment.name] && <p className="error-msg">{errors[contactForm.comment.name].message}</p>}
                         <button type="submit" className="submit" >

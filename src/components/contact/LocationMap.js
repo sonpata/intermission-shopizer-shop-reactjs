@@ -1,64 +1,60 @@
-import React, { useState } from "react";
-import { Map, GoogleApiWrapper, Marker } from "google-maps-react";
+import React, { useEffect, useState } from "react";
+import { APIProvider, Map, Marker, useMapsLibrary } from "@vis.gl/react-google-maps";
 import { PropTypes } from "prop-types";
 
-const FooterMap = props => {
-  const mapStyles = {
-    width: "100%",
-    height: "100%"
-  };
-  const [latitude, setLatitude] = useState(0);
-  const [longitude, setLongitude] = useState(0);
-  const handleScriptLoad = () => {
-    // Initialize Google Autocomplete
-    /*global google*/ // To disable any eslint 'google not defined' errors
-    var geocoder = new google.maps.Geocoder();
-    let address = props.merchant.address.address + props.merchant.address.city
-    geocoder.geocode({
-      'address': address
-    }, function (results, status) {
-      if (status === google.maps.GeocoderStatus.OK) {
-        // console.log(results[0].geometry.location.lat())
-        // console.log(results[0].geometry.location.lng())
-        setLatitude(results[0].geometry.location.lat());
-        setLongitude(results[0].geometry.location.lng());
-      } else {
+const mapStyles = {
+  width: "100%",
+  height: "100%"
+};
+
+// Geocodes the merchant address, then shows a map centred on it.
+const GeocodedMap = ({ merchant }) => {
+  const geocodingLib = useMapsLibrary("geocoding");
+  const [position, setPosition] = useState(null);
+
+  useEffect(() => {
+    if (!geocodingLib) return;
+    const geocoder = new geocodingLib.Geocoder();
+    const address = merchant.address.address + merchant.address.city;
+    geocoder.geocode({ address }, (results, status) => {
+      if (status === "OK" && results && results[0]) {
+        const location = results[0].geometry.location;
+        setPosition({ lat: location.lat(), lng: location.lng() });
       }
     });
-  }
-  // setTimeout(() => {
-  handleScriptLoad()
-  // }, 2000);
+  }, [geocodingLib, merchant]);
+
+  if (!position) return null;
   return (
-
-    <div>
-      {
-        latitude !== 0 && longitude !== 0 &&
-        <Map
-          google={props.google}
-          zoom={10}
-          style={mapStyles}
-          initialCenter={{ lat: latitude, lng: longitude }}
-        >
-          <Marker
-            position={{ lat: latitude, lng: longitude }}
-            icon={{
-              url: `${process.env.PUBLIC_URL + "/assets/img/icon-img/2.png"}`
-            }}
-            animation={props.google.maps.Animation.BOUNCE}
-          />
-        </Map>
-      }
+    <div style={mapStyles}>
+      <Map style={mapStyles} defaultZoom={10} defaultCenter={position}>
+        <Marker
+          position={position}
+          icon={{
+            url: `${process.env.PUBLIC_URL + "/assets/img/icon-img/2.png"}`
+          }}
+          animation={window.google.maps.Animation.BOUNCE}
+        />
+      </Map>
     </div>
+  );
+};
 
-
+const FooterMap = ({ merchant }) => {
+  const apiKey = window._env_.APP_MAP_API_KEY;
+  // without a key the Maps script is not loaded at all
+  if (!apiKey) return null;
+  return (
+    <div>
+      <APIProvider apiKey={apiKey}>
+        <GeocodedMap merchant={merchant} />
+      </APIProvider>
+    </div>
   );
 };
 
 FooterMap.propTypes = {
-  google: PropTypes.object
+  merchant: PropTypes.object
 };
 
-export default GoogleApiWrapper({
-  apiKey: window._env_.APP_MAP_API_KEY
-})(FooterMap);
+export default FooterMap;

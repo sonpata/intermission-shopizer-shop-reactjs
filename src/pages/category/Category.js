@@ -1,9 +1,8 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from 'react';
-import MetaTags from 'react-meta-tags';
 import { useHistory } from "react-router-dom";
 // import Paginator from 'react-hooks-paginator';
-import { BreadcrumbsItem } from 'react-breadcrumbs-dynamic';
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import { connect } from 'react-redux';
 // import { getSortedProducts } from '../../helpers/product';
 import Layout from '../../layouts/Layout';
@@ -166,10 +165,8 @@ const Category = ({ setCategoryID, isLoading, strings, location, defaultStore, c
     }
     return (
         <Fragment>
-            <MetaTags>
-                <title>{productDetails && productDetails.description.title}</title>
+                <title>{productDetails ? productDetails.description.title : ""}</title>
                 <meta name="description" content={productDetails && productDetails.description.metaDescription} />
-            </MetaTags>
 
             <BreadcrumbsItem to={process.env.PUBLIC_URL + '/'}>{strings["Home"]}</BreadcrumbsItem>
             {productDetails && productDetails.parent !== null && <BreadcrumbsItem onClick={() => setCategoryID(productDetails.parent.id)} to={"/category/" + productDetails.parent.code}>{productDetails.parent.code}</BreadcrumbsItem>}

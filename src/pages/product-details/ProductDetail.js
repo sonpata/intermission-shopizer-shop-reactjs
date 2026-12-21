@@ -1,7 +1,6 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import { connect } from "react-redux";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
@@ -49,13 +48,11 @@ const ProductDetails = ({ strings, location, productID, currentLanguageCode, set
   }
   return (
     <Fragment>
-      <MetaTags>
-        <title>{productDetails && productDetails.description.title}</title>
+        <title>{productDetails ? productDetails.description.title : ""}</title>
         <meta
           name="description"
           content={productDetails && productDetails.description.metaDescription}
         />
-      </MetaTags>
 
       <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + pathname}>

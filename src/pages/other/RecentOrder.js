@@ -1,9 +1,8 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useEffect, useState } from "react";
 import { Link, useHistory } from "react-router-dom";
-// import { useToasts } from "react-toast-notifications";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+// import { useToasts } from "../../util/toast";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import { connect } from "react-redux";
 // import { getDiscountPrice } from "../../helpers/product";
 import constant from '../../util/constant';
@@ -58,13 +57,11 @@ const RecentOrder = ({
   }
   return (
     <Fragment>
-      <MetaTags>
-        <title>{merchant.name} | {strings["Recent Orders"]}</title>
+        <title>{`${merchant.name} | ${strings["Recent Orders"]}`}</title>
         {/* <meta
           name="description"
           content="Wishlist page of flone react minimalist eCommerce template."
         /> */}
-      </MetaTags>
 
       <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
       <BreadcrumbsItem to={process.env.PUBLIC_URL + pathname}>

@@ -1,5 +1,4 @@
 import React, { Fragment } from "react";
-import MetaTags from "react-meta-tags";
 import Layout from "../../layouts/Layout";
 import HeroSlider from "../../wrappers/hero-slider/HeroSlider";
 import TabProduct from "../../wrappers/product/TabProduct";
@@ -11,13 +10,11 @@ import { connect } from "react-redux";
 const Home = ({ merchant, strings }) => {
   return (
     <Fragment>
-      <MetaTags>
         <title>{merchant.name}</title>
         {/* <meta
           name="description"
           content="Fashion home of flone react minimalist eCommerce template."
         /> */}
-      </MetaTags>
       <Layout
         headerContainerClass="container-fluid"
         headerPaddingClass="header-padding-2"

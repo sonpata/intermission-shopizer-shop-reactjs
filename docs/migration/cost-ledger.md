@@ -18,6 +18,7 @@ One row per subagent or model call.
 | Editing | 1.5 | claude-haiku-5-5 | unknown | unknown | 109,202 | reported | bootstrap 4.5 → 5.3.9, react-bootstrap 1 → 2.10.10; ml/mr-auto → ms/me-auto; MyAccount Accordion.Toggle/Collapse → Accordion.Item/Header/Body; grid gutter kept at 30px. 115 tool uses, 3.4 min | The cascade rules list Bootstrap class renames as a mechanical Haiku task. The one API change (Accordion) is small and well documented. |
 | Retries | 1.5 | claude-opus-5-5 | unknown | unknown | unknown | estimated | Phase review fix: `import * as moment` → default import (ProductDescriptionTab.js). Rollup warned "Cannot call a namespace", which would throw at runtime in the prod bundle. It was introduced by the 1.1 move to Rollup. | One-line fix found during the orchestrator review of the subagent report. Counted inside the Phase 1 orchestrator estimate. |
 | Editing | 1.6 | claude-haiku-5-5 | unknown | unknown | 43,918 | reported | axios 0.21 → 1.22.0; dedicated axios.create instance in webService.js; Authorization only when a token exists (fixes the headers.common TypeError in 1.x); 5 new webService tests. 27 tool uses, 0.9 min | HTTP was already centralised in one file. The change was fully specified in the prompt (exact header call), so Haiku was enough even though it touches the token header. |
+| Editing | 1.2 | claude-sonnet-5-5 | unknown | unknown | 211,500 | reported | React 19.3 + createRoot; react-meta-tags → native <title>/<meta>; react-toast-notifications → react-toastify 11 (toast.js shim); breadcrumbs → local component; google-maps-react → @vis.gl/react-google-maps; react-lightgallery → yet-another-react-lightbox; react-star-ratings → local; react-hook-form 7, react-to-print 3, react-idle-timer 5, stripe 8, others bumped. 1,099 tool uses, 12.8 min | Logic-bearing, many libraries with API changes (forms, payment, idle timer). Too broad for Haiku. |
 
 ## Subtotals per phase
 
@@ -25,7 +26,7 @@ One row per subagent or model call.
 |---|---:|---:|---:|---:|
 | Exploration | 1 | 0 | 0 | 0 |
 | Planning | 0 | 0 | 0 | 0 |
-| Editing | 5 | 0 | 0 | 393,459 |
+| Editing | 6 | 0 | 0 | 604,959 |
 | Validation | 0 | 0 | 0 | 0 |
 | Retries | 1 | 0 | 0 | 0 |
 | Unassigned | 1 | 900,000 | 20,000 | 920,000 |
@@ -35,7 +36,7 @@ One row per subagent or model call.
 | Model | Calls | Input tokens | Output tokens | Total tokens |
 |---|---:|---:|---:|---:|
 | claude-opus-5-5 | 4 | 900,000 | 20,000 | 920,000 |
-| claude-sonnet-5-5 | 2 | 0 | 0 | 240,339 |
+| claude-sonnet-5-5 | 3 | 0 | 0 | 451,839 |
 | claude-haiku-5-5 | 2 | 0 | 0 | 153,120 |
 
 ## Totals per migration phase (task prefix)
@@ -43,7 +44,7 @@ One row per subagent or model call.
 | Migration phase | Calls | Total tokens |
 |---|---:|---:|
 | Phase 0 | 4 | 1,101,641 |
-| Phase 1 | 4 | 211,818 |
+| Phase 1 | 5 | 423,318 |
 | Phase 2 | 0 | 0 |
 | Phase 3 | 0 | 0 |
 
@@ -51,7 +52,7 @@ One row per subagent or model call.
 
 | Calls | Input tokens | Output tokens | Total tokens |
 |---:|---:|---:|---:|
-| 8 | 900,000 | 20,000 | 1,313,459 |
+| 9 | 900,000 | 20,000 | 1,524,959 |
 
 ## Notes
 

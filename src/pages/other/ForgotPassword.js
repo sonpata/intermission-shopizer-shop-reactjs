@@ -1,14 +1,13 @@
 import PropTypes from "prop-types";
 import React, { Fragment } from "react";
-import MetaTags from "react-meta-tags";
 import { Link } from "react-router-dom";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { useForm } from "react-hook-form";
-import { useToasts } from "react-toast-notifications";
+import { useToasts } from "../../util/toast";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
@@ -34,8 +33,9 @@ const ForgotPassword = ({ merchant, strings, props, location, setLoader, default
     // const { pathname } = location;
     const { addToast } = useToasts();
     // const history = useHistory();
-    const { register, handleSubmit, errors, reset } = useForm({
-        mode: "onChange",
+    const { register, handleSubmit, formState: { errors }, reset } = useForm({
+    shouldUnregister: true, // react-hook-form v6 behaviour
+    mode: "onChange",
         defaultValues: { username: "" },
         criteriaMode: "all"
     });
@@ -57,13 +57,11 @@ const ForgotPassword = ({ merchant, strings, props, location, setLoader, default
     }
     return (
         <Fragment>
-            <MetaTags>
-                <title>{merchant.name} | {strings["Forgot Password"]}</title>
+                <title>{`${merchant.name} | ${strings["Forgot Password"]}`}</title>
                 {/* <meta
           name="description"
           content="Compare page of flone react minimalist eCommerce template."
         /> */}
-            </MetaTags>
             <BreadcrumbsItem to={process.env.PUBLIC_URL + "/"}>{strings["Home"]}</BreadcrumbsItem>
             <BreadcrumbsItem to={"/login"}>
                 {strings["Forgot Password"]}
@@ -97,7 +95,7 @@ const ForgotPassword = ({ merchant, strings, props, location, setLoader, default
                                                                     type="text"
                                                                     name={forgotForm.username.name}
                                                                     placeholder={strings["Email address"]}
-                                                                    ref={register(forgotForm.username.validate)}
+                                                                    {...register(forgotForm.username.name, forgotForm.username.validate)}
                                                                 />
 
                                                                 {errors[forgotForm.username.name] && <p className="error-msg">{errors[forgotForm.username.name].message}</p>}

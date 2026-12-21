@@ -1,7 +1,6 @@
 
 import React, { useEffect, Fragment, useState } from "react";
-import MetaTags from "react-meta-tags";
-import { BreadcrumbsItem } from "react-breadcrumbs-dynamic";
+import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
@@ -36,13 +35,11 @@ const Content = ({ strings, contentID, setLoader, currentLanguageCode }) => {
     }
     return (
         <Fragment>
-            <MetaTags>
-                <title>{contentDetails && contentDetails.description.title}</title>
+                <title>{contentDetails ? contentDetails.description.title : ""}</title>
                 <meta
                     name="description"
                     content={contentDetails && contentDetails.description.metaDescription}
                 />
-            </MetaTags>
 
             <BreadcrumbsItem to="/">{strings["Home"]}</BreadcrumbsItem>
             <BreadcrumbsItem to="/content">{contentDetails && contentDetails.description.name} </BreadcrumbsItem>

@@ -11,12 +11,13 @@ import 'swiper/swiper.scss'
 import { Modal } from "react-bootstrap";
 // import Rating from "./sub-components/ProductRating";
 import { connect } from "react-redux";
+import { multilanguage } from "redux-multilanguage";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
 import { setLoader } from "../../redux/actions/loaderActions";
-import StarRatings from 'react-star-ratings';
-function ProductModal(props, strings) {
-  const { product, cartData, defaultStore, userData, finalproductprice, finaldiscountedprice, setLoader } = props;
+import StarRatings from "../../components/star-ratings/StarRatings";
+function ProductModal(props) {
+  const { strings, product, cartData, defaultStore, userData, finalproductprice, finaldiscountedprice, setLoader } = props;
 
 
 
@@ -492,4 +493,4 @@ const mapDispatchToProps = dispatch => {
     }
   }
 }
-export default connect(mapStateToProps, mapDispatchToProps)(ProductModal);
+export default connect(mapStateToProps, mapDispatchToProps)(multilanguage(ProductModal));

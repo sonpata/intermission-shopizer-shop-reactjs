@@ -32,6 +32,8 @@ One row per subagent or model call.
 | Validation | 2.4 | claude-opus-5-5 | unknown | unknown | 127,725 | reported | Security review (read-only): 17 findings, 0 critical/high. Covers .env and history secrets, dangerouslySetInnerHTML sources, token storage, cookies, logging, headers, Bicep and env.sh. Wrote docs/migration/security-review.md with the FIX-NOW spec. 99 tool uses, 6.6 min | The cascade rules say Opus reviews security-sensitive code. It needs judgment about exploitability and data sources. |
 | Editing | 2.4 | claude-sonnet-5-5 | unknown | unknown | 146,603 | reported | Applied F-1..F-10: DOMPurify at all 8 HTML sinks, token no longer persisted in redux state, CSP baseline/HSTS/Permissions-Policy, APP_NUVEI_SECRET removed everywhere, encodeURIComponent on route params, cart cookie SameSite/Secure + correct removal, console.log stripped from prod build, env-config.js regenerated, axios allowAbsoluteUrls:false (+ getRoot for the health ping), SubscribeEmail fix; 21 new tests; nginx header and smoke check 6/6. 250 tool uses, 8.6 min | Security-sensitive logic (auth token, cookies, sanitisation). The cascade rules name auth/token handling as a Sonnet task. |
 | Validation | 3.3 | claude-haiku-5-5 | unknown | unknown | 99,240 | reported | Fixed the smoke-test.sh real-backend probe (requires {"status":"UP"}, skips same origin, SMOKE_BACKEND_URL override; 4 probe cases tested). Full validation: plain npm ci, build, 78/78 tests, audit 0/0, frontend start, smoke dev and prod 6/6, container-equivalent nginx (non-root, :8080) with headers and smoke 6+3, hadolint clean, bicep build/lint/build-params clean, params cross-checked. Wrote docs/migration/validation.md. 63 tool uses, 3.6 min | Mostly running commands and reporting. The one edit (probe condition) was fully specified, so Haiku was enough. |
+| Unassigned | phase 2 | claude-opus-5-5 | 1,600,000 | 20,000 | 1,620,000 | estimated | Orchestrator, Phase 2: audit triage, 2.1/2.3/2.4 prompts, review of the flagged Docker agent output, stray-file cleanup, commits | Orchestrator. Estimate: about 15 turns × about 105k tokens of context per turn (mostly cache hits), plus about 20k written. |
+| Unassigned | phase 3 | claude-opus-5-5 | 2,000,000 | 30,000 | 2,030,000 | estimated | Orchestrator, Phase 3: Bicep, Dockerfile and 3.3 prompts, Opus review of main.bicep and the Docker files, 3.4 decision, final report and ledger | Orchestrator. Estimate: about 15 turns × about 130k tokens of context per turn, plus about 30k written (report, ledger, prompts). |
 
 ## Subtotals per phase
 
@@ -42,13 +44,13 @@ One row per subagent or model call.
 | Editing | 14 | 0 | 0 | 1,362,964 |
 | Validation | 3 | 0 | 0 | 269,083 |
 | Retries | 2 | 0 | 0 | 0 |
-| Unassigned | 2 | 3,300,000 | 65,000 | 3,365,000 |
+| Unassigned | 4 | 6,900,000 | 115,000 | 7,015,000 |
 
 ## Totals per model
 
 | Model | Calls | Input tokens | Output tokens | Total tokens |
 |---|---:|---:|---:|---:|
-| claude-opus-5-5 | 7 | 3,300,000 | 65,000 | 3,492,725 |
+| claude-opus-5-5 | 9 | 6,900,000 | 115,000 | 7,142,725 |
 | claude-sonnet-5-5 | 8 | 0 | 0 | 864,987 |
 | claude-haiku-5-5 | 7 | 0 | 0 | 639,335 |
 
@@ -58,14 +60,14 @@ One row per subagent or model call.
 |---|---:|---:|
 | Phase 0 | 4 | 1,101,641 |
 | Phase 1 | 10 | 3,157,174 |
-| Phase 2 | 5 | 517,050 |
-| Phase 3 | 3 | 221,182 |
+| Phase 2 | 6 | 2,137,050 |
+| Phase 3 | 4 | 2,251,182 |
 
 ## Overall total
 
 | Calls | Input tokens | Output tokens | Total tokens |
 |---:|---:|---:|---:|
-| 22 | 3,300,000 | 65,000 | 4,997,047 |
+| 24 | 6,900,000 | 115,000 | 8,647,047 |
 
 ## Notes
 

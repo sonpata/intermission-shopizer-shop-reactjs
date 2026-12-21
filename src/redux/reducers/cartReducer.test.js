@@ -72,11 +72,12 @@ describe("cartReducer", () => {
       expect(localStorage.getItem(GET_SHOPIZER_CART_ID)).toBeNull();
     });
 
-    it("mutates the previous state's products array (current behaviour, see report)", () => {
+    it("does not mutate the previous state's products array", () => {
       const products = [{ id: 1 }, { id: 2 }];
       const state = { ...initial, cartItems: { products } };
-      cartReducer(state, { type: DELETE_FROM_CART, payload: { id: 1 } });
-      expect(products).toEqual([{ id: 2 }]);
+      const next = cartReducer(state, { type: DELETE_FROM_CART, payload: { id: 1 } });
+      expect(products).toEqual([{ id: 1 }, { id: 2 }]);
+      expect(next.cartItems.products).toEqual([{ id: 2 }]);
     });
 
     it("removes the LAST product when the id is not found (findIndex -1 -> splice(-1, 1))", () => {

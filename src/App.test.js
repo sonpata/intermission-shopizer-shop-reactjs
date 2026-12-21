@@ -1,10 +1,8 @@
 import React from "react";
-import { createStore, applyMiddleware } from "redux";
-import thunk from "redux-thunk";
 import { Provider } from "react-redux";
 import { render, screen } from "@testing-library/react";
 import axios from "axios";
-import rootReducer from "./redux/reducers/rootReducer";
+import { makeStore } from "./redux/store";
 import App from "./App";
 import english from "./translations/english.json";
 
@@ -67,7 +65,7 @@ describe("App", () => {
   });
 
   it("renders the home page layout (lazy route resolves) without real HTTP", async () => {
-    const store = createStore(rootReducer, applyMiddleware(thunk));
+    const store = makeStore();
     const { container } = render(
       <Provider store={store}>
         <App />
@@ -90,7 +88,7 @@ describe("App", () => {
 
   it("renders the NotFound catch-all for an unknown path", async () => {
     window.history.pushState({}, "", "/does-not-exist");
-    const store = createStore(rootReducer, applyMiddleware(thunk));
+    const store = makeStore();
     render(
       <Provider store={store}>
         <App />

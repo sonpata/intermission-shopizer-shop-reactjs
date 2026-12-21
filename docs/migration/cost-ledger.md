@@ -22,6 +22,7 @@ One row per subagent or model call.
 | Editing | 2.2 | claude-sonnet-5-5 | unknown | unknown | 77,482 | reported | react-id-swiper 4 + swiper 5 → swiper 12.2 swiper/react (Thumbs/EffectFade/FreeMode/Navigation) in ProductImageGallery, ProductModal, RelatedProductSlider; product fixture 3 images; smoke now asserts gallery slides and thumbnails. 96 tool uses, 4.6 min. Run ahead of 1.3 because of the 1.2 regression | The cascade rules name the swiper rewrite as a Sonnet task (it needs the gallery/thumbnail sync logic). |
 | Editing | 1.3 | claude-haiku-5-5 | unknown | unknown | 179,617 | reported | react-router-dom 5 → 7.18: Switch/Routes, element=, catch-all path="*", useHistory → useNavigate, useRouteMatch → useLocation, ownProps.match → useParams, withRouter ScrollToTop → hook; relative pushes made absolute; 3 new tests. 242 tool uses, 6.9 min | The cascade rules name Router v5→v7 syntax as a mechanical Haiku task. The prompt listed every call site and the relative-path trap explicitly. |
 | Retries | 1.3 | claude-opus-5-5 | unknown | unknown | unknown | estimated | Review fix: ProductGridSingle "Select options" link `product/<slug>` (relative, so it broke on category pages in both v5 and v7) → `/product/<slug>`, like its sibling links. The Haiku agent had raised it as a question. | One-line decision the subagent left open. Counted inside the Phase 1 orchestrator estimate. |
+| Editing | 1.4 | claude-sonnet-5-5 | unknown | unknown | 67,121 | reported | createStore → RTK 2.16 configureStore (src/redux/store.js factory) + react-redux 9.3; redux, redux-thunk, redux-devtools-extension removed; redux-localstorage-simple and redux-multilanguage kept (compatible); DELETE_FROM_CART mutation fixed; 4 store tests incl. persistence round trip. 68 tool uses, 2.9 min | The cascade rules name Redux store/persistence as a Sonnet task (persisted-state compatibility and RTK dev checks). |
 
 ## Subtotals per phase
 
@@ -29,7 +30,7 @@ One row per subagent or model call.
 |---|---:|---:|---:|---:|
 | Exploration | 1 | 0 | 0 | 0 |
 | Planning | 0 | 0 | 0 | 0 |
-| Editing | 8 | 0 | 0 | 862,058 |
+| Editing | 9 | 0 | 0 | 929,179 |
 | Validation | 0 | 0 | 0 | 0 |
 | Retries | 2 | 0 | 0 | 0 |
 | Unassigned | 1 | 900,000 | 20,000 | 920,000 |
@@ -39,7 +40,7 @@ One row per subagent or model call.
 | Model | Calls | Input tokens | Output tokens | Total tokens |
 |---|---:|---:|---:|---:|
 | claude-opus-5-5 | 5 | 900,000 | 20,000 | 920,000 |
-| claude-sonnet-5-5 | 4 | 0 | 0 | 529,321 |
+| claude-sonnet-5-5 | 5 | 0 | 0 | 596,442 |
 | claude-haiku-5-5 | 3 | 0 | 0 | 332,737 |
 
 ## Totals per migration phase (task prefix)
@@ -47,7 +48,7 @@ One row per subagent or model call.
 | Migration phase | Calls | Total tokens |
 |---|---:|---:|
 | Phase 0 | 4 | 1,101,641 |
-| Phase 1 | 7 | 602,935 |
+| Phase 1 | 8 | 670,056 |
 | Phase 2 | 1 | 77,482 |
 | Phase 3 | 0 | 0 |
 
@@ -55,7 +56,7 @@ One row per subagent or model call.
 
 | Calls | Input tokens | Output tokens | Total tokens |
 |---:|---:|---:|---:|
-| 12 | 900,000 | 20,000 | 1,782,058 |
+| 13 | 900,000 | 20,000 | 1,849,179 |
 
 ## Notes
 

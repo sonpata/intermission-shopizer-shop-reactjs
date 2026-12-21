@@ -23,6 +23,8 @@ One row per subagent or model call.
 | Editing | 1.3 | claude-haiku-5-5 | unknown | unknown | 179,617 | reported | react-router-dom 5 → 7.18: Switch/Routes, element=, catch-all path="*", useHistory → useNavigate, useRouteMatch → useLocation, ownProps.match → useParams, withRouter ScrollToTop → hook; relative pushes made absolute; 3 new tests. 242 tool uses, 6.9 min | The cascade rules name Router v5→v7 syntax as a mechanical Haiku task. The prompt listed every call site and the relative-path trap explicitly. |
 | Retries | 1.3 | claude-opus-5-5 | unknown | unknown | unknown | estimated | Review fix: ProductGridSingle "Select options" link `product/<slug>` (relative, so it broke on category pages in both v5 and v7) → `/product/<slug>`, like its sibling links. The Haiku agent had raised it as a question. | One-line decision the subagent left open. Counted inside the Phase 1 orchestrator estimate. |
 | Editing | 1.4 | claude-sonnet-5-5 | unknown | unknown | 67,121 | reported | createStore → RTK 2.16 configureStore (src/redux/store.js factory) + react-redux 9.3; redux, redux-thunk, redux-devtools-extension removed; redux-localstorage-simple and redux-multilanguage kept (compatible); DELETE_FROM_CART mutation fixed; 4 store tests incl. persistence round trip. 68 tool uses, 2.9 min | The cascade rules name Redux store/persistence as a Sonnet task (persisted-state compatibility and RTK dev checks). |
+| Validation | phase 1 | claude-haiku-5-5 | unknown | unknown | 42,118 | reported | End-of-Phase-1 run: build OK, 56/56 tests, smoke dev and prod 6/6. Audit: 16 critical, 8 high (mostly react-fullpage → old babel/fbjs chain, node-fetch, moment). npm ci without --legacy-peer-deps fails on react-custom-scrollbars-2 (peer react ≤17). Exposed a false "backend reachable" in smoke-test.sh when some other server holds :8080. | Running commands and reporting facts needs no reasoning (cascade rule: Haiku runs build/test/audit). |
+| Unassigned | phase 1 | claude-opus-5-5 | 2,400,000 | 45,000 | 2,445,000 | estimated | Orchestrator, Phase 1: 7 subagent prompts, per-task checks, 2 review fixes (moment import, product link), the reorder decision, Phase 1 review of new modules, commits | Orchestrator. Estimate: about 40 turns × about 60k tokens of context re-read per turn (context grows as subagent reports arrive; mostly prompt-cache hits), plus about 45k tokens written (long subagent prompts). |
 
 ## Subtotals per phase
 
@@ -31,24 +33,24 @@ One row per subagent or model call.
 | Exploration | 1 | 0 | 0 | 0 |
 | Planning | 0 | 0 | 0 | 0 |
 | Editing | 9 | 0 | 0 | 929,179 |
-| Validation | 0 | 0 | 0 | 0 |
+| Validation | 1 | 0 | 0 | 42,118 |
 | Retries | 2 | 0 | 0 | 0 |
-| Unassigned | 1 | 900,000 | 20,000 | 920,000 |
+| Unassigned | 2 | 3,300,000 | 65,000 | 3,365,000 |
 
 ## Totals per model
 
 | Model | Calls | Input tokens | Output tokens | Total tokens |
 |---|---:|---:|---:|---:|
-| claude-opus-5-5 | 5 | 900,000 | 20,000 | 920,000 |
+| claude-opus-5-5 | 6 | 3,300,000 | 65,000 | 3,365,000 |
 | claude-sonnet-5-5 | 5 | 0 | 0 | 596,442 |
-| claude-haiku-5-5 | 3 | 0 | 0 | 332,737 |
+| claude-haiku-5-5 | 4 | 0 | 0 | 374,855 |
 
 ## Totals per migration phase (task prefix)
 
 | Migration phase | Calls | Total tokens |
 |---|---:|---:|
 | Phase 0 | 4 | 1,101,641 |
-| Phase 1 | 8 | 670,056 |
+| Phase 1 | 10 | 3,157,174 |
 | Phase 2 | 1 | 77,482 |
 | Phase 3 | 0 | 0 |
 
@@ -56,7 +58,7 @@ One row per subagent or model call.
 
 | Calls | Input tokens | Output tokens | Total tokens |
 |---:|---:|---:|---:|
-| 13 | 900,000 | 20,000 | 1,849,179 |
+| 15 | 3,300,000 | 65,000 | 4,336,297 |
 
 ## Notes
 

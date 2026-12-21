@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "namePrefix": {
+      "value": "shopizer"
+    },
+    "appBaseUrl": {
+      "value": "https://shopizer-api.example.com"
+    },
+    "appApiVersion": {
+      "value": "/api/v1/"
+    },
+    "appMerchant": {
+      "value": "DEFAULT"
+    },
+    "appProductGridLimit": {
+      "value": "15"
+    },
+    "appPaymentType": {
+      "value": "STRIPE"
+    },
+    "appStripeKey": {
+      "value": ""
+    },
+    "appNuveiTerminalId": {
+      "value": ""
+    },
+    "appMapApiKey": {
+      "value": ""
+    },
+    "appNuveiSecret": {
+      "value": ""
+    },
+    "appThemeColor": {
+      "value": "#D1D1D1"
+    },
+    "image": {
+      "value": "mcr.microsoft.com/k8se/quickstart:latest"
+    },
+    "useAcr": {
+      "value": false
+    }
+  }
+}

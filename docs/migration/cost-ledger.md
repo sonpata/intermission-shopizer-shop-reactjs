@@ -28,6 +28,7 @@ One row per subagent or model call.
 | Editing | 2.1 | claude-haiku-5-5 | unknown | unknown | 89,278 | reported | Removed node-fetch, react-countdown-now, react-countup, react-custom-scrollbars-2, react-fullpage, react-sticky-el, react-visibility-sensor (grep evidence per package); removed the dead commented imports of react-hooks-paginator / react-custom-scrollbars; plain npm install and npm ci --dry-run now succeed; audit down to 1 high, 1 moderate, 2 low. 113 tool uses, 2.5 min | The cascade rules name dependency removal as a mechanical Haiku task. |
 | Editing | 2.3 | claude-haiku-5-5 | unknown | unknown | 75,962 | reported | moment 2.29 → 2.31 (GHSA-wc69, GHSA-4p3w); universal-cookie 4 → 8.1 (cookie <0.7 GHSA-pxg6); uuid and js-sha512 removed (only in commented code); cart-cookie startup test added; npm audit 0 (prod and all); plain npm ci OK. 72 tool uses, 2.6 min | Version bumps with unchanged call-site APIs: mechanical, so Haiku. |
 | Editing | 3.1 | claude-sonnet-5-5 | unknown | unknown | 83,719 | reported | Multi-stage Dockerfile (node:20-alpine → nginx:stable-alpine, USER 101:101, port 8080, HEALTHCHECK /healthz), nginx.conf for non-root, caching and security headers, POSIX env.sh with JS-string escaping, env.defaults instead of baking .env, .dockerignore, README. hadolint clean; nginx + env.sh simulated as non-root without Docker; smoke 6/6 against it. 103 tool uses, 9.8 min. The harness safety check flagged this run without a reason. The orchestrator reviewed every changed file and found nothing malicious (likely triggers: XSS test strings for the escaping check, and sudo apt install of nginx from archive.debian.org) | The cascade rules name the Dockerfile as a Sonnet task (non-root nginx, runtime env injection). |
+| Editing | 3.2 | claude-sonnet-5-5 | unknown | unknown | 38,223 | reported | infra/main.bicep (Log Analytics, ACR, user-assigned identity + AcrPull, Container Apps env, Container App: external ingress, 0–3 replicas, env from params, secrets for secure params, /healthz probes), parameter files, README. Compiled and linted with bicep CLI 0.50.24. 14 tool uses, 1.2 min. Ran in parallel with 2.2 because it touches only infra/ | The cascade rules name Bicep as a Sonnet task (IaC with identity and role-assignment logic). |
 
 ## Subtotals per phase
 
@@ -35,7 +36,7 @@ One row per subagent or model call.
 |---|---:|---:|---:|---:|
 | Exploration | 1 | 0 | 0 | 0 |
 | Planning | 0 | 0 | 0 | 0 |
-| Editing | 12 | 0 | 0 | 1,178,138 |
+| Editing | 13 | 0 | 0 | 1,216,361 |
 | Validation | 1 | 0 | 0 | 42,118 |
 | Retries | 2 | 0 | 0 | 0 |
 | Unassigned | 2 | 3,300,000 | 65,000 | 3,365,000 |
@@ -45,7 +46,7 @@ One row per subagent or model call.
 | Model | Calls | Input tokens | Output tokens | Total tokens |
 |---|---:|---:|---:|---:|
 | claude-opus-5-5 | 6 | 3,300,000 | 65,000 | 3,365,000 |
-| claude-sonnet-5-5 | 6 | 0 | 0 | 680,161 |
+| claude-sonnet-5-5 | 7 | 0 | 0 | 718,384 |
 | claude-haiku-5-5 | 6 | 0 | 0 | 540,095 |
 
 ## Totals per migration phase (task prefix)
@@ -55,13 +56,13 @@ One row per subagent or model call.
 | Phase 0 | 4 | 1,101,641 |
 | Phase 1 | 10 | 3,157,174 |
 | Phase 2 | 3 | 242,722 |
-| Phase 3 | 1 | 83,719 |
+| Phase 3 | 2 | 121,942 |
 
 ## Overall total
 
 | Calls | Input tokens | Output tokens | Total tokens |
 |---:|---:|---:|---:|
-| 18 | 3,300,000 | 65,000 | 4,585,256 |
+| 19 | 3,300,000 | 65,000 | 4,623,479 |
 
 ## Notes
 

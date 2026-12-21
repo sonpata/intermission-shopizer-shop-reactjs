@@ -1,7 +1,6 @@
 import PropTypes from "prop-types";
 import React, { Fragment, useState, useEffect } from 'react';
 import { useNavigate, useLocation } from "react-router-dom";
-// import Paginator from 'react-hooks-paginator';
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import { connect } from 'react-redux';
 // import { getSortedProducts } from '../../helpers/product';

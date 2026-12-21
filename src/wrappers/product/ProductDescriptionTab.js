@@ -12,7 +12,6 @@ import constant from '../../util/constant';
 import { useToasts } from "../../util/toast";
 import moment from 'moment';
 import { multilanguage } from "redux-multilanguage";
-// import { Scrollbars } from 'react-custom-scrollbars';
 import ReactPaginate from 'react-paginate';
 const ProductDescriptionTab = ({ strings, spaceBottomClass, product, review, userData }) => {
   const [ratingValue, setRatingValue] = useState(0)
@@ -174,7 +173,6 @@ const ProductDescriptionTab = ({ strings, spaceBottomClass, product, review, use
                             activeClassName={'page-item active'}
                           />
                         </div>
-                        {/* </Scrollbars> */}
                       </div>
                       : <div className="col-lg-7">
                         <div className="item-empty-area text-center">

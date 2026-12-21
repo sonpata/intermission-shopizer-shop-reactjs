@@ -27,12 +27,6 @@ case "${1:-}" in
   *) echo "Usage: scripts/smoke-test.sh [--dev | --prod | --url URL]" >&2; exit 2 ;;
 esac
 
-# react-scripts 4 (webpack 4) needs the legacy OpenSSL provider on Node >= 17.
-NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
-if [[ "$NODE_MAJOR" -ge 17 && "${NODE_OPTIONS:-}" != *openssl-legacy-provider* ]]; then
-  export NODE_OPTIONS="${NODE_OPTIONS:-} --openssl-legacy-provider"
-fi
-
 STARTED_DEV=0
 SERVER_PID=""
 TMP_BUILD=""

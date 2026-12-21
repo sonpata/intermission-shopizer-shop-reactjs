@@ -1,5 +1,6 @@
-// Jest setup for react-scripts test (loaded automatically by CRA).
-import "@testing-library/jest-dom";
+// Vitest setup (see vite.config.js test.setupFiles).
+import { vi } from "vitest";
+import "@testing-library/jest-dom/vitest";
 
 // Runtime config normally injected by public/env-config.js (window._env_).
 // Values mirror .env.
@@ -18,18 +19,18 @@ window._env_ = {
 };
 
 // jsdom does not implement these browser APIs.
-window.scrollTo = jest.fn();
+window.scrollTo = vi.fn();
 
 if (!window.matchMedia) {
   window.matchMedia = query => ({
     matches: false,
     media: query,
     onchange: null,
-    addListener: jest.fn(),
-    removeListener: jest.fn(),
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
-    dispatchEvent: jest.fn()
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn()
   });
 }
 

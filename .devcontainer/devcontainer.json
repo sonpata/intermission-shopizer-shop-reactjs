@@ -24,10 +24,7 @@
     "HOST": "0.0.0.0",
     "PORT": "3000",
     "CLAUDE_CONFIG_DIR": "/home/node/.claude",
-    "HISTFILE": "/commandhistory/.bash_history",
-    // TEMPORARY: react-scripts 4 / webpack 4 needs the legacy OpenSSL provider on Node 17+.
-    // Remove once the build has moved to Vite (task 1.1).
-    "NODE_OPTIONS": "--openssl-legacy-provider"
+    "HISTFILE": "/commandhistory/.bash_history"
   },
 
   "remoteEnv": {
@@ -37,7 +34,7 @@
 
   "forwardPorts": [3000],
   "portsAttributes": {
-    "3000": { "label": "Shop (react-scripts dev server)", "onAutoForward": "openBrowser" }
+    "3000": { "label": "Shop (Vite dev server)", "onAutoForward": "openBrowser" }
   },
 
   // 1. volumes start out root-owned -> hand them to the node user

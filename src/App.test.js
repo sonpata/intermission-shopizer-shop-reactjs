@@ -8,15 +8,15 @@ import rootReducer from "./redux/reducers/rootReducer";
 import App from "./App";
 
 // No real network: axios is replaced; every request resolves from fakeApi().
-jest.mock("axios", () => {
+vi.mock("axios", () => {
   const instance = {
     defaults: {},
-    interceptors: { request: { use: jest.fn() }, response: { use: jest.fn() } },
-    get: jest.fn(),
-    post: jest.fn(),
-    put: jest.fn(),
-    delete: jest.fn(),
-    patch: jest.fn()
+    interceptors: { request: { use: vi.fn() }, response: { use: vi.fn() } },
+    get: vi.fn(),
+    post: vi.fn(),
+    put: vi.fn(),
+    delete: vi.fn(),
+    patch: vi.fn()
   };
   return { __esModule: true, default: instance, ...instance };
 });
@@ -50,14 +50,14 @@ const fakeApi = url => {
 
 describe("App", () => {
   beforeEach(() => {
-    // CRA's jest config uses resetMocks: true, so implementations are set here.
+    // vitest config uses mockReset: true, so implementations are set here.
     axios.get.mockImplementation(url => Promise.resolve({ data: fakeApi(url) }));
     axios.post.mockResolvedValue({ data: {} });
     window.history.pushState({}, "", "/");
-    jest.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "log").mockImplementation(() => {});
   });
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it("renders the home page layout (lazy route resolves) without real HTTP", async () => {

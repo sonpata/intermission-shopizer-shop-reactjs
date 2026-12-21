@@ -13,6 +13,8 @@ One row per subagent or model call.
 | Editing | 0.1 | claude-opus-5-5 | unknown | unknown | unknown | estimated | Devcontainer image to Node 20, temporary NODE_OPTIONS, build/ in .gitignore (done directly by orchestrator) | 6-line edit; a subagent prompt would cost more than the edit itself. Counted inside the orchestrator estimate for Phase 0. |
 | Exploration | 0.2 | claude-opus-5-5 | unknown | unknown | unknown | estimated | Baseline build/audit on Node 16, probes on Node 20, routes extracted, baseline.md written by orchestrator | Only commands and collating their output; no edits to code. Counted inside the orchestrator estimate for Phase 0. |
 | Editing | 0.3 | claude-sonnet-5-5 | unknown | unknown | 181,641 | reported | Jest/RTL suite (App render + reducer tests), Playwright smoke spec + fixtures, scripts/smoke-test.sh; verified dev + prod smoke 6/6. 263 tool uses, 11.6 min | Logic-bearing: test harness on the old toolchain, API mocking, server lifecycle in the script. Too open-ended for Haiku, and Opus is not needed. |
+| Unassigned | phase 0 | claude-opus-5-5 | 900,000 | 20,000 | 920,000 | estimated | Orchestrator, Phase 0: survey, baseline commands, 0.1/0.2 edits, 0.3 prompt, review, commits | Orchestrator. Estimate: about 30 turns × about 30k tokens of context re-read per turn (mostly prompt-cache hits), and about 20k tokens of scripts and messages written. |
+| Editing | 1.1 | claude-sonnet-5-5 | unknown | unknown | 58,698 | reported | react-scripts/Jest → Vite 7 + Vitest 4; index.html to root, env-config.js kept as a classic script; PUBLIC_URL define; frontend + smoke script updated. 58 tool uses, 1.6 min | Logic-bearing build-system migration (the cascade rules name the Vite migration as a Sonnet task). |
 
 ## Subtotals per phase
 
@@ -20,24 +22,24 @@ One row per subagent or model call.
 |---|---:|---:|---:|---:|
 | Exploration | 1 | 0 | 0 | 0 |
 | Planning | 0 | 0 | 0 | 0 |
-| Editing | 2 | 0 | 0 | 181,641 |
+| Editing | 3 | 0 | 0 | 240,339 |
 | Validation | 0 | 0 | 0 | 0 |
 | Retries | 0 | 0 | 0 | 0 |
-| Unassigned | 0 | 0 | 0 | 0 |
+| Unassigned | 1 | 900,000 | 20,000 | 920,000 |
 
 ## Totals per model
 
 | Model | Calls | Input tokens | Output tokens | Total tokens |
 |---|---:|---:|---:|---:|
-| claude-opus-5-5 | 2 | 0 | 0 | 0 |
-| claude-sonnet-5-5 | 1 | 0 | 0 | 181,641 |
+| claude-opus-5-5 | 3 | 900,000 | 20,000 | 920,000 |
+| claude-sonnet-5-5 | 2 | 0 | 0 | 240,339 |
 
 ## Totals per migration phase (task prefix)
 
 | Migration phase | Calls | Total tokens |
 |---|---:|---:|
-| Phase 0 | 3 | 181,641 |
-| Phase 1 | 0 | 0 |
+| Phase 0 | 4 | 1,101,641 |
+| Phase 1 | 1 | 58,698 |
 | Phase 2 | 0 | 0 |
 | Phase 3 | 0 | 0 |
 
@@ -45,7 +47,7 @@ One row per subagent or model call.
 
 | Calls | Input tokens | Output tokens | Total tokens |
 |---:|---:|---:|---:|
-| 3 | 0 | 0 | 181,641 |
+| 5 | 900,000 | 20,000 | 1,160,339 |
 
 ## Notes
 

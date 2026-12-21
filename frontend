@@ -21,13 +21,13 @@ start() {
   fi
 
   cd "$APP_DIR"
-  if [[ ! -x node_modules/.bin/react-scripts ]]; then
+  if [[ ! -x node_modules/.bin/vite ]]; then
     echo "Installing dependencies..."
     npm ci || npm ci --legacy-peer-deps
   fi
 
   mkdir -p "$RUN_DIR"
-  # setsid: own process group, so stop can kill react-scripts and its children
+  # setsid: own process group, so stop can kill vite and its children
   BROWSER=none PORT="$PORT" setsid npm start >"$LOG_FILE" 2>&1 < /dev/null &
   echo $! >"$PID_FILE"
 

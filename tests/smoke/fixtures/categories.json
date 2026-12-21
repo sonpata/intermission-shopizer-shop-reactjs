@@ -1,0 +1,23 @@
+{
+  "number": 1,
+  "recordsTotal": 1,
+  "totalPages": 1,
+  "categories": [
+    {
+      "id": 1,
+      "code": "widgets",
+      "description": {
+        "id": 1,
+        "name": "Widgets",
+        "friendlyUrl": "widgets",
+        "language": "en"
+      },
+      "children": [],
+      "productCount": 1,
+      "visible": true,
+      "depth": 0,
+      "sortOrder": 1,
+      "parent": null
+    }
+  ]
+}

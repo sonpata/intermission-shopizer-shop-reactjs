@@ -1,0 +1,11 @@
+{
+  "shippingCountry": "CA",
+  "allowPurchaseItems": true,
+  "displayCustomerSection": true,
+  "displayContactUs": true,
+  "displayShipping": true,
+  "displayAddToCartOnFeaturedItems": true,
+  "displayCustomerAgreement": false,
+  "recentItemsDays": 1,
+  "currencyFormat": "$"
+}

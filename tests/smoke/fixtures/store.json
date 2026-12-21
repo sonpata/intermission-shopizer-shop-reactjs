@@ -1,0 +1,23 @@
+{
+  "id": 1,
+  "code": "DEFAULT",
+  "name": "Default Shop",
+  "email": "shop@example.com",
+  "phone": "555-0100",
+  "currency": "USD",
+  "currentUserLanguage": "en",
+  "defaultLanguage": "en",
+  "supportedLanguages": [
+    {
+      "code": "en"
+    }
+  ],
+  "inBusinessSince": "2013-01-01",
+  "address": {
+    "address": "1 Main St",
+    "city": "Montreal",
+    "stateProvince": "QC",
+    "country": "CA",
+    "postalCode": "H1H 1H1"
+  }
+}

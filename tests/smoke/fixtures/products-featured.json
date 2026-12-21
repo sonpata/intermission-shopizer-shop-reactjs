@@ -1,0 +1,86 @@
+{
+  "number": 1,
+  "recordsTotal": 1,
+  "totalPages": 1,
+  "products": [
+    {
+      "id": 1,
+      "sku": "WIDGET-001",
+      "description": {
+        "id": 1,
+        "name": "Blue Widget",
+        "friendlyUrl": "blue-widget",
+        "title": "Blue Widget",
+        "description": "<p>A very fine blue widget.</p>",
+        "metaDescription": "A blue widget",
+        "language": "en"
+      },
+      "image": {
+        "imageUrl": "/assets/img/logo/logo.png"
+      },
+      "imageUrl": "/assets/img/logo/logo.png",
+      "images": [
+        {
+          "id": 1,
+          "imageUrl": "/assets/img/logo/logo.png",
+          "imageName": "logo.png",
+          "imageType": 0,
+          "defaultImage": true
+        }
+      ],
+      "price": 25,
+      "originalPrice": "$25.00",
+      "finalPrice": "$25.00",
+      "discounted": false,
+      "rating": 4,
+      "ratingCount": 3,
+      "quantity": 10,
+      "quantityOrderMinimum": 1,
+      "available": true,
+      "canBePurchased": true,
+      "visible": true,
+      "options": [],
+      "categories": [
+        {
+          "id": 1,
+          "code": "widgets",
+          "description": {
+            "id": 1,
+            "name": "Widgets",
+            "friendlyUrl": "widgets",
+            "language": "en"
+          }
+        }
+      ],
+      "manufacturer": {
+        "id": 1,
+        "code": "acme",
+        "description": {
+          "name": "Acme"
+        }
+      },
+      "productSpecifications": {
+        "weight": 1,
+        "height": 1,
+        "width": 1,
+        "length": 1
+      },
+      "productVirtual": false,
+      "preOrder": false,
+      "refSku": "WIDGET-001",
+      "properties": [
+        {
+          "property": {
+            "id": 1,
+            "code": "material",
+            "name": "Material"
+          },
+          "propertyValue": {
+            "id": 1,
+            "name": "Steel"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "recordsTotal": 1,
+  "totalPages": 1,
+  "items": [
+    {
+      "id": 1,
+      "code": "about",
+      "visible": true,
+      "contentType": "PAGE",
+      "description": {
+        "id": 1,
+        "name": "About us",
+        "friendlyUrl": "about-us",
+        "title": "About us",
+        "description": "<p>About this shop.</p>",
+        "language": "en"
+      }
+    }
+  ]
+}

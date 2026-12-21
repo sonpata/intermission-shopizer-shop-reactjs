@@ -1,0 +1,18 @@
+{
+  "totals": [
+    {
+      "id": 1,
+      "title": "Subtotal",
+      "text": "$25.00",
+      "value": 25,
+      "code": "subtotal"
+    },
+    {
+      "id": 2,
+      "title": "Total",
+      "text": "$25.00",
+      "value": 25,
+      "code": "total"
+    }
+  ]
+}

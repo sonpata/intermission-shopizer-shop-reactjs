@@ -1,0 +1,13 @@
+{
+  "shippingOptions": [
+    {
+      "shippingQuoteOptionId": 1,
+      "optionName": "Standard",
+      "optionPrice": "$5.00",
+      "shippingModule": "weightBased",
+      "optionCode": "STD",
+      "optionId": "1",
+      "description": "Standard shipping"
+    }
+  ]
+}

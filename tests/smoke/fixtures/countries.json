@@ -1,0 +1,12 @@
+[
+  {
+    "code": "CA",
+    "name": "Canada",
+    "supported": true
+  },
+  {
+    "code": "US",
+    "name": "United States",
+    "supported": true
+  }
+]

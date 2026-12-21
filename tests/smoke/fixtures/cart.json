@@ -1,0 +1,40 @@
+{
+  "id": 1,
+  "code": "cart-abc123",
+  "quantity": 1,
+  "subtotal": 25,
+  "total": 25,
+  "displaySubTotal": "$25.00",
+  "displayTotal": "$25.00",
+  "promoCode": null,
+  "products": [
+    {
+      "id": 11,
+      "sku": "WIDGET-001",
+      "description": {
+        "id": 1,
+        "name": "Blue Widget",
+        "friendlyUrl": "blue-widget",
+        "title": "Blue Widget",
+        "description": "<p>A very fine blue widget.</p>",
+        "metaDescription": "A blue widget",
+        "language": "en"
+      },
+      "image": {
+        "imageUrl": "/assets/img/logo/logo.png"
+      },
+      "images": [
+        {
+          "imageUrl": "/assets/img/logo/logo.png"
+        }
+      ],
+      "price": 25,
+      "finalPrice": "$25.00",
+      "originalPrice": "$25.00",
+      "quantity": 1,
+      "subTotal": 25,
+      "displaySubTotal": "$25.00",
+      "productAttributes": []
+    }
+  ]
+}

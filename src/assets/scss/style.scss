@@ -1,3 +1,7 @@
+// Bootstrap 5 changed the default grid gutter from 30px (BS4) to 1.5rem (24px).
+// Keep the Bootstrap 4 value so the layout does not change.
+$grid-gutter-width: 30px;
+
 @import "~bootstrap/scss/bootstrap.scss";
 @import "~swiper/css/swiper.css";
 @import "~animate.css/animate.min.css";

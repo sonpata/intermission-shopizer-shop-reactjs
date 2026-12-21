@@ -15,6 +15,8 @@ One row per subagent or model call.
 | Editing | 0.3 | claude-sonnet-5-5 | unknown | unknown | 181,641 | reported | Jest/RTL suite (App render + reducer tests), Playwright smoke spec + fixtures, scripts/smoke-test.sh; verified dev + prod smoke 6/6. 263 tool uses, 11.6 min | Logic-bearing: test harness on the old toolchain, API mocking, server lifecycle in the script. Too open-ended for Haiku, and Opus is not needed. |
 | Unassigned | phase 0 | claude-opus-5-5 | 900,000 | 20,000 | 920,000 | estimated | Orchestrator, Phase 0: survey, baseline commands, 0.1/0.2 edits, 0.3 prompt, review, commits | Orchestrator. Estimate: about 30 turns × about 30k tokens of context re-read per turn (mostly prompt-cache hits), and about 20k tokens of scripts and messages written. |
 | Editing | 1.1 | claude-sonnet-5-5 | unknown | unknown | 58,698 | reported | react-scripts/Jest → Vite 7 + Vitest 4; index.html to root, env-config.js kept as a classic script; PUBLIC_URL define; frontend + smoke script updated. 58 tool uses, 1.6 min | Logic-bearing build-system migration (the cascade rules name the Vite migration as a Sonnet task). |
+| Editing | 1.5 | claude-haiku-5-5 | unknown | unknown | 109,202 | reported | bootstrap 4.5 → 5.3.9, react-bootstrap 1 → 2.10.10; ml/mr-auto → ms/me-auto; MyAccount Accordion.Toggle/Collapse → Accordion.Item/Header/Body; grid gutter kept at 30px. 115 tool uses, 3.4 min | The cascade rules list Bootstrap class renames as a mechanical Haiku task. The one API change (Accordion) is small and well documented. |
+| Retries | 1.5 | claude-opus-5-5 | unknown | unknown | unknown | estimated | Phase review fix: `import * as moment` → default import (ProductDescriptionTab.js). Rollup warned "Cannot call a namespace", which would throw at runtime in the prod bundle. It was introduced by the 1.1 move to Rollup. | One-line fix found during the orchestrator review of the subagent report. Counted inside the Phase 1 orchestrator estimate. |
 
 ## Subtotals per phase
 
@@ -22,24 +24,25 @@ One row per subagent or model call.
 |---|---:|---:|---:|---:|
 | Exploration | 1 | 0 | 0 | 0 |
 | Planning | 0 | 0 | 0 | 0 |
-| Editing | 3 | 0 | 0 | 240,339 |
+| Editing | 4 | 0 | 0 | 349,541 |
 | Validation | 0 | 0 | 0 | 0 |
-| Retries | 0 | 0 | 0 | 0 |
+| Retries | 1 | 0 | 0 | 0 |
 | Unassigned | 1 | 900,000 | 20,000 | 920,000 |
 
 ## Totals per model
 
 | Model | Calls | Input tokens | Output tokens | Total tokens |
 |---|---:|---:|---:|---:|
-| claude-opus-5-5 | 3 | 900,000 | 20,000 | 920,000 |
+| claude-opus-5-5 | 4 | 900,000 | 20,000 | 920,000 |
 | claude-sonnet-5-5 | 2 | 0 | 0 | 240,339 |
+| claude-haiku-5-5 | 1 | 0 | 0 | 109,202 |
 
 ## Totals per migration phase (task prefix)
 
 | Migration phase | Calls | Total tokens |
 |---|---:|---:|
 | Phase 0 | 4 | 1,101,641 |
-| Phase 1 | 1 | 58,698 |
+| Phase 1 | 3 | 167,900 |
 | Phase 2 | 0 | 0 |
 | Phase 3 | 0 | 0 |
 
@@ -47,7 +50,7 @@ One row per subagent or model call.
 
 | Calls | Input tokens | Output tokens | Total tokens |
 |---:|---:|---:|---:|
-| 5 | 900,000 | 20,000 | 1,160,339 |
+| 7 | 900,000 | 20,000 | 1,269,541 |
 
 ## Notes
 

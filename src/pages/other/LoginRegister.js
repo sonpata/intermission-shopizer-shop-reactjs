@@ -290,7 +290,7 @@ const LoginRegister = ({ merchant, strings, props, location, setLoader, setUser,
         <div className="login-register-area pt-100 pb-100">
           <div className="container">
             <div className="row">
-              <div className="col-lg-7 col-md-12 ml-auto mr-auto">
+              <div className="col-lg-7 col-md-12 ms-auto me-auto">
                 <div className="login-register-wrapper">
                   <Tab.Container defaultActiveKey={pathname.split("/")[1]}>
                     <Nav variant="pills" className="login-register-tab-list">

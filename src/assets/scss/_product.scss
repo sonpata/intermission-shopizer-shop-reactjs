@@ -525,7 +525,8 @@
   }
 
   .modal-header {
-    .close {
+    .close,
+    .btn-close {
       cursor: pointer;
 
       opacity: 1;

@@ -675,18 +675,16 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
         <div className="myaccount-area pb-80 pt-100">
           <div className="container">
             <div className="row">
-              <div className="ml-auto mr-auto col-lg-9">
+              <div className="ms-auto me-auto col-lg-9">
                 <div className="myaccount-wrapper">
                   <Accordion defaultActiveKey="3">
-                    <Card className="single-my-account mb-20">
-                      <Card.Header className="panel-heading">
-                        <Accordion.Toggle variant="link" eventKey="3">
+                    <Accordion.Item as={Card} eventKey="3" className="single-my-account mb-20">
+                      <Accordion.Header className="panel-heading">
                           <h3 className="panel-title">
                             <span>1 .</span> {strings["Your account"]}
                           </h3>
-                        </Accordion.Toggle>
-                      </Card.Header>
-                      <Accordion.Collapse eventKey="3">
+                        </Accordion.Header>
+                      <Accordion.Body className="p-0">
                         <Card.Body>
                           <div className="myaccount-info-wrapper">
                             <div className="account-info-wrapper">
@@ -719,18 +717,16 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                             </form>
                           </div>
                         </Card.Body>
-                      </Accordion.Collapse>
-                    </Card>
+                      </Accordion.Body>
+                    </Accordion.Item>
 
-                    <Card className="single-my-account mb-20">
-                      <Card.Header className="panel-heading">
-                        <Accordion.Toggle variant="link" eventKey="0">
+                    <Accordion.Item as={Card} eventKey="0" className="single-my-account mb-20">
+                      <Accordion.Header className="panel-heading">
                           <h3 className="panel-title">
                             <span>2 .</span> {strings["Billing Address"]}{" "}
                           </h3>
-                        </Accordion.Toggle>
-                      </Card.Header>
-                      <Accordion.Collapse eventKey="0">
+                        </Accordion.Header>
+                      <Accordion.Body className="p-0">
                         <Card.Body>
                           <div className="myaccount-info-wrapper">
                             <div className="account-info-wrapper">
@@ -867,17 +863,15 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                             </form>
                           </div>
                         </Card.Body>
-                      </Accordion.Collapse>
-                    </Card>
-                    <Card className="single-my-account mb-20">
-                      <Card.Header className="panel-heading">
-                        <Accordion.Toggle variant="link" eventKey="1">
+                      </Accordion.Body>
+                    </Accordion.Item>
+                    <Accordion.Item as={Card} eventKey="1" className="single-my-account mb-20">
+                      <Accordion.Header className="panel-heading">
                           <h3 className="panel-title">
                             <span>3 .</span> {strings["Delivery Address"]}{" "}
                           </h3>
-                        </Accordion.Toggle>
-                      </Card.Header>
-                      <Accordion.Collapse eventKey="1">
+                        </Accordion.Header>
+                      <Accordion.Body className="p-0">
                         <Card.Body>
                           <div className="myaccount-info-wrapper">
                             <div className="account-info-wrapper">
@@ -1014,17 +1008,15 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                             </form>
                           </div>
                         </Card.Body>
-                      </Accordion.Collapse>
-                    </Card>
-                    <Card className="single-my-account mb-20">
-                      <Card.Header className="panel-heading">
-                        <Accordion.Toggle variant="link" eventKey="2">
+                      </Accordion.Body>
+                    </Accordion.Item>
+                    <Accordion.Item as={Card} eventKey="2" className="single-my-account mb-20">
+                      <Accordion.Header className="panel-heading">
                           <h3 className="panel-title">
                             <span>4 .</span> {strings["Change your password"]}
                           </h3>
-                        </Accordion.Toggle>
-                      </Card.Header>
-                      <Accordion.Collapse eventKey="2">
+                        </Accordion.Header>
+                      <Accordion.Body className="p-0">
                         <Card.Body>
                           <div className="myaccount-info-wrapper">
                             <div className="account-info-wrapper">
@@ -1071,18 +1063,17 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                             </form>
                           </div>
                         </Card.Body>
-                      </Accordion.Collapse>
-                    </Card>
-                    <Card className="single-my-account mb-20">
-                      <Card.Header className="panel-heading">
+                      </Accordion.Body>
+                    </Accordion.Item>
+                    <Accordion.Item as={Card} eventKey="4" className="single-my-account mb-20">
+                      <Accordion.Header className="panel-heading">
                         {/* */}
-                        <Accordion.Toggle variant="link" eventKey="4">
+                        
                           <h3 className="panel-title">
                             <span>5 .</span> {strings["Account Management"]}
                           </h3>
-                        </Accordion.Toggle>
-                      </Card.Header>
-                      <Accordion.Collapse eventKey="4">
+                        </Accordion.Header>
+                      <Accordion.Body className="p-0">
                         <Card.Body>
                           <div className="myaccount-info-wrapper">
                             {/* <div className="account-info-wrapper">
@@ -1105,8 +1096,8 @@ const MyAccount = ({ language, setUser, deleteAllFromCart, merchant, strings, lo
                             </form>
                           </div>
                         </Card.Body>
-                      </Accordion.Collapse>
-                    </Card>
+                      </Accordion.Body>
+                    </Accordion.Item>
                   </Accordion>
                 </div>
               </div>

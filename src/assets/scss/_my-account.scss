@@ -13,6 +13,12 @@
       width: 100%;
       text-align: left;
       padding: 0;
+      // Bootstrap 5 accordion-button adds a chevron and focus shadow; the BS4 Toggle had neither.
+      box-shadow: none;
+
+      &::after {
+        display: none;
+      }
     }
   }
 

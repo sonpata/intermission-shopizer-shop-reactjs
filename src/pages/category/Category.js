@@ -117,7 +117,7 @@ const Category = ({ setCategoryID, isLoading, strings, defaultStore, currentLang
         getCategoryDetails(categoryid)
     }
     const getCategoryDetails = async (categoryid) => {
-        let action = constant.ACTION.CATEGORY + categoryid + '?store=' + defaultStore + '&lang=' + currentLanguageCode;
+        let action = constant.ACTION.CATEGORY + encodeURIComponent(categoryid) + '?store=' + defaultStore + '&lang=' + currentLanguageCode;
         try {
             let response = await WebService.get(action);
             // console.log(response.children);
@@ -134,7 +134,7 @@ const Category = ({ setCategoryID, isLoading, strings, defaultStore, currentLang
         getManufacturers(categoryid)
     }
     const getManufacturers = async (categoryid) => {
-        let action = constant.ACTION.CATEGORY + categoryid + '/' + constant.ACTION.MANUFACTURERS + '?store=' + defaultStore + '&lang=' + currentLanguageCode
+        let action = constant.ACTION.CATEGORY + encodeURIComponent(categoryid) + '/' + constant.ACTION.MANUFACTURERS + '?store=' + defaultStore + '&lang=' + currentLanguageCode
         try {
             let response = await WebService.get(action);
             //console.log(JSON.stringify(response));
@@ -146,7 +146,7 @@ const Category = ({ setCategoryID, isLoading, strings, defaultStore, currentLang
         getVariants(categoryid)
     }
     const getVariants = async (categoryid) => {
-        let action = constant.ACTION.CATEGORY + categoryid + '/' + constant.ACTION.VARIANTS + '?store=' + defaultStore + '&lang=' + currentLanguageCode;
+        let action = constant.ACTION.CATEGORY + encodeURIComponent(categoryid) + '/' + constant.ACTION.VARIANTS + '?store=' + defaultStore + '&lang=' + currentLanguageCode;
         try {
             let response = await WebService.get(action);
             // console.log(response);

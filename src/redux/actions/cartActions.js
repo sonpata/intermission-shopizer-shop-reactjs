@@ -100,7 +100,7 @@ export const setShopizerCartID = (id) => {
   // set cart id in cookie
   var cart_cookie = window._env_.APP_MERCHANT + '_shopizer_cart';
   const cookies = new Cookies();
-  cookies.set(cart_cookie, id, { path: '/', maxAge: 20000000 });//6 months
+  cookies.set(cart_cookie, id, { path: '/', maxAge: 15552000, sameSite: 'lax', secure: window.location.protocol === 'https:' });//180 days
   setLocalData(GET_SHOPIZER_CART_ID, id);
   return dispatch => {
     dispatch({

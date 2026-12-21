@@ -70,12 +70,12 @@ forwarding to `targetPort` (8080) in the container. With `allowInsecure: false` 
 
 ## Configuration and secrets
 Parameters map 1:1 to the container env vars (`APP_BASE_URL`, `APP_API_VERSION`, `APP_MERCHANT`, `APP_PRODUCT_GRID_LIMIT`, `APP_MAP_API_KEY`,
-`APP_NUVEI_TERMINAL_ID`, `APP_NUVEI_SECRET`, `APP_PAYMENT_TYPE`, `APP_STRIPE_KEY`, `APP_THEME_COLOR`, `APP_PRODUCTION`).
+`APP_NUVEI_TERMINAL_ID`, `APP_PAYMENT_TYPE`, `APP_STRIPE_KEY`, `APP_THEME_COLOR`, `APP_PRODUCTION`).
 `env.sh` writes them into `env-config.js` (`window._env_`) at container start.
 
-**Warning: every value is served to browsers in `env-config.js`. A payment SECRET (`APP_NUVEI_SECRET`, Stripe `sk_...`) must NOT be given
-to a browser app at all; leave `appNuveiSecret` empty and keep such secrets on the backend.** `appMapApiKey` and `appNuveiSecret` are `@secure()`
-and are stored as Container App secrets (`secretRef`) only so they stay out of deployment history and the portal's env listing; this does not hide them from end users.
+**Warning: every value is served to browsers in `env-config.js`. A payment SECRET (Nuvei secret, Stripe `sk_...`) must NOT be given
+to a browser app at all; keep such secrets on the backend (there is deliberately no parameter for them).** `appMapApiKey` is `@secure()`
+and is stored as a Container App secret (`secretRef`) only so it stays out of deployment history and the portal's env listing; this does not hide them from end users.
 Empty secure values create no secret (Container Apps rejects empty secrets) and the env var is set to an empty string.
 Restrict the map key by HTTP referrer; use only the Stripe publishable key.
 

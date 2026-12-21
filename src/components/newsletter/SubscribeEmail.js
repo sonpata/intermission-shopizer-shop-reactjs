@@ -73,16 +73,10 @@ const CustomForm = ({
             <div style={{ color: "#3498db", fontSize: "12px" }}>{sendingPlaceHolder}</div>
           )}
           {status === "error" && (
-            <div
-              style={{ color: "#e74c3c", fontSize: "12px" }}
-              dangerouslySetInnerHTML={{ __html: 'Error' }}
-            />
+            <div style={{ color: "#e74c3c", fontSize: "12px" }}>Error</div>
           )}
           {status === "success" && (
-            <div
-              style={{ color: "#2ecc71", fontSize: "12px" }}
-              dangerouslySetInnerHTML={{ __html: { confirmationPlaceHolder } }}
-            />
+            <div style={{ color: "#2ecc71", fontSize: "12px" }}>{confirmationPlaceHolder}</div>
           )}
           <div className={`clear-3 ${subscribeBtnClass ? subscribeBtnClass : ""}`} >
             <button className="button">

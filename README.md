@@ -54,7 +54,7 @@ HEALTHCHECK and the Azure Container Apps probes).
 `/usr/share/nginx/html/env-config.js` (`window._env_`) from `env.defaults` (list of variables and
 non-secret defaults) overridden by the container's environment variables of the same name.
 Pass every setting you need with `-e` (APP_BASE_URL, APP_API_VERSION, APP_MERCHANT, APP_PRODUCT_GRID_LIMIT,
-APP_MAP_API_KEY, APP_NUVEI_TERMINAL_ID, APP_NUVEI_SECRET, APP_PAYMENT_TYPE, APP_STRIPE_KEY, APP_THEME_COLOR).
+APP_MAP_API_KEY, APP_NUVEI_TERMINAL_ID, APP_PAYMENT_TYPE, APP_STRIPE_KEY, APP_THEME_COLOR).
 APP_BASE_URL is the URL of the Shopizer backend as seen from the user's *browser*.
 
 ```

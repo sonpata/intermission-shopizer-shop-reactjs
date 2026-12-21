@@ -88,6 +88,11 @@ case "$MODE" in
         (cd "$BUILD_DIR" && cp "$ROOT/.env" .env && bash "$ROOT/env.sh" && rm -f .env)
       fi
     fi
+    # SR-10: debug logging from app code must not be in the production bundle.
+    if grep -rqE "cookie !!!|Cart parameters" "$BUILD_DIR/assets"; then
+      echo "Production bundle still contains debug console.log output (cookie !!! / Cart parameters)" >&2
+      exit 1
+    fi
     mkdir -p "$ROOT/.frontend"
     PORT="$(free_port)"
     echo "Serving $BUILD_DIR on port $PORT (SPA fallback) ..."
@@ -102,6 +107,11 @@ export SMOKE_BASE_URL="$URL"
 echo "Smoke testing $URL (mocked backend)"
 STATUS=0
 npx playwright test tests/smoke/smoke.spec.js || STATUS=$?
+
+# Security headers (only when the target is served by nginx, e.g. the container image)
+if [[ "${SMOKE_EXPECT_HEADERS:-}" == 1 ]]; then
+  npx playwright test tests/smoke/headers.spec.js || STATUS=$?
+fi
 
 # Real backend (optional)
 BACKEND_URL="$(grep -E '^APP_BASE_URL=' .env | head -n1 | cut -d= -f2- | tr -d '\r')"

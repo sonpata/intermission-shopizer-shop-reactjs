@@ -10,7 +10,6 @@ param appPaymentType = 'STRIPE'
 param appStripeKey = ''          // Stripe PUBLISHABLE key (pk_...)
 param appNuveiTerminalId = ''
 param appMapApiKey = ''          // secure; prefer passing on the command line
-param appNuveiSecret = ''        // DO NOT SET: exposed to browsers via env-config.js
 param appThemeColor = '#D1D1D1'
 
 // Step 1 uses the placeholder image. Step 2: image = '<acr>.azurecr.io/shopizer-shop:<tag>', useAcr = true

@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { safeHtml } from "../../util/sanitize";
 import React, { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
 import { useToasts } from "../../util/toast";
@@ -183,7 +184,7 @@ const ProductGridListSingle = ({
                     {/* <Rating ratingValue={product.rating} /> */}
                   </div>
                 </div>
-                <p dangerouslySetInnerHTML={{ __html: product.description.description }}></p>
+                <p dangerouslySetInnerHTML={safeHtml(product.description.description)}></p>
                 <div className="shop-list-actions d-flex align-items-center">
                   <div className="shop-list-btn btn-hover">
 

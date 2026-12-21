@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { safeHtml } from "../../util/sanitize";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Tab from "react-bootstrap/Tab";
@@ -89,7 +90,7 @@ const ProductDescriptionTab = ({ strings, spaceBottomClass, product, review, use
                 </div>
               </Tab.Pane> */}
               <Tab.Pane eventKey="productDescription">
-                <p dangerouslySetInnerHTML={{ __html: product.description.description }}></p>
+                <p dangerouslySetInnerHTML={safeHtml(product.description.description)}></p>
                 <div className="product-anotherinfo-wrapper">
                   <ul>
                     {

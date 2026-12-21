@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { safeHtml } from "../../util/sanitize";
 import React, { Fragment, useState, useEffect } from "react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -216,7 +217,7 @@ function ProductModal(props) {
                   </div>
                 </div>
                 <div className="pro-details-list">
-                  <p dangerouslySetInnerHTML={{ __html: product.description.description }}></p>
+                  <p dangerouslySetInnerHTML={safeHtml(product.description.description)}></p>
                   <ul>
                     <li>
                       <span>Weight</span> {product.productSpecifications.weight} Pounds

@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { safeHtml } from "../../util/sanitize";
 import React, { useEffect, useState } from "react";
 import { multilanguage } from "redux-multilanguage";
 import { connect } from "react-redux";
@@ -41,7 +42,7 @@ const HeaderTop = ({
         dispatch={dispatch}
       />
       <div className="header-offer">
-        <p dangerouslySetInnerHTML={{ __html: message.replace("]]>", "") }}>
+        <p dangerouslySetInnerHTML={safeHtml(message.replace("]]>", ""))}>
         </p>
       </div>
     </div>

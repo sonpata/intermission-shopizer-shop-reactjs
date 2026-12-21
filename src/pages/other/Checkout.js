@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { safeHtml } from "../../util/sanitize";
 import React, { Fragment, useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { connect } from "react-redux";
@@ -1027,7 +1028,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                                       rules={paymentForm.shipStateProvince.validate}
                                       render={({ field: props }) => {
                                         return (
-                                          <select onChange={(a) => console.log('-----'+a)} value={props.value}>
+                                          <select onChange={() => {}} value={props.value}>
                                             <option>{strings["State / Province"]}</option>
                                             {
                                               shipStateData.map((data, i) => {
@@ -1215,7 +1216,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                                     <div>
                                       {
                                           watch('isAgree') && 
-                                          <div className="agreement-info-wrap" dangerouslySetInnerHTML={{ __html: agreementData.replace(/>]]/g, "&gt;") }}>
+                                          <div className="agreement-info-wrap" dangerouslySetInnerHTML={safeHtml(agreementData.replace(/>]]/g, "&gt;"))}>
                                             {/* <textarea
                                               readOnly={true}
                                               name="message"
@@ -1234,6 +1235,7 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
                         </div>
                       }
                       {
+                        // NUVEI: placeholder only; HASH must be generated server-side (see docs/migration/security-review.md SR-05)
                         window._env_.APP_PAYMENT_TYPE === 'NUVEI' &&
                         <iframe title="Payment Page" height={"1150"} width="570" srcDoc='<form action="https://testpayments.nuvei.com/merchant/paymentpage" method="post">
                         <input type="hidden" name="TERMINALID" value="" />

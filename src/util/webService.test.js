@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import WebService, { http } from "./webService";
+import WebService, { http, rootHttp } from "./webService";
 import { setLocalData, removeLocalData } from "./helper";
 
 // No network: the instance's adapter is replaced with a fake that records configs.
@@ -43,6 +43,31 @@ describe("webService http instance", () => {
   it("WebService.get returns response.data", async () => {
     http.defaults.adapter = respond({ name: "Test store" });
     await expect(WebService.get("store/DEFAULT")).resolves.toEqual({ name: "Test store" });
+  });
+
+  it("does not use an absolute URL as-is and never sends the token to a foreign host (SR-12)", async () => {
+    setLocalData("token", "secret-token");
+    let caught;
+    try {
+      await WebService.get("https://evil.example/x");
+    } catch (e) {
+      caught = e;
+    }
+    // axios 1.x with allowAbsoluteUrls:false appends the URL to baseURL instead of using it as-is,
+    // so the request still goes to the configured API host (and only there).
+    expect(caught).toBeUndefined();
+    expect(http.defaults.allowAbsoluteUrls).toBe(false);
+    const url = http.getUri(configs[0]);
+    expect(url.startsWith("http://localhost:8080/api/v1/")).toBe(true);
+    expect(new URL(url).host).toBe("localhost:8080");
+  });
+
+  it("getRoot calls the backend origin (not the API prefix) without the token", async () => {
+    setLocalData("token", "secret-token");
+    rootHttp.defaults.adapter = respond({ status: "UP" });
+    await expect(WebService.getRoot("/actuator/health/ping")).resolves.toEqual({ status: "UP" });
+    expect(rootHttp.getUri(configs[0])).toBe("http://localhost:8080/actuator/health/ping");
+    expect(configs[0].headers.has("Authorization")).toBe(false);
   });
 
   it("rejects with the original error on a network error (no response)", async () => {

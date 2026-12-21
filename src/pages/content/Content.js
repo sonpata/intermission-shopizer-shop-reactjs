@@ -3,6 +3,7 @@ import React, { useEffect, Fragment, useState } from "react";
 import { BreadcrumbsItem } from "../../components/breadcrumbs/Breadcrumbs";
 import WebService from '../../util/webService';
 import constant from '../../util/constant';
+import { safeHtml } from "../../util/sanitize";
 import { setLoader } from "../../redux/actions/loaderActions";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
@@ -21,7 +22,7 @@ const Content = ({ strings, contentID, setLoader, currentLanguageCode }) => {
 
     const getContent = async () => {
         setLoader(true)
-        let action = `${constant.ACTION.CONTENT}${constant.ACTION.PAGES}${contentID}${isCheckValueAndSetParams('?lang=', currentLanguageCode)}`;
+        let action = `${constant.ACTION.CONTENT}${constant.ACTION.PAGES}${encodeURIComponent(contentID)}${isCheckValueAndSetParams('?lang=', currentLanguageCode)}`;
         try {
             let response = await WebService.get(action);
             if (response) {
@@ -53,7 +54,7 @@ const Content = ({ strings, contentID, setLoader, currentLanguageCode }) => {
                     <div className="container">
                         {
                             contentDetails &&
-                            <p dangerouslySetInnerHTML={{ __html: contentDetails.description.description }} ></p>
+                            <p dangerouslySetInnerHTML={safeHtml(contentDetails.description.description)} ></p>
                         }
                     </div>
                 </div>

@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { safeHtml } from "../../util/sanitize";
 import React, { Fragment, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { connect } from "react-redux";
@@ -147,7 +148,7 @@ const ProductDescriptionInfo = ({
           ""
         )} */}
       <div className="pro-details-list">
-        <p dangerouslySetInnerHTML={{ __html: product.description.description }}></p>
+        <p dangerouslySetInnerHTML={safeHtml(product.description.description)}></p>
       </div>
 
       {product.options ? (

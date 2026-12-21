@@ -26,7 +26,7 @@ const ProductDetails = ({ strings, productID, currentLanguageCode, setLoader, de
 
   const getProductDetails = async () => {
     setLoader(true)
-    let action = constant.ACTION.PRODUCTS + productID + '?lang=' + currentLanguageCode + '&store=' + defaultStore;
+    let action = constant.ACTION.PRODUCTS + encodeURIComponent(productID) + '?lang=' + currentLanguageCode + '&store=' + defaultStore;
     try {
       let response = await WebService.get(action);
       if (response) {
@@ -39,7 +39,7 @@ const ProductDetails = ({ strings, productID, currentLanguageCode, setLoader, de
     }
   }
   const getReview = async () => {
-    let action = constant.ACTION.PRODUCTS + productID + '/reviews?store=' + defaultStore;
+    let action = constant.ACTION.PRODUCTS + encodeURIComponent(productID) + '/reviews?store=' + defaultStore;
     try {
       let response = await WebService.get(action);
       if (response) {

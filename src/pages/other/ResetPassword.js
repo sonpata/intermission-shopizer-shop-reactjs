@@ -60,7 +60,7 @@ const ResetPassword = ({ merchant, strings, props, setLoader, defaultStore }) =>
     const checkValidURL = async () => {
         setLoader(true)
         try {
-            let action = constant.ACTION.CUSTOMER + storeCode + '/' + constant.ACTION.RESET + resetID;
+            let action = constant.ACTION.CUSTOMER + encodeURIComponent(storeCode) + '/' + constant.ACTION.RESET + encodeURIComponent(resetID);
             await WebService.get(action);
             // if (response) {
             //     // addToast("You have successfully logged in to this website", { appearance: "success", autoDismiss: true });
@@ -103,7 +103,7 @@ const ResetPassword = ({ merchant, strings, props, setLoader, defaultStore }) =>
     const onSubmit = async (data) => {
         setLoader(true)
         try {
-            let action = constant.ACTION.CUSTOMER + storeCode + '/' + constant.ACTION.PASSWORD + resetID;
+            let action = constant.ACTION.CUSTOMER + encodeURIComponent(storeCode) + '/' + constant.ACTION.PASSWORD + encodeURIComponent(resetID);
             let param = { "password": data.password, "repeatPassword": data.repeatPassword }
             await WebService.post(action, param);
             // if (response) {

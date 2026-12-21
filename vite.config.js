@@ -2,12 +2,15 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 // The source keeps JSX in .js files, so .js under src is parsed as JSX.
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react({ include: /\.[jt]sx?$/ })],
   esbuild: {
     loader: "jsx",
     include: /src\/.*\.jsx?$/,
-    exclude: []
+    exclude: [],
+    // Production only: drop debug logging (cart ids, API responses, ...) from app code.
+    // console.error/console.warn are kept.
+    pure: mode === "production" ? ["console.log", "console.debug"] : []
   },
   optimizeDeps: {
     esbuildOptions: { loader: { ".js": "jsx" } }
@@ -36,4 +39,4 @@ export default defineConfig({
     include: ["src/**/*.test.js"],
     mockReset: true
   }
-});
+}));

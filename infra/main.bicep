@@ -71,12 +71,6 @@ param appMapApiKey string = ''
 @description('Nuvei terminal id (public identifier).')
 param appNuveiTerminalId string = ''
 
-// WARNING: a payment SECRET must never be given to a browser app. Whatever is set here is written to
-// env-config.js and is readable by every visitor. Leave this EMPTY; keep payment secrets on the backend.
-@description('DO NOT SET. A payment secret must not be given to a browser app (exposed via env-config.js). Leave empty.')
-@secure()
-param appNuveiSecret string = ''
-
 @description('Payment provider type.')
 param appPaymentType string = 'STRIPE'
 
@@ -90,12 +84,8 @@ param appThemeColor string = '#D1D1D1'
 var acrPullRoleId = '7f951dda-4ed3-4680-a7ca-43fe172d538d'
 var effectiveTargetPort = useAcr ? targetPort : 80
 var hasMapKey = !empty(appMapApiKey)
-var hasNuveiSecret = !empty(appNuveiSecret)
 
-var secrets = concat(
-  hasMapKey ? [ { name: 'app-map-api-key', value: appMapApiKey } ] : [],
-  hasNuveiSecret ? [ { name: 'app-nuvei-secret', value: appNuveiSecret } ] : []
-)
+var secrets = hasMapKey ? [ { name: 'app-map-api-key', value: appMapApiKey } ] : []
 
 var envVars = [
   { name: 'APP_PRODUCTION', value: appProduction }
@@ -105,7 +95,6 @@ var envVars = [
   { name: 'APP_PRODUCT_GRID_LIMIT', value: appProductGridLimit }
   hasMapKey ? { name: 'APP_MAP_API_KEY', secretRef: 'app-map-api-key' } : { name: 'APP_MAP_API_KEY', value: '' }
   { name: 'APP_NUVEI_TERMINAL_ID', value: appNuveiTerminalId }
-  hasNuveiSecret ? { name: 'APP_NUVEI_SECRET', secretRef: 'app-nuvei-secret' } : { name: 'APP_NUVEI_SECRET', value: '' }
   { name: 'APP_PAYMENT_TYPE', value: appPaymentType }
   { name: 'APP_STRIPE_KEY', value: appStripeKey }
   { name: 'APP_THEME_COLOR', value: appThemeColor }

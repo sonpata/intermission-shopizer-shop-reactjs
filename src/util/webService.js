@@ -4,9 +4,15 @@ import { getLocalData } from './helper'
 const BASE_URL = window._env_.APP_BASE_URL + window._env_.APP_API_VERSION;
 
 // Dedicated instance: global axios.defaults / interceptors are not touched.
-const http = axios.create({ baseURL: BASE_URL })
+// Absolute URLs are never used as-is, so the Authorization header added below can only reach
+// the configured API host (defence in depth, SR-12).
+const http = axios.create({ baseURL: BASE_URL, allowAbsoluteUrls: false })
 
-export { http }
+// Unauthenticated instance for endpoints outside the API prefix on the same backend origin
+// (e.g. /actuator/health/ping). It has no token interceptor.
+const rootHttp = axios.create({ baseURL: window._env_.APP_BASE_URL, allowAbsoluteUrls: false })
+
+export { http, rootHttp }
 
 export default class WebService {
 
@@ -17,6 +23,11 @@ export default class WebService {
     }
     static async put(action, params) {
         let response = await http.put(action, params)
+        return response.data
+    }
+    // GET relative to the backend origin (APP_BASE_URL), without the API version prefix, no token
+    static async getRoot(action) {
+        let response = await rootHttp.get(action)
         return response.data
     }
     static async get(action) {

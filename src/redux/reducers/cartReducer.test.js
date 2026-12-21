@@ -1,3 +1,4 @@
+import Cookies from "universal-cookie";
 import cartReducer from "./cartReducer";
 import {
   GET_SHOPIZER_CART_ID,
@@ -93,11 +94,40 @@ describe("cartReducer", () => {
     expect(next).toEqual({ cartItems: {}, cartCount: 0, cartID: "", orderID: "order-7" });
   });
 
-  it("DELETE_ALL_FROM_CART removes the cookie-named localStorage key, not GET_SHOPIZER_CART_ID (current behaviour)", () => {
+  it("DELETE_ALL_FROM_CART removes the cart cookie (set with path=/) from a deeper route and clears GET_SHOPIZER_CART_ID", () => {
+    // Regression for SR-09: cookies.remove() without {path:'/'} did not delete it on /my-account,
+    // and the localStorage cart id was never cleared (the cookie name was used as the key).
+    document.cookie = "DEFAULT_shopizer_cart=abc; path=/";
     localStorage.setItem(GET_SHOPIZER_CART_ID, "abc");
-    localStorage.setItem("DEFAULT_shopizer_cart", "abc");
-    cartReducer(initial, { type: DELETE_ALL_FROM_CART });
-    expect(localStorage.getItem("DEFAULT_shopizer_cart")).toBeNull();
-    expect(localStorage.getItem(GET_SHOPIZER_CART_ID)).toBe("abc");
+    window.history.pushState({}, "", "/my-account");
+    try {
+      cartReducer(initial, { type: DELETE_ALL_FROM_CART });
+      expect(document.cookie).not.toContain("DEFAULT_shopizer_cart");
+      expect(localStorage.getItem(GET_SHOPIZER_CART_ID)).toBeNull();
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
+  });
+
+  it("DELETE_FROM_CART of the last product removes the cart cookie from a deeper route", () => {
+    document.cookie = "DEFAULT_shopizer_cart=abc; path=/";
+    localStorage.setItem(GET_SHOPIZER_CART_ID, "abc");
+    window.history.pushState({}, "", "/cart");
+    try {
+      const state = { ...initial, cartItems: { products: [{ id: 1 }] } };
+      cartReducer(state, { type: DELETE_FROM_CART, payload: { id: 1 } });
+      expect(document.cookie).not.toContain("DEFAULT_shopizer_cart");
+      expect(localStorage.getItem(GET_SHOPIZER_CART_ID)).toBeNull();
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
+  });
+
+  it("setShopizerCartID writes a cookie that can be read back under the same name", async () => {
+    const { setShopizerCartID } = await import("../actions/cartActions");
+    await setShopizerCartID("xyz")(() => {});
+    expect(new Cookies().get("DEFAULT_shopizer_cart")).toBe("xyz");
+    expect(localStorage.getItem(GET_SHOPIZER_CART_ID)).toBe("xyz");
+    new Cookies().remove("DEFAULT_shopizer_cart", { path: "/" });
   });
 });

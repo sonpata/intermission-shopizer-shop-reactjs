@@ -11,10 +11,13 @@ export const GET_CURRENT_ADDRESS = "GET_CURRENT_ADDRESS";
 Geocode.setApiKey(window._env_.APP_MAP_API_KEY);
 Geocode.setLanguage("en");
 export const setUser = (data) => {
+    // The bearer token lives only in localStorage.token (read by the axios interceptor);
+    // do not copy it into the persisted Redux state.
+    const payload = data && typeof data === "object" ? (({ token, ...rest }) => rest)(data) : data;
     return async dispatch => {
         dispatch({
             type: SET_USER,
-            payload: data
+            payload
         });
     }
 }

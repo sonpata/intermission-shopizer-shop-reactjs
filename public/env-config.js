@@ -6,8 +6,7 @@ window._env_ = {
   APP_PRODUCT_GRID_LIMIT: "15",
   APP_MAP_API_KEY: "",
   APP_NUVEI_TERMINAL_ID: "",
-  APP_NUVEI_SECRET: "",
   APP_PAYMENT_TYPE: "STRIPE",
-  APP_STRIPE_KEY: "pk_test_TYooMQauvdEDq54NiTphI7jx",
+  APP_STRIPE_KEY: "",
   APP_THEME_COLOR: "#D1D1D1",
 }

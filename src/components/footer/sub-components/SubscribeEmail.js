@@ -87,18 +87,14 @@ const CustomForm = ({
       }
       {
         status === "error" && (
-          <div
-            style={{ color: "#e74c3c", fontSize: "12px" }}
-            dangerouslySetInnerHTML={{ __html: 'Error' }}
-          />
+          <div style={{ color: "#e74c3c", fontSize: "12px" }}>Error</div>
         )
       }
       {
         status === "success" && (
-          <div
-            style={{ color: "#2ecc71", fontSize: "12px" }}
-            dangerouslySetInnerHTML={{ __html: 'Thank you for subscribing!. We will send you text message promotions & updates.' }}
-          />
+          <div style={{ color: "#2ecc71", fontSize: "12px" }}>
+            Thank you for subscribing!. We will send you text message promotions &amp; updates.
+          </div>
         )
       }
     </div >

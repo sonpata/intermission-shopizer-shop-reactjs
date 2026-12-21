@@ -46,6 +46,15 @@ trap 'rm -f "$tmp"' EXIT
     esac
     value=$(printenv "$key" || true)
     [ -n "$value" ] || value=$default
+    # Everything here is served to every visitor: never publish secret-looking values.
+    case "$key" in
+      *SECRET*) echo "env.sh: refusing to publish secret-looking key $key (writing empty value)" >&2; value="" ;;
+    esac
+    if [ "$key" = "APP_STRIPE_KEY" ]; then
+      case "$value" in
+        sk_*|rk_*) echo "env.sh: refusing to publish a Stripe secret/restricted key in $key (writing empty value)" >&2; value="" ;;
+      esac
+    fi
     printf '  %s: "%s",\n' "$key" "$(js_escape "$value")"
   done < "$defaults"
   echo "}"

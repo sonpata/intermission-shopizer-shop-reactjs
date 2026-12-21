@@ -1,16 +1,13 @@
 import PropTypes from "prop-types";
 import React from "react";
 
-import Swiper from "react-id-swiper";
-import 'swiper/swiper.scss'
-
-//import { Swiper } from 'swiper/react';
-//import 'swiper/swiper.scss';
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
 
 import SectionTitle from "../../components/section-title/SectionTitle";
 import ProductGrid from "./ProductGrid";
 
-const RelatedProductSlider = ({ spaceBottomClass, category }) => {
+const RelatedProductSlider = ({ spaceBottomClass, category, products = [] }) => {
   const settings = {
     loop: false,
     slidesPerView: 4,
@@ -45,11 +42,16 @@ const RelatedProductSlider = ({ spaceBottomClass, category }) => {
         />
         <div className="row">
           <Swiper {...settings}>
-            <ProductGrid
-              category={category}
-              limit={6}
-              sliderClassName="swiper-slide"
-            />
+            {products.map((product) => (
+              <SwiperSlide key={product.id}>
+                <ProductGrid
+                  products={[product]}
+                  category={category}
+                  limit={6}
+                  sliderClassName="related-product-slide"
+                />
+              </SwiperSlide>
+            ))}
           </Swiper>
         </div>
       </div>
@@ -59,6 +61,7 @@ const RelatedProductSlider = ({ spaceBottomClass, category }) => {
 
 RelatedProductSlider.propTypes = {
   category: PropTypes.string,
+  products: PropTypes.array,
   spaceBottomClass: PropTypes.string
 };
 

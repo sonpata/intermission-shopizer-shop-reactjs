@@ -28,6 +28,20 @@ for (const r of ROUTES) {
 
     // route-specific content, not just the root div
     await expect(r.expect(page)).toBeVisible();
+    // sliders must actually render content (react-id-swiper silently rendered nothing on React 19)
+    if (r.name === "home") {
+      // the home hero is a static banner (not swiper-based): its pitch text and image must render
+      await expect(page.locator(".site-blocks-cover h1")).toBeVisible();
+      await expect(page.locator(".site-blocks-cover img.img-fluid")).toBeVisible();
+    }
+    if (r.name === "product") {
+      const slides = page.locator(".product-large-image-wrapper .swiper-slide");
+      await expect(slides.first().locator("img")).toBeVisible();
+      expect(await slides.count(), "one gallery slide per product image").toBe(3);
+      const thumbs = page.locator(".product-small-image-wrapper .swiper-slide img");
+      expect(await thumbs.count(), "one thumbnail per product image").toBe(3);
+      await expect(thumbs.first()).toBeVisible();
+    }
     // let late API calls / lazy chunks settle
     await page.waitForLoadState("networkidle").catch(() => {});
     expect(await page.locator("#root").innerHTML()).not.toBe("");

@@ -21,6 +21,20 @@
       "imageName": "logo.png",
       "imageType": 0,
       "defaultImage": true
+    },
+    {
+      "id": 2,
+      "imageUrl": "/assets/img/logo/logo-2.png",
+      "imageName": "logo-2.png",
+      "imageType": 0,
+      "defaultImage": false
+    },
+    {
+      "id": 3,
+      "imageUrl": "/assets/img/favicon.png",
+      "imageName": "favicon.png",
+      "imageType": 0,
+      "defaultImage": false
     }
   ],
   "price": 25,

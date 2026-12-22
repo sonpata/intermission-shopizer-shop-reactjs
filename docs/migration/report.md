@@ -170,3 +170,7 @@ All of these ran on Node 20.20.2. Full record: `docs/migration/validation.md`.
 4. Do a visual review of the Bootstrap 5 changes, or add Playwright screenshot comparisons.
 5. Tighten the CSP using Report-Only in staging. The smoke test fails on console errors, so it cannot run in report-only mode.
 6. Optionally drop the `--legacy-peer-deps` fallbacks still present in `.devcontainer` postCreateCommand and `./frontend`, which are no longer needed. Replace moment and react-load-script.
+
+## Cost in USD (estimated)
+
+Total: about **$10.68** (range $3.80–$42.70) for 8,647,047 tokens. Breakdown by phase and model, prices and method: see the "Cost in USD (estimated)" section of [cost-ledger.md](cost-ledger.md).

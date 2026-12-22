@@ -73,3 +73,46 @@ One row per subagent or model call.
 
 - The orchestrator (claude-opus-5-5) cannot read its own token counters. Its usage is entered as one estimated "Unassigned / orchestrator" row per phase, from the number of orchestrator turns × the approximate context size re-read per turn. Output is estimated from the length of the scripts and messages written. Treat these as order-of-magnitude figures.
 - The Agent tool reports one combined `subagent_tokens` number per subagent and no input/output split. The subagents' own USAGE lines said `input_tokens=unknown output_tokens=unknown`, since a subagent cannot read its own counters either. The combined number goes in **Total tokens**, and input and output stay `unknown`.
+
+## Cost in USD (estimated)
+
+All USD figures are **estimated**: no billing data was available in this environment, and the harness reports only one combined token count per subagent, with no input/output/cache split.
+
+**Prices used** (USD per million tokens, Claude API list prices from https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-22):
+
+| Model | Input | 5m cache write | Cache hit | Output |
+|---|---:|---:|---:|---:|
+| claude-opus-5-5 | 4.00 | 5.00 | 0.20 | 20.00 |
+| claude-sonnet-5-5 | 2.00 | 2.50 | 0.10 | 10.00 |
+| claude-haiku-5-5 (prompts ≤100k / >100k) | 0.10 / 0.50 | 0.125 / 0.625 | 0.01 / 0.05 | 0.50 / 2.50 |
+
+**How the estimate was made:**
+- Subagent rows (combined total only): *estimate* = 85% priced as uncached input, 15% as output. *Low* = every token at the cache-hit price. *High* = every token at the output price (Haiku at its >100k tier).
+- Orchestrator rows (input/output already estimated, see above): *estimate* = input 90% cache hits and 10% 5-minute cache writes, output at the output price. *Low* = all input as cache hits. *High* = all input as uncached input.
+- Rows with `unknown` tokens count as $0; their work is inside the orchestrator estimates.
+- The orchestrator token counts are themselves estimates, so the orchestrator USD is an estimate of an estimate. The real figure is in the Claude Console / billing for this session.
+
+| By ledger phase | Rows | Tokens | USD low | USD estimate | USD high |
+|---|---:|---:|---:|---:|---:|
+| Editing | 14 | 1,362,964 | $0.09 | $2.85 | $9.89 |
+| Exploration | 1 | 0 | $0.00 | $0.00 | $0.00 |
+| Unassigned | 4 | 7,015,000 | $3.68 | $6.99 | $29.90 |
+| Retries | 2 | 0 | $0.00 | $0.00 | $0.00 |
+| Validation | 3 | 269,083 | $0.03 | $0.84 | $2.91 |
+
+| By migration phase | Rows | Tokens | USD low | USD estimate | USD high |
+|---|---:|---:|---:|---:|---:|
+| Phase 0 | 4 | 1,101,641 | $0.60 | $1.59 | $5.82 |
+| Phase 1 | 10 | 3,157,174 | $1.42 | $3.67 | $14.81 |
+| Phase 2 | 6 | 2,137,050 | $0.77 | $3.05 | $12.01 |
+| Phase 3 | 4 | 2,251,182 | $1.01 | $2.37 | $10.07 |
+
+| By model | Rows | Tokens | USD low | USD estimate | USD high |
+|---|---:|---:|---:|---:|---:|
+| claude-opus-5-5 | 9 | 7,142,725 | $3.71 | $7.81 | $32.45 |
+| claude-sonnet-5-5 | 8 | 864,987 | $0.09 | $2.77 | $8.65 |
+| claude-haiku-5-5 | 7 | 639,335 | $0.01 | $0.10 | $1.60 |
+
+| Total | Rows | Tokens | USD low | USD estimate | USD high |
+|---|---:|---:|---:|---:|---:|
+| total | 24 | 8,647,047 | $3.80 | $10.68 | $42.70 |

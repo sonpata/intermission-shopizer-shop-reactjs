@@ -1,5 +1,7 @@
 # Cost and token ledger
 
+> Measured totals are in the section [Measured token usage and cost](#measured-token-usage-and-cost) at the end. They replace the estimated per-row totals in the Calls table.
+
 One row per subagent or model call.
 
 - **source**: `reported` means the number comes from the harness's usage data for the subagent (`subagent_tokens`, which is input + output combined, with no split) or from the subagent's own USAGE line. `estimated` means an estimate, and the method is given in the row or the notes.
@@ -74,45 +76,83 @@ One row per subagent or model call.
 - The orchestrator (claude-opus-5-5) cannot read its own token counters. Its usage is entered as one estimated "Unassigned / orchestrator" row per phase, from the number of orchestrator turns × the approximate context size re-read per turn. Output is estimated from the length of the scripts and messages written. Treat these as order-of-magnitude figures.
 - The Agent tool reports one combined `subagent_tokens` number per subagent and no input/output split. The subagents' own USAGE lines said `input_tokens=unknown output_tokens=unknown`, since a subagent cannot read its own counters either. The combined number goes in **Total tokens**, and input and output stay `unknown`.
 
-## Cost in USD (estimated)
+## Measured token usage and cost
 
-All USD figures are **estimated**: no billing data was available in this environment, and the harness reports only one combined token count per subagent, with no input/output/cache split.
+**This section replaces the earlier estimates.** The session transcript records the API usage of every model call: 516 calls in total, made by the orchestrator, the 16 subagents and the one context compaction. Each record splits uncached input, cache writes (5-minute and 1-hour), cache reads and output. The figures below are computed from those records.
 
-**Prices used** (USD per million tokens, Claude API list prices from https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-22):
+**What changed from the per-row table above:**
+- Older figures: the per-row "Total tokens" in the Calls table came from the harness's `subagent_tokens` field, and the orchestrator rows were estimates. Together they put the run at about 8.65M tokens.
+- Measured figure: **53,376,496 tokens**. About 96% of these are cheap cache reads, because each agent turn re-reads its whole context from the prompt cache.
+- The Calls table is kept as a record of what was delegated and why. Use this section for the numbers.
 
-| Model | Input | 5m cache write | Cache hit | Output |
+**Source and method:**
+- Source files:
+  - orchestrator: `~/.claude/projects/<project>/1a8cca99-….jsonl`
+  - subagents: `…/subagents/agent-*.jsonl`, with task names from the matching `.meta.json`
+  - compaction call: `…/subagents/model-calls/calls.jsonl.record`
+- Deduplication: a message split over several transcript lines is counted once, by message id.
+- Every call is listed in [cost-calls.csv](cost-calls.csv).
+- Earlier sessions in the same project folder were other attempts, so they are excluded.
+- Prices are Claude API list prices from https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22), in USD per million tokens:
+
+| Model | Input | 5m cache write | 1h cache write | Cache read | Output |
+|---|---:|---:|---:|---:|---:|
+| claude-opus-5-5 | 4.00 | 5.00 | 8.00 | 0.20 | 20.00 |
+| claude-sonnet-5-5 | 2.00 | 2.50 | 4.00 | 0.10 | 10.00 |
+| claude-haiku-5-5 (prompt ≤100k tokens) | 0.10 | 0.125 | 0.20 | 0.01 | 0.50 |
+| claude-haiku-5-5 (prompt >100k tokens) | 0.50 | 0.625 | 1.00 | 0.05 | 2.50 |
+
+  Haiku's tier is set per call by the size of that call's prompt; 26 Haiku calls were in the >100k tier. These are list prices; a plan or negotiated rate would change the USD figures but not the token counts.
+
+**How calls were assigned to categories:** token counts are measured. The category is a judgment made by reading the tool call each orchestrator turn made.
+- **Subagents:** each subagent counts in full toward the category of its task:
+  - Editing: 0.3, 1.1–1.6, 2.1–2.3, 2.4 fixes, 3.1, 3.2.
+  - Validation: Phase 1 validation run, 2.4 security review, 3.3.
+- **Exploration:** the orchestrator surveying the repo, baseline builds and audits, usage surveys before writing a prompt, and tool-availability checks.
+- **Planning:** writing and dispatching subagent prompts, including model choice.
+- **Editing:** edits the orchestrator made itself (0.1 devcontainer and .gitignore), plus the turns spent waiting for an editing subagent.
+- **Validation:** checking subagent output (build, tests, smoke, diff review), the Bicep and Docker reviews, the leak check, and the final status check.
+- **Retries:** work that only existed because a first attempt failed:
+  - tool calls repeated after an auto-mode rejection: the devcontainer edit, and the 0.3 and 3.1 delegations;
+  - the two review fixes, for the moment import and the product link;
+  - cleanup of stray sed files.
+- **Reporting:** ledger and decisions bookkeeping, commits, baseline.md and report.md, and the final chat report.
+- **Context compaction:** one summarisation call when the context filled up.
+- **Cost reporting (after migration):** the cost questions asked after the migration was finished. Only calls up to the time this section was written are included.
+
+| By category | API calls | Uncached input | Cache writes | Cache reads | Output | Total tokens | USD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Exploration | 17 | 34 | 58,246 | 1,481,684 | 13,362 | 1,553,326 | $1.03 |
+| Planning | 16 | 32 | 30,835 | 2,650,663 | 44,336 | 2,725,866 | $1.66 |
+| Editing | 385 | 770 | 1,304,695 | 34,879,856 | 352,841 | 36,538,162 | $8.01 |
+| Validation | 59 | 118 | 309,981 | 6,321,496 | 91,698 | 6,723,293 | $3.38 |
+| Retries | 11 | 22 | 23,159 | 1,539,097 | 9,870 | 1,572,148 | $0.69 |
+| Reporting | 21 | 42 | 40,464 | 3,600,205 | 33,891 | 3,674,602 | $1.72 |
+| Context compaction | 1 | 1,966 | 0 | 273,304 | 5,484 | 280,754 | $0.17 |
+| Cost reporting (after migration) | 6 | 14 | 46,549 | 256,142 | 5,640 | 308,345 | $0.54 |
+
+| Category | claude-opus-5-5 | claude-sonnet-5-5 | claude-haiku-5-5 | Total |
 |---|---:|---:|---:|---:|
-| claude-opus-5-5 | 4.00 | 5.00 | 0.20 | 20.00 |
-| claude-sonnet-5-5 | 2.00 | 2.50 | 0.10 | 10.00 |
-| claude-haiku-5-5 (prompts ≤100k / >100k) | 0.10 / 0.50 | 0.125 / 0.625 | 0.01 / 0.05 | 0.50 / 2.50 |
+| Exploration | $1.03 | $0.00 | $0.00 | $1.03 |
+| Planning | $1.66 | $0.00 | $0.00 | $1.66 |
+| Editing | $0.90 | $6.65 | $0.46 | $8.01 |
+| Validation | $3.34 | $0.00 | $0.04 | $3.38 |
+| Retries | $0.69 | $0.00 | $0.00 | $0.69 |
+| Reporting | $1.72 | $0.00 | $0.00 | $1.72 |
+| Context compaction | $0.17 | $0.00 | $0.00 | $0.17 |
+| Cost reporting (after migration) | $0.54 | $0.00 | $0.00 | $0.54 |
 
-**How the estimate was made:**
-- Subagent rows (combined total only): *estimate* = 85% priced as uncached input, 15% as output. *Low* = every token at the cache-hit price. *High* = every token at the output price (Haiku at its >100k tier).
-- Orchestrator rows (input/output already estimated, see above): *estimate* = input 90% cache hits and 10% 5-minute cache writes, output at the output price. *Low* = all input as cache hits. *High* = all input as uncached input.
-- Rows with `unknown` tokens count as $0; their work is inside the orchestrator estimates.
-- The orchestrator token counts are themselves estimates, so the orchestrator USD is an estimate of an estimate. The real figure is in the Claude Console / billing for this session.
+| By model | API calls | Uncached input | Cache writes | Cache reads | Output | Total tokens | USD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| claude-opus-5-5 | 127 | 2,220 | 432,138 | 17,288,680 | 175,271 | 17,898,309 | $10.05 |
+| claude-sonnet-5-5 | 266 | 532 | 803,803 | 25,120,808 | 212,579 | 26,137,722 | $6.65 |
+| claude-haiku-5-5 | 123 | 246 | 577,988 | 8,592,959 | 169,272 | 9,340,465 | $0.50 |
 
-| By ledger phase | Rows | Tokens | USD low | USD estimate | USD high |
-|---|---:|---:|---:|---:|---:|
-| Editing | 14 | 1,362,964 | $0.09 | $2.85 | $9.89 |
-| Exploration | 1 | 0 | $0.00 | $0.00 | $0.00 |
-| Unassigned | 4 | 7,015,000 | $3.68 | $6.99 | $29.90 |
-| Retries | 2 | 0 | $0.00 | $0.00 | $0.00 |
-| Validation | 3 | 269,083 | $0.03 | $0.84 | $2.91 |
+| By agent | API calls | Uncached input | Cache writes | Cache reads | Output | Total tokens | USD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| orchestrator | 110 | 2,186 | 306,402 | 16,097,802 | 127,035 | 16,533,425 | $8.22 |
+| subagent | 406 | 812 | 1,507,527 | 34,904,645 | 430,087 | 36,843,071 | $8.98 |
 
-| By migration phase | Rows | Tokens | USD low | USD estimate | USD high |
-|---|---:|---:|---:|---:|---:|
-| Phase 0 | 4 | 1,101,641 | $0.60 | $1.59 | $5.82 |
-| Phase 1 | 10 | 3,157,174 | $1.42 | $3.67 | $14.81 |
-| Phase 2 | 6 | 2,137,050 | $0.77 | $3.05 | $12.01 |
-| Phase 3 | 4 | 2,251,182 | $1.01 | $2.37 | $10.07 |
-
-| By model | Rows | Tokens | USD low | USD estimate | USD high |
-|---|---:|---:|---:|---:|---:|
-| claude-opus-5-5 | 9 | 7,142,725 | $3.71 | $7.81 | $32.45 |
-| claude-sonnet-5-5 | 8 | 864,987 | $0.09 | $2.77 | $8.65 |
-| claude-haiku-5-5 | 7 | 639,335 | $0.01 | $0.10 | $1.60 |
-
-| Total | Rows | Tokens | USD low | USD estimate | USD high |
-|---|---:|---:|---:|---:|---:|
-| total | 24 | 8,647,047 | $3.80 | $10.68 | $42.70 |
+| Total | API calls | Uncached input | Cache writes | Cache reads | Output | Total tokens | USD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| total | 516 | 2,998 | 1,813,929 | 51,002,447 | 557,122 | 53,376,496 | $17.20 |
